@@ -63,3 +63,4 @@ h2{font-size:38px}
 #grid{grid-template-columns:1fr}
 #filters button,#filters button.on{padding:9px 13px;font-size:14px}
 }
+.photo{display:inline-block;margin-top:12px;color:#09635c;font-weight:bold;text-underline-offset:4px;line-height:1.5}

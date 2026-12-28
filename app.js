@@ -47,9 +47,21 @@ function render(){
  })
  if(!$('grid').children.length)$('grid').textContent='Sin lugares guardados aquí. Pulsa ♡ para añadirlos.'
 }
+const officialPhotos = [
+  "https://turismolanzarote.com/wp-content/uploads/2020/04/Timanfaya_PaisajeVolca%CC%81nico_10_LR_%C2%A9-Turismo-Lanzarote.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2017/03/Papagayo_Jeziel_8-1.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2022/06/Iglesia-Villa-de-Teguise-_-Turismo-Lanzarote.png",
+  "https://turismolanzarote.com/wp-content/uploads/2017/03/Famara_Jeziel_3.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2018/08/LaGeria_05_LR_%C2%A9-Turismo-Lanzarote.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2024/10/CostaGolfo_01_LR_%C2%A9-Turismo-Lanzarote-scaled.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2020/05/Jameos-piscina-07_LR_%C2%A9-CACT-Lanzarote.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2017/03/Playas-PlayaBlanca-PlayaDorada-LR-2-1.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2017/03/MG_6826-Panor%C3%A1mica.jpg"
+]
+
 function openPlace(i){
  const [name,type,zone,description]=places[i]
- $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${art(i)}<b>${zone} · ${type}</b><h3>${name}</h3><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Lanzarote')}">Ver en Google Maps ↗</a>`
+ $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${art(i)}<b>${zone} · ${type}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">Ver foto en Turismo de Lanzarote ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Lanzarote')}">Ver en Google Maps ↗</a>`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
  $('detail').showModal()
 }
