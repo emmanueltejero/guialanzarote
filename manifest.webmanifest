@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Gacomar Lanzarote",
+  "short_name": "Gacomar",
+  "description": "Guía de Lanzarote desde Puerto del Carmen",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfaf5",
+  "theme_color": "#103e39",
+  "icons": [
+    {"src":"assets/gacomar-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"assets/gacomar-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"assets/gacomar-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

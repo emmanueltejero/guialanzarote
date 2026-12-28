@@ -431,3 +431,14 @@ input::placeholder{color:#63726c}
 #sunCards h3{margin:16px 0 8px}
 #sunCards a{margin-top:auto;font-weight:650;text-underline-offset:4px}
 @media(max-width:760px){#sunCards{grid-template-columns:1fr;gap:32px}#atardecer .titleRow{flex-wrap:wrap;gap:10px}}
+
+#instalar{margin:20px var(--edge) 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border:1px solid #d5dacd;border-radius:20px;background:white;padding:16px 22px}
+#instalar img{border-radius:12px}
+#instalar h3{margin:0 0 4px;font-size:22px}
+#instalar small,#installHelp small{color:#49635c;line-height:1.45}
+#installGuide{font-size:14px;font-weight:650}
+#installHelp p{white-space:pre-line}
+@media(max-width:670px){
+ #instalar{grid-template-columns:auto 1fr;padding:15px}
+ #installGuide{grid-column:1/-1}
+}
