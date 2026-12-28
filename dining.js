@@ -1,6 +1,5 @@
-// Google Maps snapshot and editorial recommendations. Keep the date and source together.
+// Google Maps snapshot from 2026-04-06. Ratings are static.
 const diningSource='https://github.com/cactuslanzaroteit/lanzarote-restaurant-campaign/blob/ad863a5ccb72e842dee2ccb91d2c4a6bec1180ea/data/lanzarote-restaurants.json'
-const diningDate=tr('6 de abril de 2026','6 April 2026','6. April 2026')
 function venue(name,town,address,types,score,reviews,id,tip){
  const query=new URLSearchParams({api:1,query:[name,address,town,'Lanzarote'].join(', '),query_place_id:id})
  return {name,town,address,types,score,reviews,tip,url:'https://www.google.com/maps/search/?'+query}
@@ -82,8 +81,7 @@ const diningSourceLink=`<a href="${diningSource}" target="_blank" rel="noopener"
 $('food').insertAdjacentHTML('afterbegin',`
 <b>${venues.length} ${tr('sitios','places','Lokale')} · ${diningTowns.length} ${tr('localidades','towns','Orte')}</b>
 <h2>${foodTitle}</h2>
-<p>${tr('Locales con al menos 4,5 sobre 5 y 100 reseñas en Google Maps según los datos recopilados el','Places with at least 4.5 out of 5 and 100 Google Maps reviews according to data collected on','Lokale mit mindestens 4,5 von 5 Punkten und 100 Rezensionen auf Google Maps laut Daten vom')} ${diningDate}. ${diningSourceLink}
-${tr('Comprobad la nota actual y los horarios antes de ir.','Check current ratings and opening hours before you go.','Prüft vorab die aktuelle Bewertung und die Öffnungszeiten.')}</p>
+<p>${tr('Seleccionamos locales con al menos 4,5 sobre 5 y 100 reseñas. Las valoraciones son orientativas. Consultad la nota actual y los horarios en Google Maps.','We picked places with at least 4.5 stars and 100 reviews. Ratings are a guide. Check Google Maps for current ratings and opening hours.','Wir haben Lokale mit mindestens 4,5 Sternen und 100 Rezensionen ausgewählt. Die Bewertungen dienen zur Orientierung. Aktuelle Bewertungen und Öffnungszeiten findet ihr auf Google Maps.')} ${diningSourceLink}</p>
 <div id="diningTypes">${Object.entries(diningTypes).map(([type,[label,slug]])=>
  `<button data-type="${type}"><img loading="lazy" src="fotos/${slug}.webp" alt="">${label}</button>`).join('')}</div>
 <div class="diningTools">
@@ -163,7 +161,7 @@ function showDiningAnswer(question){
  if(byRating)options.sort((a,b)=>b.score-a.score||b.reviews-a.reviews)
  const picks=named?[named]:options.slice(0,3)
  const heading=picks.length?(named?foodTitle:diningTypes[type][0]):tr('Sin resultados en la guía','No matches in the guide','Keine Treffer im Reiseführer')
- message(heading+' · '+(area||'Lanzarote')+'\n'+(picks.length?'Google Maps · '+diningDate+'\n\n':'')+
+ message(heading+' · '+(area||'Lanzarote')+'\n'+(picks.length?tr('Valoraciones orientativas de Google Maps','Google Maps ratings for reference','Google-Maps-Bewertungen zur Orientierung')+'\n\n':'')+
   picks.map(v=>v.name+' · ★ '+diningScore(v)+' · '+diningReviews(v)+'\n'+v.tip).join('\n\n'))
  for(const v of picks){
   const link=document.createElement('a')
