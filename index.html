@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isla Lava · Guía de Lanzarote</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="48" height="38" viewBox="0 0 48 38"><circle cx="31" cy="12" r="10" fill="#ef693e"/><path fill="currentColor" d="M0 29L15 10H22L33 23L38 19L48 29ZM2 32Q12 29 24 32T46 32Q36 39 24 36T2 35"/></svg>Isla Lava</strong><nav><button id="explore">Explorar</button><button id="saved">♡ Guardados</button></nav><button class="dark" id="talk">✦ &nbsp; Pregunta a Lúa</button></header>
+<main><section class="hero"><div><b>ISLAS CANARIAS &nbsp; / &nbsp; ESPAÑA</b><h1>Lanzarote</h1>
+<p>Descubre la isla a tu ritmo con Lúa, tu guía virtual.</p>
+<form><span>✦</span><input aria-label="Pregunta a Lúa" placeholder="¿Qué te gustaría descubrir?" required maxlength="300"><button aria-label="Enviar">↑</button></form>
+<div id="ideas"><button>Ruta de 3 días</button><button>Playas tranquilas</button><button>Dónde comer</button></div></div></section>
+<section id="places"><h2>Explora la isla</h2><div id="filters"></div><div id="grid"></div></section></main>
+<dialog id="detail"></dialog>
+<dialog id="chat"><button class="close" aria-label="Cerrar">×</button><h2>✦ Lúa</h2><div id="log" aria-live="polite"></div><form><input aria-label="Mensaje" placeholder="Escribe tu pregunta…" required maxlength="300"><button aria-label="Enviar">↑</button></form></dialog>
+<script src="app.js"></script></html>
