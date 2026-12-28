@@ -17,7 +17,7 @@ const places = [
 if(descriptions)places.forEach((place,i)=>place[3]=descriptions[i])
 const $ = id => document.getElementById(id)
 const fav = new Set(JSON.parse(localStorage.getItem('favoritos') || '[]'))
-let onlySaved=false, category='Todo'
+let expanded=false, onlySaved=false, category='Todo'
 const photos = ["timanfaya", "papagayo", "teguise", "famara", "geria", "golfo", "jameos", "dorada", "arrieta", "cueva", "mirador", "cactus", "campesino", "castillo"]
 const cact = {
  timanfaya:'montanas-del-fuego',
@@ -33,32 +33,46 @@ const isCentre = i => centreIds.includes(i)
 function photo(i){
  return `<img class="art" src="fotos/${photos[i]}.webp" alt="${places[i][0]}" loading="lazy">`
 }
+function toggleFavorite(i){
+ if(!fav.delete(i))fav.add(i)
+ localStorage.setItem('favoritos',JSON.stringify([...fav]))
+ render()
+}
 function render(){
- $('explore').classList.toggle('active',!onlySaved)
+ const query=normalize($('find').value.trim())
+ const limit=category==='Todo'&&!onlySaved&&!query?6:Infinity
+ let count=0
+ $('saved').setAttribute('aria-label',tr('Guardados','Saved places','Favoriten')+' ('+fav.size+')')
+ $('saved').dataset.count=fav.size||''
+ $('planner').hidden=!onlySaved
+ if(onlySaved)renderPlanner()
+ $('placesLabel').textContent=onlySaved?'GACOMAR':tr('Guía de lugares','Place guide','Ortsführer')
  $('saved').classList.toggle('active',onlySaved)
  document.querySelector('#places h2').textContent=onlySaved?tr('Mis guardados','Saved places','Favoriten'):tr('Explora la isla','Explore the island','Entdeckt die Insel')
  $('filters').replaceChildren()
- for(const c of new Set(['Todo','CACT',...places.map(p=>p[1])])){
+ for(const c of new Set(['Todo','Puerto','CACT',...places.map(p=>p[1])])){
   const button=document.createElement('button')
   button.textContent=labels[c]
-  if(category===c) button.className='on'
-  button.onclick=()=>{category=c;render()}
+  button.setAttribute('aria-pressed',category===c);if(category===c) button.className='on'
+  button.onclick=()=>{category=c;expanded=false;render()}
   $('filters').append(button)
  }
  $('grid').replaceChildren()
  places.forEach(([name,type,zone],i)=>{
-  if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='CACT'?!isCentre(i):category!==type)))return
+  if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='Puerto'?zone!=='Puerto':category==='CACT'?!isCentre(i):category!==type)))return
+  if(query&&!normalize([...places[i],labels[type],labels[zone],isCentre(i)?'CACT':''].join(' ')).includes(query))return
+  count++
+  if(count>limit&&!expanded)return
   const card=document.createElement('article')
-  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${labels[type].toUpperCase()} · ${labels[zone].toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="${tr('Guardar','Save','Speichern')} ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
+  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${labels[type].toUpperCase()} · ${labels[zone].toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="${tr('Guardar','Save','Speichern')} ${name}" aria-pressed="${fav.has(i)}">${icon('heart')}</button>`
+  card.firstChild.insertAdjacentHTML('beforeend',`<p>${places[i][3]}</p>`)
   card.firstChild.onclick=()=>openPlace(i)
-  card.lastChild.onclick=()=>{
-   if(!fav.delete(i))fav.add(i)
-   localStorage.setItem('favoritos',JSON.stringify([...fav]))
-   render()
-  }
+  card.lastChild.onclick=()=>toggleFavorite(i)
   $('grid').append(card)
  })
- if(!$('grid').children.length)$('grid').textContent=tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
+ $('more').hidden=count<=limit
+ $('more').textContent=expanded?tr('Ver menos','Show fewer','Weniger anzeigen'):tr('Ver los ','Show all ','Alle ')+count+tr(' lugares',' places',' Orte anzeigen')
+ if(!count)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.'):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
 }
 const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2020/04/Timanfaya_PaisajeVolca%CC%81nico_10_LR_%C2%A9-Turismo-Lanzarote.jpg",
@@ -77,24 +91,52 @@ const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2021/07/Castillo-de-San-Jose%CC%81-Turismo-Lanzarote.jpeg"
 ]
 
+for(const [slug,name,type,zone,tags,...texts] of islandPlaces){
+ places.push([name,type,zone,tr(...texts),tags])
+ photos.push(slug)
+ officialPhotos.push(sources[slug])
+}
+function mapLabel(i){
+ return (localNames[photos[i]]||places[i][0])+', Lanzarote'
+}
 function openPlace(i){
  const [name,type,zone,description]=places[i]
  const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">${tr('Planifica tu visita en CACT','Plan your CACT visit','CACT-Besuch planen')} ↗</a>`:''
- const mapName=i===0?'Islote de Hilario, Montañas del Fuego':name
- $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${tr('Fuente','Source','Quelle')} · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapName+', Lanzarote')}">Google Maps ↗</a>${visit}`
+ $('detail').scrollTop=0
+ $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${tr('Fuente','Source','Quelle')} · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapLabel(i))}">Google Maps ↗</a>${visit}`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
+ const save=document.createElement('button')
+ save.className='savePlace'
+ function updateSave(){
+  save.setAttribute('aria-pressed',fav.has(i))
+  save.innerHTML=icon('heart')+(fav.has(i)?tr('Guardado','Saved','Gespeichert'):tr('Guardar','Save','Speichern'))
+ }
+ updateSave()
+ save.onclick=()=>{toggleFavorite(i);updateSave()}
+ $('detail').querySelector('.dark').after(save)
  $('detail').showModal()
 }
-for(const id of ['saved','explore'])$(id).onclick=()=>{
- onlySaved=id==='saved';category='Todo';render();$('places').scrollIntoView()
+function showPlaces(filter='Todo',saved=false){
+ onlySaved=saved;category=filter;expanded=false;$('find').value='';render();$('places').scrollIntoView()
 }
-render()
+$('saved').onclick=()=>showPlaces('Todo',true)
+$('explore').onclick=()=>showPlaces()
+$('find').oninput=()=>{expanded=false;render()}
+$('more').onclick=()=>{expanded=!expanded;render();if(!expanded)$('places').scrollIntoView()}
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+render()
 function answer(question){
  const q=normalize(question)
  const alias = /montanas? del fuego|islote de hilario/.test(q)?'timanfaya':/miac/.test(q)?'castillo':null
  const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
+ if(/guagua|autobus|airport|flughafen|aeropuerto|\bbus\b/.test(q))return [practical[0][2]]
+ if(/cerca de (aqui|gacomar)|nearby|near me|in der nahe/.test(q))return [tr('Cinco paradas en Puerto del Carmen para explorar sin coche.','Five stops to explore in Puerto del Carmen without a car.','Fünf Ziele in Puerto del Carmen ohne Auto.'),[14,15,16,17,18]]
+ if(/mercadillo|market|markt/.test(q))return [tr('Haría suele celebrar su mercado los sábados y Teguise los domingos. Id por la mañana y confirmad las fechas antes de salir.','Usually on Saturday mornings in Haría and Sunday mornings in Teguise. Check dates before you go.','Meist samstagvormittags in Haría und sonntagvormittags in Teguise. Prüft vorher die Termine.'),[photos.indexOf('haria'),2]]
+ if(/graciosa/.test(q)&&direct<0)return [places[photos.indexOf('graciosa')][3],[photos.indexOf('graciosa')]]
+ if(direct>=14)return [places[direct][3],[direct]]
+ if(/sin coche|a pie|without a car|on foot|ohne auto|zu fuss|zu fuß/.test(q))return [tr('Empezad en la avenida de las Playas, bajad a Playa Grande y seguid al oeste hasta Playa Chica.','Start on Avenida de las Playas, head to Playa Grande and walk west to Playa Chica.','Beginnt auf der Avenida de las Playas, geht zur Playa Grande und weiter nach Westen zur Playa Chica.'),[16,14,15]]
+ if(/donde comer|restaurante|where to eat|essen gehen|restaurant|cenar/.test(q))return [tr('En Puerto del Carmen, buscad Puerto Bahía en el Varadero para pescado o La Cascada Puerto para carne. En la sección de comida tenéis los mapas.','Try Puerto Bahía by the harbour for fish or La Cascada Puerto for meat. See the food section for maps.','Für Fisch empfiehlt sich Puerto Bahía am Hafen, für Fleisch La Cascada Puerto. Die Karten findet ihr im Bereich Essen.')]
  const reply=visitorAnswer(q,direct,centres)
  if(reply)return reply
  if(/horario|precio|abierto|entrada|tarifa/.test(q)&&(isCentre(direct)||centres)){

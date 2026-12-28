@@ -9,7 +9,7 @@ el('language').onchange=e=>{
  localStorage.setItem('language',e.target.value)
  location.reload()
 }
-const labels={
+const labels={Puerto:'Puerto del Carmen',
  Todo:tr('Todo','All','Alle'),Playas:tr('Playas','Beaches','Strände'),
  Naturaleza:tr('Naturaleza','Nature','Natur'),Pueblos:tr('Pueblos','Villages','Dörfer'),
  Cultura:tr('Cultura','Culture','Kultur'),Gastronomía:tr('Gastronomía','Food & wine','Essen & Wein'),
@@ -19,8 +19,8 @@ const labels={
 const closeLabel=tr('Cerrar','Close','Schließen')
 const weatherLabel=tr('El tiempo','Weather','Wetter')
 el('explore').textContent=tr('Explorar','Explore','Entdecken')
-el('saved').textContent='♡ '+tr('Guardados','Saved','Favoriten')
-el('talk').textContent='✦ '+tr('Pregunta a Lúa','Ask Lúa','Frag Lúa')
+el('saved').innerHTML=icon('heart')+'<span>'+tr('Guardados','Saved','Favoriten')+'</span>'
+el('talk').innerHTML=icon('sparkles')+'Lúa'
 el('stay').textContent=tr('Estancia','Your stay','Aufenthalt')
 el('weatherTitle').textContent=document.querySelector('#forecast strong').textContent=weatherLabel
 document.querySelector('#forecast em').textContent=tr('Ver 7 días','7 days','7 Tage')+' →'
@@ -28,7 +28,7 @@ document.querySelector('#weather label').firstChild.textContent=tr('Previsión d
 document.querySelector('#weather small').firstChild.textContent=tr('Datos de ','Data from ','Daten von ')
 document.querySelector('#weather a').nextSibling.textContent=' · '+tr('Hora canaria','Canary Islands time','Kanarische Zeit')+' · '
 document.querySelector('#weather a:last-child').textContent='AEMET ↗'
-document.querySelector('.hero p').textContent=tr('¡Bienvenidos! Aquí tenéis todo a mano para vuestra estancia.','Welcome! Find your way around the apartment and the island.','Willkommen! Hier findet ihr Tipps zur Wohnung und zur Insel.')
+document.querySelector('.hero p').textContent=tr('Rutas, playas y consejos para disfrutar de la isla desde Gacomar.','Day trips, beaches and island tips for your stay at Gacomar.','Ausflüge, Strände und Inseltipps für eure Zeit im Gacomar.')
 document.querySelectorAll('input').forEach(input=>{
  input.placeholder=tr('Pregunta a Lúa sobre tu estancia…','Ask Lúa about your stay…','Frag Lúa zu deinem Aufenthalt …')
  input.setAttribute('aria-label',input.placeholder)
@@ -53,10 +53,10 @@ const guestInfo=[
  [/piscina|pool|hamaca|schwimm|solarium|terrass|terrace|terraza/,
  tr('Piscina y terrazas','Pool and terraces','Pool und Terrassen'),
  tr('La piscina y las hamacas son comunitarias. Para tomar algo en privado, salid a la terraza trasera desde el salón o el dormitorio principal.','The pool and sun loungers are shared. Enjoy a quiet drink on the private back terrace, accessible from the living room or main bedroom.','Pool und Liegen werden gemeinsam genutzt. Die private hintere Terrasse erreicht ihr vom Wohnzimmer oder Hauptschlafzimmer aus.')],
- [/lavadora|tendedero|washing|laundry|wasch|wifi|wi-fi|wlan|netflix|secador|dryer|f[oö]hn|aire acondicionado|air con|klima/,
+ [/lavadora|tendedero|washing|laundry|wasch|wifi|wi-fi|wlan|netflix|secador|dryer|f[oö]hn|aire acondicionado|air con|klimaanlage/,
  tr('Wifi, climatización y lavandería','Wi-Fi, cooling and laundry','WLAN, Klimaanlage und Wäsche'),
  tr('Hay wifi, aire acondicionado, Netflix y secador. Pedid la clave al anfitrión por el canal de reserva. La lavadora y el tendedero están en la zona trasera.','Wi-Fi, air conditioning, Netflix and a hairdryer are available. Ask the host for the password via your booking channel. The washing machine and drying rack are at the back.','WLAN, Klimaanlage, Netflix und Föhn sind vorhanden. Das Passwort erhaltet ihr über euren Buchungskanal. Waschmaschine und Wäscheständer befinden sich im hinteren Bereich.')],
- [/cama|cuna|dormitorio|capacidad|bed|cot|bett|schlaf|gaste|guests/,
+ [/\bcamas?\b|cuna|dormitorio|capacidad|bed|cot|bett|schlaf|gaste|guests/,
  tr('Dormitorios','Sleeping arrangements','Schlafplätze'),
  tr('Máximo 3 huéspedes. Hay cama de matrimonio de 1,60 × 2 m, cama individual y sofá cama. Cuna de viaje gratuita bajo petición.','Up to 3 guests. One queen bed (1.60 × 2 m), a single bed and a sofa bed. Free travel cot on request.','Maximal 3 Gäste. Ein Doppelbett (1,60 × 2 m), ein Einzelbett und ein Schlafsofa. Kostenloses Reisebett auf Anfrage.')],
  [/cocina|microondas|cafetera|kitchen|coffee|kuche|kaffee/,
