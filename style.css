@@ -442,3 +442,10 @@ input::placeholder{color:#63726c}
  #instalar{grid-template-columns:auto 1fr;padding:15px}
  #installGuide{grid-column:1/-1}
 }
+#luaTools{margin:12px 0;color:var(--ink)}
+#luaTools label{display:flex;align-items:center;gap:8px;font-weight:650;cursor:pointer}
+#luaTools input{flex:none;width:18px;height:18px;accent-color:var(--ink);outline-offset:3px}
+#luaTools input:focus-visible{outline:2px solid teal}
+#luaTools small{display:block;line-height:1.35;margin-top:6px}
+#chat:has(#luaTools:not([hidden])) #log{height:36dvh}
+@media(min-width:901px){#mobileLua{display:none}}

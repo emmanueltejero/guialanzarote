@@ -1,15 +1,15 @@
-const cacheName='gacomar-v1'
+const cacheName='gacomar-v2'
 const files=[
  "./",
  "manifest.webmanifest",
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar10",
+ "style.css?v=gacomar11",
  "media.js?v=gacomar4",
  "island.js?v=gacomar4",
  "guest.js?v=gacomar4",
- "app.js?v=gacomar9",
+ "app.js?v=gacomar11",
  "weather.js?v=gacomar8",
  "guide.js?v=gacomar7",
  "dining.js?v=gacomar7",
@@ -19,6 +19,7 @@ const files=[
  "hoy.js?v=gacomar9",
  "sunset.js?v=gacomar9",
  "install.js",
+ "lua.js",
  "assets/dm-sans-latin-wght-normal.woff2",
  "assets/fraunces-latin-wght-italic.woff2",
  "assets/fraunces-latin-wght-normal.woff2",

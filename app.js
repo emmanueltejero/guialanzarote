@@ -173,14 +173,19 @@ function message(text,links=[],user=false){
  }
  $('log').scrollTop=$('log').scrollHeight
 }
+function guideReply(q){
+ if(!showAtlasAnswer(q)&&!showDiningAnswer(q))message(...answer(q))
+}
 function ask(q){
+ if(luaBusy)return
  if(!$('chat').open)$('chat').showModal()
  if(q){
   message(q,[],true)
   if(/atardecer|puesta (de|del) sol|pone el sol|ocaso|sunset|sun go down|sonnenuntergang|sonne unter/.test(normalize(q)))return sunsetAnswer(q)
   if(/que (hacemos|hacer|puedo hacer) hoy|plan(es)? (de |para )?hoy|what.*do today|today.s plan|heute (machen|unternehmen)|was machen wir heute/.test(normalize(q)))suggestToday()
   else if(isWeather(q)) showWeather(q)
-  else if(!showAtlasAnswer(q)&&!showDiningAnswer(q)) message(...answer(q))
+  else if(luaEnabled())askLua(q)
+  else guideReply(q)
  }
  $('chat').querySelector('input').focus()
 }
