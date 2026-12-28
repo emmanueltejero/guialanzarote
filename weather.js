@@ -33,14 +33,14 @@ function sky(code){
 }
 const dayLabel=new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'Atlantic/Canary'})
 let request
-async function showWeather(question=''){
+async function showWeather(question='',preview=false){
  const query=normalize(question)
  const match=Object.keys(towns).find(name=>query.includes(normalize(name)))
  if(match)town.value=match
  const name=town.value
  const [latitude,longitude]=towns[name]
  const params=new URLSearchParams({latitude,longitude,daily:fields.join(','),timezone:'Atlantic/Canary',forecast_days:7})
- if(!weather.open)weather.showModal()
+ if(!preview&&!weather.open)weather.showModal()
  weather.scrollTop=0
  week.textContent='Consultando la previsión…'
  request?.abort()
@@ -58,6 +58,7 @@ async function showWeather(question=''){
    const day=dayLabel.format(new Date(date+'T12:00Z'))
    return [i===0?'Hoy':i===1?'Mañana':day,sky(code),Math.round(max)+'° / '+Math.round(min)+'°','Lluvia '+Math.round(rain)+' % · Viento máx. '+Math.round(wind)+' km/h']
   })
+  $("today").textContent=name+' · Hoy '+days[0][2]
   const focus=query.includes('pasado manana')?2:query.includes('manana')?1:0
   week.replaceChildren()
   days.forEach((values,i)=>{
@@ -85,3 +86,18 @@ weather.querySelector('.close').onclick=()=>weather.close()
 weather.onclose=()=>{request?.abort();request=null}
 town.onchange=()=>showWeather()
 $('forecast').onclick=()=>showWeather()
+function openForecastLink(){
+ if(location.hash==='#tiempo')showWeather()
+}
+window.addEventListener('hashchange',openForecastLink)
+weather.addEventListener('close',()=>{
+ if(location.hash==='#tiempo')history.replaceState(null,'',location.pathname+location.search)
+})
+if(location.hash==='#tiempo')openForecastLink()
+else showWeather('',true)
+weather.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && $('chat').open){
+  event.preventDefault()
+  weather.close()
+ }
+})
