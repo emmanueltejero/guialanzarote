@@ -12,13 +12,9 @@ const places = [
 const $ = id => document.getElementById(id)
 const fav = new Set(JSON.parse(localStorage.getItem('favoritos') || '[]'))
 let onlySaved=false, category='Todo'
-function art(i){
- const sky=['#f6ba82','#8ed8de','#f6d79e','#f59b77','#f7bc81','#f7ce8a','#76c5c4','#9cd8d0','#fecf93'][i]
- const mountain='<path fill="#d55c35" d="M0 164L95 99 154 112 248 54 306 61 400 124V240H0"/><path fill="#963d29" d="M70 181L257 62 206 121 280 69 306 61 400 124V240H0"/><path fill="#532f29" d="M0 109L74 124 146 169 400 126V240H0"/>'
- const beach='<path fill="#00888b" d="M0 119H400V240H0"/><path fill="#41c3b4" d="M0 145L318 139 105 170 393 161V240H0"/><path fill="#fff3cd" d="M0 240Q350 174 255 131L400 110V240"/><path fill="#ae5833" d="M125 131L260 84 289 83 400 33V160L333 153 300 123Z"/><path fill="#67382a" d="M302 130L400 49V177Z"/>'
- const town=Array.from({length:6},(_,j)=>`<use href="isla.svg#house" transform="translate(${j*76-24} ${115+j%3*19}) scale(1.9)"/>`).join('')
- const scene=[mountain,beach,mountain+town+'<path fill="ivory" d="M133 187V77L154 51 176 77V187"/><circle cx="154" cy="90" r="10" fill="#204039"/>',beach,mountain+Array.from({length:12},(_,j)=>`<ellipse cx="${j%4*112+24}" cy="${155+Math.floor(j/4)*34}" rx="46" ry="14" fill="#211f20"/><circle cx="${j%4*112+24}" cy="${149+Math.floor(j/4)*34}" r="11" fill="#81904a"/>`).join(''),mountain+'<ellipse cx="176" cy="194" rx="161" ry="20" fill="#819636"/>',beach+'<path fill="#213934" fill-rule="evenodd" d="M0 0H400V240H0ZM54 196Q73 22 230 57Q349 49 372 207Z"/>',beach,beach+town][i]
- return `<svg class="art" viewBox="0 0 400 240" aria-hidden="true"><rect width="400" height="240" fill="${sky}"/><circle cx="${i%2?108:202}" cy="75" r="42" fill="#ffebae"/>${scene}${[2,6,7,8].includes(i)?'<use href="isla.svg#palm" transform="translate(63 240) scale(1.4)"/>':''}<path fill="#133b36" d="M0 193L86 218 162 226 400 207V240H0Z"/></svg>`
+const photos = ["timanfaya", "papagayo", "teguise", "famara", "geria", "golfo", "jameos", "dorada", "arrieta"]
+function photo(i){
+ return `<img class="art" src="fotos/${photos[i]}.webp" alt="${places[i][0]}" loading="lazy">`
 }
 function render(){
  $('explore').classList.toggle('active',!onlySaved)
@@ -36,7 +32,7 @@ function render(){
  places.forEach(([name,type,zone],i)=>{
   if((onlySaved&&!fav.has(i))||(category!=='Todo'&&category!==type))return
   const card=document.createElement('article')
-  card.innerHTML=`<button class="card">${art(i)}<b>${type.toUpperCase()} · ${zone.toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="Guardar ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
+  card.innerHTML=`<button class="card">${photo(i)}<b>${type.toUpperCase()} · ${zone.toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="Guardar ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
   card.firstChild.onclick=()=>openPlace(i)
   card.lastChild.onclick=()=>{
    if(!fav.delete(i))fav.add(i)
@@ -61,7 +57,7 @@ const officialPhotos = [
 
 function openPlace(i){
  const [name,type,zone,description]=places[i]
- $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${art(i)}<b>${zone} · ${type}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">Ver foto en Turismo de Lanzarote ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Lanzarote')}">Ver en Google Maps ↗</a>`
+ $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${photo(i)}<b>${zone} · ${type}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">Fuente · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Lanzarote')}">Ver en Google Maps ↗</a>`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
  $('detail').showModal()
 }
