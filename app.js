@@ -7,12 +7,28 @@ const places = [
  ['El Golfo','Pueblos','Oeste','Acércate al mirador del Charco de los Clicos para ver la laguna verde. Después prueba pescado del día con papas arrugadas y mojo en el pueblo.','pescado marisco comer lago verde'],
  ['Jameos del Agua','Cultura','Norte','Descubre cómo César Manrique integró jardines y arquitectura en un tubo volcánico. Observa los pequeños cangrejos blancos sin tocar el agua ni lanzar monedas.','manrique arte cueva'],
  ['Playa Dorada','Playas','Sur','Junto al paseo de Playa Blanca, sus diques suelen suavizar el oleaje. Es una opción para familias con niños. Sigue siempre las banderas de baño.','tranquila niños familiar blanca'],
- ['Arrieta','Gastronomía','Norte','Pasea hasta la Casa Juanita y busca una terraza junto al mar para probar lapas con mojo o pescado a la plancha. Termina en la playa de La Garita.','restaurante comer cena pescado']
+ ['Arrieta','Gastronomía','Norte','Pasea hasta la Casa Juanita y busca una terraza junto al mar para probar lapas con mojo o pescado a la plancha. Termina en la playa de La Garita.','restaurante comer cena pescado'],
+ ["Cueva de los Verdes", "Cultura", "Norte", "Recorre con guía el tubo volcánico de La Corona. La luz destaca los pliegues de la lava y los cambios de color en las paredes. Lleva calzado cerrado y comprueba la hora de acceso antes de salir.", "cueva verdes corona tunel haria"],
+ ["Mirador del Río", "Cultura", "Norte", "Desde lo alto del risco de Famara se ven La Graciosa y el estrecho de El Río. Asómate primero a los ventanales curvos y después a las terrazas. Si hay nubes bajas, la vista puede quedar cubierta.", "mirador vistas graciosa risco manrique"],
+ ["Jardín de Cactus", "Cultura", "Norte", "En Guatiza, César Manrique convirtió una antigua cantera de picón en un jardín escalonado. Recorre los senderos entre los cactus y sube hacia el molino para ver el conjunto desde arriba.", "jardin cactus guatiza molino manrique"],
+ ["Casa Museo del Campesino", "Cultura", "Centro", "En Mozaga, busca el Monumento a la Fecundidad junto a las casas blancas. Los patios y talleres muestran cómo se trabajaba en el campo y qué oficios tradicionales se conservan. Consulta la programación si quieres participar en un taller.", "campesino monumento artesania mozaga talleres manrique"],
+ ["Castillo de San José", "Cultura", "Este", "El Museo Internacional de Arte Contemporáneo (MIAC) ocupa una fortaleza del siglo XVIII en Arrecife. Recorre las salas de piedra y fíjate en cómo los ventanales enmarcan el puerto de los Mármoles.", "miac castillo museo arte contemporaneo arrecife fortaleza"]
 ]
 const $ = id => document.getElementById(id)
 const fav = new Set(JSON.parse(localStorage.getItem('favoritos') || '[]'))
 let onlySaved=false, category='Todo'
-const photos = ["timanfaya", "papagayo", "teguise", "famara", "geria", "golfo", "jameos", "dorada", "arrieta"]
+const photos = ["timanfaya", "papagayo", "teguise", "famara", "geria", "golfo", "jameos", "dorada", "arrieta", "cueva", "mirador", "cactus", "campesino", "castillo"]
+const cact = {
+ timanfaya:'montanas-del-fuego',
+ jameos:'jameos-del-agua',
+ cueva:'cueva-de-los-verdes',
+ mirador:'mirador-del-rio',
+ cactus:'jardin-de-cactus',
+ campesino:'casa-museo-del-campesino',
+ castillo:'castillo-de-san-jose'
+}
+const centreIds = Object.keys(cact).map(slug=>photos.indexOf(slug))
+const isCentre = i => centreIds.includes(i)
 function photo(i){
  return `<img class="art" src="fotos/${photos[i]}.webp" alt="${places[i][0]}" loading="lazy">`
 }
@@ -21,7 +37,7 @@ function render(){
  $('saved').classList.toggle('active',onlySaved)
  document.querySelector('#places h2').textContent=onlySaved?'Mis guardados':'Explora la isla'
  $('filters').replaceChildren()
- for(const c of new Set(['Todo',...places.map(p=>p[1])])){
+ for(const c of new Set(['Todo','CACT',...places.map(p=>p[1])])){
   const button=document.createElement('button')
   button.textContent=c
   if(category===c) button.className='on'
@@ -30,9 +46,9 @@ function render(){
  }
  $('grid').replaceChildren()
  places.forEach(([name,type,zone],i)=>{
-  if((onlySaved&&!fav.has(i))||(category!=='Todo'&&category!==type))return
+  if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='CACT'?!isCentre(i):category!==type)))return
   const card=document.createElement('article')
-  card.innerHTML=`<button class="card">${photo(i)}<b>${type.toUpperCase()} · ${zone.toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="Guardar ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
+  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${type.toUpperCase()} · ${zone.toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="Guardar ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
   card.firstChild.onclick=()=>openPlace(i)
   card.lastChild.onclick=()=>{
    if(!fav.delete(i))fav.add(i)
@@ -52,12 +68,19 @@ const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2024/10/CostaGolfo_01_LR_%C2%A9-Turismo-Lanzarote-scaled.jpg",
   "https://turismolanzarote.com/wp-content/uploads/2020/05/Jameos-piscina-07_LR_%C2%A9-CACT-Lanzarote.jpg",
   "https://turismolanzarote.com/wp-content/uploads/2017/03/Playas-PlayaBlanca-PlayaDorada-LR-2-1.jpg",
-  "https://turismolanzarote.com/wp-content/uploads/2017/03/MG_6826-Panor%C3%A1mica.jpg"
+  "https://turismolanzarote.com/wp-content/uploads/2017/03/MG_6826-Panor%C3%A1mica.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2026/05/Lanzarote.-Cueva-de-los-Verdes.-10LZ.PH8066.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2019/06/Haria-MiradorDelRio-01_LR_%C2%A9Turismo-Lanzarote.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2019/12/Jardin-de-Cactus-3.jpg",
+  "https://turismolanzarote.com/wp-content/uploads/2022/06/Casa-Museo-del-Campesino-_-Turismo-Lanzarote.png",
+  "https://turismolanzarote.com/wp-content/uploads/2021/07/Castillo-de-San-Jose%CC%81-Turismo-Lanzarote.jpeg"
 ]
 
 function openPlace(i){
  const [name,type,zone,description]=places[i]
- $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${photo(i)}<b>${zone} · ${type}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">Fuente · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Lanzarote')}">Ver en Google Maps ↗</a>`
+ const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">Planifica tu visita en CACT ↗</a>`:''
+ const mapName=i===0?'Islote de Hilario, Montañas del Fuego':name
+ $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${photo(i)}<b>${zone} · ${type}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">Fuente · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapName+', Lanzarote')}">Ver en Google Maps ↗</a>${visit}`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
  $('detail').showModal()
 }
@@ -68,8 +91,18 @@ render()
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function answer(question){
  const q=normalize(question)
+ const alias = /montanas? del fuego|islote de hilario/.test(q)?'timanfaya':/miac/.test(q)?'castillo':null
+ const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
+ const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
+ if(/horario|precio|abierto|entrada|tarifa/.test(q)&&(isCentre(direct)||centres)){
+  return ['Abre la ficha y pulsa «Planifica tu visita en CACT» para consultar los horarios, tarifas y condiciones de acceso actualizados.',isCentre(direct)?[direct]:centreIds]
+ }
+ if(centres && direct<0){
+  const zone=['norte','centro','este','oeste'].find(z=>q.includes('del '+z)||q.includes('en el '+z))
+  const ids=centreIds.filter(i=>!zone||normalize(places[i][2])===zone)
+  return [zone?'Centros de la zona '+zone: 'Los siete Centros de Arte, Cultura y Turismo de Lanzarote son Timanfaya (Montañas del Fuego), Jameos del Agua, Cueva de los Verdes, Mirador del Río, Jardín de Cactus, Casa Museo del Campesino y Castillo de San José (MIAC).',ids]
+ }
  if(/horario|precio|tiempo|clima|abierto/.test(q))return ['No tengo datos en directo. Consulta la web oficial del lugar o AEMET para el tiempo.']
- const direct=places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  if(direct>=0)return [places[direct][3],[direct]]
  if(/ruta|dia\b|dias|itinerario|que ver|que hacer|visitar/.test(q)&&! /playa|nino|comer|norte|sur/.test(q)){
   const days=/3|tres/.test(q)?3:/2|dos/.test(q)?2:1

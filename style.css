@@ -69,3 +69,4 @@ h2{font-size:38px}
 #ideas button{background:#102e36a8;border-color:#ffffff96}
 .credit{position:absolute;bottom:15px;right:5%;font-size:12px;background:#08282dbd;padding:6px 12px;border-radius:20px}
 .card .art{aspect-ratio:5/3;object-fit:cover}
+.visit{display:block;margin-top:18px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
