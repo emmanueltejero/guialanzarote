@@ -37,7 +37,7 @@ slide(0)
 
 const jumps=[
  ['house',tr('Mi estancia','My stay','Aufenthalt'),()=>$('guest').scrollIntoView()],
- ['footprints',tr('Cerca de aquí','Nearby','In der Nähe'),()=>showPlaces('Puerto')],
+ ['map-pin',tr('Mapa y cercanías','Map & nearby','Karte & Umgebung'),()=>openAtlas('near')],
  ['waves',labels.Playas,()=>showPlaces('Playas')],
  ['mountain',tr('Volcanes','Volcanoes','Vulkane'),()=>showPlaces('Naturaleza')],
  ['utensils',foodTitle,()=>$('food').scrollIntoView()],

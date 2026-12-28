@@ -131,7 +131,6 @@ function answer(question){
  const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
  if(/guagua|autobus|airport|flughafen|aeropuerto|\bbus\b/.test(q))return [practical[0][2]]
- if(/cerca de (aqui|gacomar)|nearby|near me|in der nahe/.test(q))return [tr('Cinco paradas en Puerto del Carmen para explorar sin coche.','Five stops to explore in Puerto del Carmen without a car.','Fünf Ziele in Puerto del Carmen ohne Auto.'),[14,15,16,17,18]]
  if(/mercadillo|market|markt/.test(q))return [tr('Haría suele celebrar su mercado los sábados y Teguise los domingos. Id por la mañana y confirmad las fechas antes de salir.','Usually on Saturday mornings in Haría and Sunday mornings in Teguise. Check dates before you go.','Meist samstagvormittags in Haría und sonntagvormittags in Teguise. Prüft vorher die Termine.'),[photos.indexOf('haria'),2]]
  if(/graciosa/.test(q)&&direct<0)return [places[photos.indexOf('graciosa')][3],[photos.indexOf('graciosa')]]
  if(direct>=14)return [places[direct][3],[direct]]
@@ -179,7 +178,7 @@ function ask(q){
  if(q){
   message(q,[],true)
   if(isWeather(q)) showWeather(q)
-  else if(!showDiningAnswer(q)) message(...answer(q))
+  else if(!showAtlasAnswer(q)&&!showDiningAnswer(q)) message(...answer(q))
  }
  $('chat').querySelector('input').focus()
 }
