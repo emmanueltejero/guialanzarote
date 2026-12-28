@@ -39,6 +39,7 @@ function renderPlan(){
  $('hoy').innerHTML=`<img alt="" src="fotos/${plan.image}.webp"><div><h2 id="planTitle">${planTitle}</h2><button id="planForecast">${plan.status} ↗</button><p>${plan.text}</p><div id="planActions"></div></div>`
  $('planForecast').onclick=()=>showWeather()
  planButtons($('planActions'),plan.actions)
+ $('planActions').insertAdjacentHTML("beforeend",'<a href="#atardecer">'+tr("Atardeceres","Sunsets","Sonnenuntergänge")+" ↓</a>")
 }
 function suggestToday(){
  const plan=todaysPlan()

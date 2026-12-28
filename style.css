@@ -420,3 +420,14 @@ input::placeholder{color:#63726c}
  #hoy p{font-size:15px}
  #planActions button{font-size:13px;padding:10px 12px}
 }
+
+#planActions a{align-self:center;font-size:14px;font-weight:650;padding:8px;text-underline-offset:4px}
+#atardecer{background:#f6eddf}
+#sunDay{font:600 15px DM,Arial;color:inherit;padding:12px;border:1px solid #d5dacd;border-radius:26px;background:white}
+#sunCards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
+#sunCards article{display:flex;flex-direction:column;align-items:flex-start}
+#sunCards img{width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:18px}
+#sunCards time{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;background:#fff9ed;color:#883716;padding:8px 14px;border-radius:24px;font-weight:700}
+#sunCards h3{margin:16px 0 8px}
+#sunCards a{margin-top:auto;font-weight:650;text-underline-offset:4px}
+@media(max-width:760px){#sunCards{grid-template-columns:1fr;gap:32px}#atardecer .titleRow{flex-wrap:wrap;gap:10px}}
