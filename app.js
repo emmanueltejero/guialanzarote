@@ -173,7 +173,32 @@ function message(text,links=[],user=false){
  }
  $('log').scrollTop=$('log').scrollHeight
 }
+// A mention of sunset or wind can be a preference within a longer trip.
+function tripRequest(question){
+ const q=normalize(question)
+ const words=['uno one ein','dos two zwei','tres three drei','cuatro four vier','cinco five funf','seis six sechs','siete seven sieben']
+ const duration=q.match(/\b(\d+|[a-z]+)[ -]+(?:dias?|days?|tage?n?)\b/)
+ const days=duration?(Number(duration[1])||words.findIndex(group=>group.split(' ').includes(duration[1]))+1):0
+ const planning=/itinerar|itinerary|reiseplan|recorrido|road trip|planific|organiza|recomiend|recommend|empfiehl|\brutas?\b|\btour\b|\btrip\b|que (ver|hacer)|what to do/.test(q)
+ const mixed=planning&&/ruta|trip|tour|recorrido|planific|organiza|que hacer|what to do/.test(q)&&/atardecer|sunset|sonnenuntergang|puesta de(l)? sol|lluvia|viento|rain|wind|playa|beach|strand|gastronom/.test(q)
+ return {days,priority:mixed||/itinerar|itinerary|reiseplan/.test(q)||days>1&&(planning||!isWeather(q)&&!/dentro de|in \d+ days|faltan/.test(q))}
+}
+function longerTrip(days){
+ const stops=[
+  [['chica','grande'],tr('Playa Chica temprano, paseo por Playa Grande y tapas en Taberna de Nino.','Start early at Playa Chica, walk along Playa Grande and try tapas at Taberna de Nino.','Früh zur Playa Chica, dann an der Playa Grande entlang und Tapas in der Taberna de Nino.')],
+  [['cueva','jameos','arrieta'],tr('Reservad la Cueva de los Verdes, visitad Jameos del Agua y probad pescado en Arrieta.','Book Cueva de los Verdes, visit Jameos del Agua and try fish in Arrieta.','Cueva de los Verdes reservieren, Jameos del Agua besuchen und Fisch in Arrieta probieren.')],
+  [['timanfaya','janubio','golfo'],tr('Timanfaya por la mañana, Salinas de Janubio y atardecer con cena en El Golfo.','Timanfaya in the morning, Salinas de Janubio, then sunset and dinner in El Golfo.','Vormittags Timanfaya, dann Salinas de Janubio und Abendessen zum Sonnenuntergang in El Golfo.')],
+  [['papagayo','dorada'],tr('Papagayo a primera hora para evitar aglomeraciones. Comed en Playa Blanca y pasead por Playa Dorada.','Beat the crowds at Papagayo, have lunch in Playa Blanca and stroll along Playa Dorada.','Früh nach Papagayo, Mittagessen in Playa Blanca und Spaziergang an der Playa Dorada.')],
+  [['teguise','famara'],tr('Brunch en Esquina Teguise y paseo por la villa. Termina el día viendo el atardecer en Famara.','Brunch at Esquina Teguise and a walk through town. Catch sunset at Famara.','Brunch im Esquina Teguise und Altstadtbummel. Sonnenuntergang in Famara.')],
+  [['fundacion','castillo','charco'],'Fundación César Manrique → Castillo de San José → Charco de San Ginés · Katu Taberna'],
+  [['haria','mirador','blanco'],'Haría → Mirador del Río → Caletón Blanco']
+ ].slice(0,days)
+ return [tr('Desde Gacomar · con coche desde el segundo día','From Gacomar · car from day two','Ab Gacomar · Auto ab Tag zwei')+'\n\n'+stops.map(([,text],i)=>tr('Día','Day','Tag')+' '+(i+1)+' · '+text).join('\n\n'),stops.map(([slugs])=>photos.indexOf(slugs[0]))]
+}
 function guideReply(q){
+ const {days,priority}=tripRequest(q)
+ if(priority&&days>=4&&days<=7)return message(...longerTrip(days))
+ if(priority&&days>=1&&days<=3)return message(...islandTrip(days))
  if(!showAtlasAnswer(q)&&!showDiningAnswer(q))message(...answer(q))
 }
 function ask(q){
@@ -181,8 +206,12 @@ function ask(q){
  if(!$('chat').open)$('chat').showModal()
  if(q){
   message(q,[],true)
-  if(/atardecer|puesta (de|del) sol|pone el sol|ocaso|sunset|sun go down|sonnenuntergang|sonne unter/.test(normalize(q)))return sunsetAnswer(q)
-  if(/que (hacemos|hacer|puedo hacer) hoy|plan(es)? (de |para )?hoy|what.*do today|today.s plan|heute (machen|unternehmen)|was machen wir heute/.test(normalize(q)))suggestToday()
+  if(tripRequest(q).priority){
+   if(luaEnabled())askLua(q)
+   else guideReply(q)
+  }
+  else if(/atardecer|puesta (de|del) sol|pone el sol|ocaso|sunset|sun go down|sonnenuntergang|sonne unter/.test(normalize(q)))return sunsetAnswer(q)
+  else if(/que (hacemos|hacer|puedo hacer) hoy|plan(es)? (de |para )?hoy|what.*do today|today.s plan|heute (machen|unternehmen)|was machen wir heute/.test(normalize(q)))suggestToday()
   else if(isWeather(q)) showWeather(q)
   else if(luaEnabled())askLua(q)
   else guideReply(q)
