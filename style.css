@@ -289,3 +289,45 @@ input::placeholder{color:#63726c}
 @media(max-width:400px){nav{font-size:12px}#routeFilters button{padding:8px}}
 @media(max-height:500px){header{position:static}html{scroll-padding-top:0}}
 #journey .dark + .dark{margin-top:10px}
+
+/* Dining directory */
+#diningTypes,#diningList{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+#diningTypes{margin:28px 0 20px}
+#diningTypes button{isolation:isolate;position:relative;overflow:hidden;border-radius:16px;min-height:clamp(98px,10vw,148px);padding:16px;color:#fff;font-size:clamp(16px,1.5vw,22px);font-weight:650;display:flex;align-items:end;text-align:left;background:var(--ink)}
+#diningTypes img,#diningTypes button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .35s}
+#diningTypes button:after{content:"";background:linear-gradient(transparent,#051a16db)}
+#diningTypes button:hover img{transform:scale(1.05)}
+#diningTypes [aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--clay)}
+#diningTypes [aria-pressed=true]:before{content:"✓";position:absolute;right:10px;top:10px;font-size:16px;background:var(--clay);width:25px;line-height:25px;border-radius:50%;text-align:center}
+.diningTools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 16px}
+.diningTools select{border:1px solid #c8d2c9;background:white;border-radius:30px;font:600 14px DM,Arial,sans-serif;color:inherit;padding:10px 12px;cursor:pointer}
+#diningCount{margin-left:auto}
+#diningList{grid-template-columns:repeat(3,minmax(0,1fr))}
+#diningList article{display:flex;flex-direction:column;background:#fff;border:1px solid #dee1d8;border-radius:18px;padding:clamp(18px,1.65vw,26px)}
+#diningList h3{font-size:clamp(24px,1.9vw,30px)}
+.rating{display:flex;align-items:center;gap:9px;font-size:14px;margin-top:12px}
+.rating em{background:#ffefcd;color:#794513;font-style:normal;font-weight:700;padding:4px 9px;border-radius:10px}
+#diningList p{font-size:15px;margin:12px 0 20px}
+#diningList small{margin-top:auto;display:flex;align-items:center;gap:6px}
+#diningList .icon{width:16px}
+#diningList a,#diningList button,#food>p a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#diningList a{align-self:flex-start;margin-top:10px;font-size:14px}
+#diningList>p{grid-column:1/-1}
+.diningCredits{display:block;color:#546761;margin:22px 0}
+#otherMeals{margin-top:16px}
+#log .diningLink{display:block;margin:10px 6px;text-underline-offset:3px;font-size:15px;font-weight:600}
+@media(max-width:950px){
+ #diningList{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ #diningTypes{grid-template-columns:1fr 1fr;gap:14px}
+ #diningTypes button{padding:10px;min-height:88px;font-size:15px}
+ .diningTools select{flex:1;min-width:0;padding:10px 5px;font-size:13px}
+ #diningCount{width:100%}
+}
+@media(max-width:600px){
+ #diningList{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+ .diningTools select{flex-basis:100%}
+}

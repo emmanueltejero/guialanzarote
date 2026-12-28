@@ -136,7 +136,6 @@ function answer(question){
  if(/graciosa/.test(q)&&direct<0)return [places[photos.indexOf('graciosa')][3],[photos.indexOf('graciosa')]]
  if(direct>=14)return [places[direct][3],[direct]]
  if(/sin coche|a pie|without a car|on foot|ohne auto|zu fuss|zu fuß/.test(q))return [tr('Empezad en la avenida de las Playas, bajad a Playa Grande y seguid al oeste hasta Playa Chica.','Start on Avenida de las Playas, head to Playa Grande and walk west to Playa Chica.','Beginnt auf der Avenida de las Playas, geht zur Playa Grande und weiter nach Westen zur Playa Chica.'),[16,14,15]]
- if(/donde comer|restaurante|where to eat|essen gehen|restaurant|cenar/.test(q))return [tr('En Puerto del Carmen, buscad Puerto Bahía en el Varadero para pescado o La Cascada Puerto para carne. En la sección de comida tenéis los mapas.','Try Puerto Bahía by the harbour for fish or La Cascada Puerto for meat. See the food section for maps.','Für Fisch empfiehlt sich Puerto Bahía am Hafen, für Fleisch La Cascada Puerto. Die Karten findet ihr im Bereich Essen.')]
  if(/ruta|tour|route|trip|itinerario|itinerary|ausflug|que ver/.test(q)&&/cueva|norte|north|norden/.test(q)){
   const ids=getStops(northTour)
   return [ids.map((id,i)=>northTour.stops[i][1]+' · '+places[id][0]).join('\n')+'\n\n'+northTour.tip,ids]
@@ -158,7 +157,6 @@ function answer(question){
   return islandTrip(days)
  }
  if(/nino|familia|tranquil/.test(q))return [places[7][3],[7,1]]
- if(/comer|restaur|cena|gastronom|comida/.test(q))return ['Para pescado con mojo, El Golfo al oeste o Arrieta al norte. Para conocer las bodegas, La Geria.',[5,8,4]]
  const words=q.split(/\W+/).filter(w=>w.length>=4||w==='sur'||w==='sol')
  const hits=places.flatMap(([n,t,z,d,k],i)=>words.some(w=>normalize([n,t,z,k].join(' ')).includes(w.replace(/s$/,'')))?[i]:[])
  return hits.length?[places[hits[0]][0]+' · '+places[hits[0]][3],hits]:['Puedo ayudarte con los lugares de esta guía. Prueba «ruta de 2 días», «playas», «surf» o «pueblos».']
@@ -181,7 +179,7 @@ function ask(q){
  if(q){
   message(q,[],true)
   if(isWeather(q)) showWeather(q)
-  else message(...answer(q))
+  else if(!showDiningAnswer(q)) message(...answer(q))
  }
  $('chat').querySelector('input').focus()
 }
