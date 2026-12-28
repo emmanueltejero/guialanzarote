@@ -136,7 +136,7 @@ function ask(q){
  }
  $('chat').querySelector('input').focus()
 }
-message('¡Hola! Soy Lúa. Te recomiendo lugares de esta guía por zona o interés y preparo rutas de hasta tres días. ¿Qué te apetece hacer?')
+message('¡Hola! Soy Lúa. Te recomiendo lugares de esta guía por zona o interés y preparo rutas de hasta tres días. También puedes preguntarme por el tiempo en Famara o en otra zona. ¿Qué te apetece hacer?')
 $('talk').onclick=()=>ask()
 $('chat').querySelector('button').onclick=()=>$('chat').close()
 for(const button of $('ideas').children)button.onclick=()=>ask(button.textContent)
