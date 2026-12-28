@@ -136,7 +136,7 @@ function visitorAnswer(q,direct,centres){
  if(/eat|food|restaurant|essen|wein|wine/.test(q))return [say('Try fresh fish in El Golfo or Arrieta and visit the wineries in La Geria.','Probiert frischen Fisch in El Golfo oder Arrieta und besucht die Weingüter in La Geria.'),[5,8,4]]
  if(/day|tage?|route|trip|tour/.test(q)){
   const days=/3|three|drei/.test(q)?3:/2|two|zwei/.test(q)?2:1
-  return [['Timanfaya → El Golfo','Jameos del Agua → Arrieta → Famara','Papagayo → Playa Blanca'].slice(0,days).map((text,i)=>say('Day ','Tag ')+(i+1)+' · '+text).join('\n'),[0,5,6,8,3,1,7].slice(0,[0,2,5,7][days])]
+  return islandTrip(days)
  }
  const ids=places.flatMap(([n,t,z,d],i)=>q.split(/\s+/).some(w=>w.length>3&&normalize([n,labels[t],labels[z],d].join(' ')).includes(w))?[i]:[])
  return ids.length?[places[ids[0]][3],ids]:[say('Ask about the pool, beaches, food, weather or a 3-day trip.','Fragt nach Pool, Stränden, Essen, Wetter oder einer 3-Tage-Tour.')]

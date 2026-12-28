@@ -53,14 +53,23 @@ const modes={
  walk:tr('A pie','On foot','Zu Fuß'),
  drive:tr('En coche','By car','Mit Auto')
 }
+const northTour={
+ title:tr('Cueva de los Verdes y el norte','Cueva de los Verdes and the north','Cueva de los Verdes und der Norden'),
+ mode:'drive',duration:'9–10 h',fullDay:true,image:'cueva',
+ tip:tr('Salid de Puerto del Carmen sobre las 09:00. Reservad la Cueva online y llegad 15 minutos antes del turno. La visita guiada dura unos 50 minutos. Después, Jameos del Agua, almuerzo en Arrieta y vistas desde el Mirador del Río. Pasead por Haría antes de volver sobre las 18:30.',
+ 'Leave Puerto del Carmen around 09:00. Book the cave online and arrive 15 minutes before your slot. The guided tour lasts about 50 minutes. Continue to Jameos del Agua, lunch in Arrieta and views from Mirador del Río. Walk around Haría before returning around 18:30.',
+ 'Fahrt gegen 09:00 Uhr in Puerto del Carmen los. Bucht die Höhle online und seid 15 Minuten vor dem Termin da. Die Führung dauert etwa 50 Minuten. Danach folgen Jameos del Agua, Mittagessen in Arrieta und der Mirador del Río. Spaziert durch Haría und plant die Rückkehr gegen 18:30 Uhr.'),
+ stops:[['cueva','10:00'],['jameos','11:30'],['arrieta','13:30'],['mirador','15:30'],['haria','17:00']]
+}
 const tours=[
- {title:tr('Del volcán al océano','From volcano to ocean','Vom Vulkan zum Meer'),mode:'drive',duration:'6–8 h',image:'timanfaya',
+ {title:tr('Del volcán al océano','From volcano to ocean','Vom Vulkan zum Meer'),mode:'drive',duration:'6–8 h',fullDay:true,image:'timanfaya',
  tip:tr('Consultad las entradas a Timanfaya antes de salir. Dejad tiempo para comer en El Golfo y reservad la luz de la tarde para las salinas.','Check Timanfaya admission first. Allow time for lunch in El Golfo and save the afternoon light for the salt pans.','Prüft vorher den Eintritt für Timanfaya. Plant ein Mittagessen in El Golfo ein und besucht die Salinen im Nachmittagslicht.'),
  stops:[['timanfaya','09:30'],['golfo','12:30'],['hervideros','14:30'],['janubio','16:00']]},
  {title:tr('La costa de Puerto del Carmen','Puerto del Carmen on foot','Puerto del Carmen zu Fuß'),mode:'walk',duration:'2–3 h',image:'grande',
  tip:tr('Empezad en la avenida, a la altura del número 51, con un café. Caminad hacia el oeste. Para volver, deshaced el camino por el paseo.','Start with coffee near number 51 on the seafront. Walk west and return along the promenade.','Startet mit einem Kaffee bei Hausnummer 51 an der Promenade. Geht nach Westen und auf demselben Weg zurück.'),
  stops:[['avenida','09:00'],['grande','09:30'],['chica','11:00']]},
- {title:tr('El norte de César Manrique','Manrique’s northern coast','Manriques Norden'),mode:'drive',duration:'6–8 h',image:'jameos',
+ northTour,
+ {title:tr('El norte de César Manrique','Manrique’s northern coast','Manriques Norden'),mode:'drive',duration:'6–8 h',fullDay:true,image:'jameos',
  tip:tr('Ajustad los horarios a las entradas. Si el risco está cubierto, cambiad el mirador por un paseo por Punta Mujeres.','Plan around admission times. If clouds hide the cliffs, swap the viewpoint for a walk through Punta Mujeres.','Richtet euch nach den Einlasszeiten. Bei tiefen Wolken ist Punta Mujeres eine Alternative zum Aussichtspunkt.'),
  stops:[['cactus','10:00'],['jameos','11:45'],['arrieta','13:30'],['mirador','16:00']]},
  {title:tr('Entre cráteres y viñedos','Craters and vineyards','Krater und Weinberge'),mode:'drive',duration:'3–4 h',image:'geria',
@@ -69,13 +78,13 @@ const tours=[
  {title:tr('Un paseo hasta Matagorda','A walk to Matagorda','Spaziergang nach Matagorda'),mode:'walk',duration:'2–3 h',image:'matagorda',
  tip:tr('Id hacia el este por el paseo marítimo. Si empieza a soplar el viento, acortad la vuelta en Los Pocillos.','Follow the promenade east. If the wind picks up, turn back at Los Pocillos.','Folgt der Promenade nach Osten. Bei starkem Wind kehrt schon in Los Pocillos um.'),
  stops:[['grande','16:00'],['pocillos','17:00'],['matagorda','18:00']]},
- {title:tr('Pueblos y atardecer en Famara','Villages and a Famara sunset','Dörfer und Abendlicht in Famara'),mode:'drive',duration:'6–8 h',image:'olas',
+ {title:tr('Pueblos y atardecer en Famara','Villages and a Famara sunset','Dörfer und Abendlicht in Famara'),mode:'drive',duration:'6–8 h',fullDay:true,image:'olas',
  tip:tr('El domingo podéis empezar antes para el mercadillo de Teguise. Adaptad la última parada a la puesta de sol y llevad una chaqueta.','On Sunday start early for Teguise market. Time your last stop for sunset and take a jacket.','Sonntags lohnt ein früher Start zum Markt in Teguise. Plant Famara zum Sonnenuntergang ein und nehmt eine Jacke mit.'),
  stops:[['teguise','11:00'],['haria','13:30'],['famara','17:00']]}
 ]
 const routeFilters=[tr('Todas','All','Alle'),tr('Sin coche','No car','Ohne Auto'),tr('Medio día','Half day','Halber Tag'),tr('Día completo','Full day','Ganzer Tag')]
 const getStops=tour=>tour.stops.map(([slug])=>photos.indexOf(slug))
-const shortTour=tour=>tour.duration!=='6–8 h'
+const shortTour=tour=>!tour.fullDay
 $('plans').innerHTML=`<div class="titleRow"><div><b>${tr('Desde Gacomar','From Gacomar','Ab Gacomar')}</b>
 <h2>${tr('¿Qué hacemos hoy?','What shall we do today?','Was machen wir heute?')}</h2></div><div id="routeFilters"></div></div>
 <div id="tourList"></div><button class="outline" id="allTours"></button>`
@@ -102,24 +111,50 @@ function renderTours(){
   $('tourList').append(card)
  }
  $('allTours').hidden=shown.length<=3
- $('allTours').innerHTML=(allTours?tr('Ver menos','Show fewer','Weniger anzeigen'):tr('Ver las 6 rutas','See all 6 routes','Alle 6 Touren'))+icon(allTours?'arrow-up':'chevron-down')
+ $('allTours').innerHTML=(allTours?tr('Ver menos','Show fewer','Weniger anzeigen'):tr(`Ver las ${shown.length} rutas`,`See all ${shown.length} routes`,`Alle ${shown.length} Touren`))+icon(allTours?'arrow-up':'chevron-down')
 }
 $('allTours').onclick=()=>{allTours=!allTours;renderTours();if(!allTours)$('plans').scrollIntoView()}
 function openTour(tour){
  const panel=$('journey')
  const stops=getStops(tour)
- const route=new URLSearchParams({api:1,origin:tour.mode==='drive'?'Puerto del Carmen, Lanzarote':mapLabel(stops[0]),destination:mapLabel(stops.at(-1)),waypoints:stops.slice(tour.mode==='drive'?0:1,-1).map(mapLabel).join('|'),travelmode:tour.mode==='drive'?'driving':'walking'})
+ const home='Puerto del Carmen, Lanzarote'
+ const points=stops.map(mapLabel)
+ if(tour.mode==='drive')points.unshift(home)
+ // Split at lunch to keep each leg within the mobile Maps waypoint limit.
+ const legs=tour===northTour?[points.slice(0,4),[...points.slice(3),home]]:[points]
+ const maps=legs.map((leg,i)=>{
+  const route=new URLSearchParams({api:1,origin:leg[0],destination:leg.at(-1),waypoints:leg.slice(1,-1).join('|'),travelmode:tour.mode==='drive'?'driving':'walking'})
+  const label=legs.length===1?tr('Abrir ruta','Open route','Route öffnen'):i===0?tr('Hasta Arrieta','To Arrieta','Bis Arrieta'):tr('Desde Arrieta y vuelta','From Arrieta and back','Ab Arrieta und zurück')
+  return `<a class="dark" href="https://www.google.com/maps/dir/?${route}" target="_blank" rel="noopener">${label} · Google Maps ↗</a>`
+ }).join('')
  panel.innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>
  <b>${modes[tour.mode]} · ${tour.duration}</b><h3>${tour.title}</h3><p>${tour.tip}</p>
+ ${tour===northTour?`<p><a href="https://www.cactlanzarote.com/es/visita/cueva-de-los-verdes" target="_blank" rel="noopener">${tr('Entradas para la Cueva','Cave tickets','Tickets für die Höhle')} ↗</a></p>`:''}
  <small>${tr('Horario orientativo · Pulsa cada parada para ver su ficha','Suggested times · Tap a stop to see details','Zeitvorschlag · Für Details auf den Stopp tippen')}</small>
  <div class="schedule">${stops.map((id,j)=>`<button><time>${tour.stops[j][1]}</time>${photo(id)}${places[id][0]}${icon('chevron-right')}</button>`).join('')}</div>
- <a class="dark" href="https://www.google.com/maps/dir/?${route}" target="_blank" rel="noopener">${tr('Abrir ruta','Open route','Route öffnen')} · Google Maps ↗</a>`
+ ${maps}`
  panel.querySelector('.close').onclick=()=>panel.close()
  panel.querySelectorAll('.schedule button').forEach((b,j)=>b.onclick=()=>openPlace(stops[j]))
  panel.showModal()
  panel.scrollTop=0
 }
 renderTours()
+function openNorthLink(){
+ if(location.hash==='#cueva')openTour(northTour)
+}
+window.addEventListener('hashchange',openNorthLink)
+$('journey').addEventListener('close',()=>{
+ if(location.hash==='#cueva')history.replaceState(null,'',location.pathname+location.search)
+})
+openNorthLink()
+
+function islandTrip(days){
+ const north=getStops(northTour)
+ const trips=[[0,5],north,[1,7]].slice(0,days)
+ const text=tr('Día','Day','Tag')
+ return [trips.map((ids,i)=>text+' '+(i+1)+' · '+ids.map(id=>places[id][0]).join(' → ')).join('\n')+(days>1?'\n\n'+northTour.tip:''),trips.flat()]
+}
+
 const foodCards=[
  ['desayuno','El Kiosko','Avenida de las Playas, 51',tr('Una pausa en el paseo','A seafront break','Pause am Meer'),tr('Una parada para tomar algo entre la avenida y la playa. Preguntad por el café con leche y leche, con un toque de leche condensada.','Stop for a drink by the beach. Ask about a café con leche y leche, a coffee sweetened with condensed milk.','Eine Pause am Strand. Probiert einen Café con leche y leche, Kaffee mit Milch und süßer Kondensmilch.')],
  ['pescado','Puerto Bahía','Avenida del Varadero, 6',tr('Pescado junto al puerto','Fish by the harbour','Fisch am Hafen'),tr('Tras el paseo por el casco antiguo, preguntad por la pesca del día y comprobad si el precio es por pieza o por peso.','After an old town walk, ask for the catch of the day and check whether it is priced by weight or by the piece.','Fragt nach dem Altstadtbummel nach dem Tagesfang und ob der Preis pro Stück oder nach Gewicht gilt.')],

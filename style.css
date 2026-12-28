@@ -288,3 +288,4 @@ input::placeholder{color:#63726c}
 @media(max-width:850px){.travel{grid-template-columns:1fr}}
 @media(max-width:400px){nav{font-size:12px}#routeFilters button{padding:8px}}
 @media(max-height:500px){header{position:static}html{scroll-padding-top:0}}
+#journey .dark + .dark{margin-top:10px}
