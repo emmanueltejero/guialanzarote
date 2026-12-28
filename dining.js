@@ -1,5 +1,5 @@
 // Google Maps snapshot from 2026-04-06. Ratings are static.
-const diningSource='https://github.com/cactuslanzaroteit/lanzarote-restaurant-campaign/blob/ad863a5ccb72e842dee2ccb91d2c4a6bec1180ea/data/lanzarote-restaurants.json'
+// https://github.com/cactuslanzaroteit/lanzarote-restaurant-campaign/blob/ad863a5ccb72e842dee2ccb91d2c4a6bec1180ea/data/lanzarote-restaurants.json
 function venue(name,town,address,types,score,reviews,id,tip){
  const query=new URLSearchParams({api:1,query:[name,address,town,'Lanzarote'].join(', '),query_place_id:id})
  return {name,town,address,types,score,reviews,tip,url:'https://www.google.com/maps/search/?'+query}
@@ -77,11 +77,10 @@ const homeTown='Puerto del Carmen'
 const diningTowns=[...new Set(venues.map(v=>v.town))].sort((a,b)=>a.localeCompare(b,lang))
 const diningScore=v=>v.score.toLocaleString(lang)
 const diningReviews=v=>v.reviews.toLocaleString(lang)+' '+tr('reseñas','reviews','Rezensionen')
-const diningSourceLink=`<a href="${diningSource}" target="_blank" rel="noopener">${tr('Fuente','Source','Quelle')} ↗</a>`
 $('food').insertAdjacentHTML('afterbegin',`
 <b>${venues.length} ${tr('sitios','places','Lokale')} · ${diningTowns.length} ${tr('localidades','towns','Orte')}</b>
 <h2>${foodTitle}</h2>
-<p>${tr('Seleccionamos locales con al menos 4,5 sobre 5 y 100 reseñas. Las valoraciones son orientativas. Consultad la nota actual y los horarios en Google Maps.','We picked places with at least 4.5 stars and 100 reviews. Ratings are a guide. Check Google Maps for current ratings and opening hours.','Wir haben Lokale mit mindestens 4,5 Sternen und 100 Rezensionen ausgewählt. Die Bewertungen dienen zur Orientierung. Aktuelle Bewertungen und Öffnungszeiten findet ihr auf Google Maps.')} ${diningSourceLink}</p>
+<p>${tr('Seleccionamos locales con al menos 4,5 sobre 5 y 100 reseñas. Las valoraciones son orientativas. Consultad la nota actual y los horarios en Google Maps.','We picked places with at least 4.5 stars and 100 reviews. Ratings are a guide. Check Google Maps for current ratings and opening hours.','Wir haben Lokale mit mindestens 4,5 Sternen und 100 Rezensionen ausgewählt. Die Bewertungen dienen zur Orientierung. Aktuelle Bewertungen und Öffnungszeiten findet ihr auf Google Maps.')}</p>
 <div id="diningTypes">${Object.entries(diningTypes).map(([type,[label,slug]])=>
  `<button data-type="${type}"><img loading="lazy" src="fotos/${slug}.webp" alt="">${label}</button>`).join('')}</div>
 <div class="diningTools">

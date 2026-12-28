@@ -310,7 +310,7 @@ input::placeholder{color:#63726c}
 #diningList p{font-size:15px;margin:12px 0 20px}
 #diningList small{margin-top:auto;display:flex;align-items:center;gap:6px}
 #diningList .icon{width:16px}
-#diningList a,#diningList button,#food>p a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#diningList a,#diningList button{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #diningList a{align-self:flex-start;margin-top:10px;font-size:14px}
 #diningList>p{grid-column:1/-1}
 .diningCredits{display:block;color:#546761;margin:22px 0}
