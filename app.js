@@ -14,6 +14,7 @@ const places = [
  ["Casa Museo del Campesino", "Cultura", "Centro", "En Mozaga, busca el Monumento a la Fecundidad junto a las casas blancas. Los patios y talleres muestran cómo se trabajaba en el campo y qué oficios tradicionales se conservan. Consulta la programación si quieres participar en un taller.", "campesino monumento artesania mozaga talleres manrique"],
  ["Castillo de San José", "Cultura", "Este", "El Museo Internacional de Arte Contemporáneo (MIAC) ocupa una fortaleza del siglo XVIII en Arrecife. Recorre las salas de piedra y fíjate en cómo los ventanales enmarcan el puerto de los Mármoles.", "miac castillo museo arte contemporaneo arrecife fortaleza"]
 ]
+if(descriptions)places.forEach((place,i)=>place[3]=descriptions[i])
 const $ = id => document.getElementById(id)
 const fav = new Set(JSON.parse(localStorage.getItem('favoritos') || '[]'))
 let onlySaved=false, category='Todo'
@@ -35,11 +36,11 @@ function photo(i){
 function render(){
  $('explore').classList.toggle('active',!onlySaved)
  $('saved').classList.toggle('active',onlySaved)
- document.querySelector('#places h2').textContent=onlySaved?'Mis guardados':'Explora la isla'
+ document.querySelector('#places h2').textContent=onlySaved?tr('Mis guardados','Saved places','Favoriten'):tr('Explora la isla','Explore the island','Entdeckt die Insel')
  $('filters').replaceChildren()
  for(const c of new Set(['Todo','CACT',...places.map(p=>p[1])])){
   const button=document.createElement('button')
-  button.textContent=c
+  button.textContent=labels[c]
   if(category===c) button.className='on'
   button.onclick=()=>{category=c;render()}
   $('filters').append(button)
@@ -48,7 +49,7 @@ function render(){
  places.forEach(([name,type,zone],i)=>{
   if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='CACT'?!isCentre(i):category!==type)))return
   const card=document.createElement('article')
-  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${type.toUpperCase()} · ${zone.toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="Guardar ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
+  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${labels[type].toUpperCase()} · ${labels[zone].toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="${tr('Guardar','Save','Speichern')} ${name}" aria-pressed="${fav.has(i)}">${fav.has(i)?'♥':'♡'}</button>`
   card.firstChild.onclick=()=>openPlace(i)
   card.lastChild.onclick=()=>{
    if(!fav.delete(i))fav.add(i)
@@ -57,7 +58,7 @@ function render(){
   }
   $('grid').append(card)
  })
- if(!$('grid').children.length)$('grid').textContent='Sin lugares guardados aquí. Pulsa ♡ para añadirlos.'
+ if(!$('grid').children.length)$('grid').textContent=tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
 }
 const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2020/04/Timanfaya_PaisajeVolca%CC%81nico_10_LR_%C2%A9-Turismo-Lanzarote.jpg",
@@ -78,9 +79,9 @@ const officialPhotos = [
 
 function openPlace(i){
  const [name,type,zone,description]=places[i]
- const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">Planifica tu visita en CACT ↗</a>`:''
+ const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">${tr('Planifica tu visita en CACT','Plan your CACT visit','CACT-Besuch planen')} ↗</a>`:''
  const mapName=i===0?'Islote de Hilario, Montañas del Fuego':name
- $('detail').innerHTML=`<button class="close" aria-label="Cerrar">×</button>${photo(i)}<b>${zone} · ${type}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">Fuente · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapName+', Lanzarote')}">Ver en Google Maps ↗</a>${visit}`
+ $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${tr('Fuente','Source','Quelle')} · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapName+', Lanzarote')}">Google Maps ↗</a>${visit}`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
  $('detail').showModal()
 }
@@ -94,6 +95,8 @@ function answer(question){
  const alias = /montanas? del fuego|islote de hilario/.test(q)?'timanfaya':/miac/.test(q)?'castillo':null
  const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
+ const reply=visitorAnswer(q,direct,centres)
+ if(reply)return reply
  if(/horario|precio|abierto|entrada|tarifa/.test(q)&&(isCentre(direct)||centres)){
   return ['Abre la ficha y pulsa «Planifica tu visita en CACT» para consultar los horarios, tarifas y condiciones de acceso actualizados.',isCentre(direct)?[direct]:centreIds]
  }
@@ -136,7 +139,7 @@ function ask(q){
  }
  $('chat').querySelector('input').focus()
 }
-message('¡Hola! Soy Lúa. Te recomiendo lugares de esta guía por zona o interés y preparo rutas de hasta tres días. También puedes preguntarme por el tiempo en Famara o en otra zona. ¿Qué te apetece hacer?')
+message(tr('¡Hola! Soy Lúa. Pregúntame por Gacomar, las playas, las rutas o el tiempo.','Hi, I’m Lúa. Ask me about Gacomar, beaches, trips or the weather.','Hallo, ich bin Lúa. Fragt mich nach Gacomar, Stränden, Ausflügen oder dem Wetter.'))
 $('talk').onclick=()=>ask()
 $('chat').querySelector('button').onclick=()=>$('chat').close()
 for(const button of $('ideas').children)button.onclick=()=>ask(button.textContent)

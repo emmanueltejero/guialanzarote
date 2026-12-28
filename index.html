@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Isla Lava · Guía de Lanzarote</title>
-<link rel="stylesheet" href="style.css?v=tiempo2">
-<header><strong><svg width="48" height="38" viewBox="0 0 48 38"><circle cx="31" cy="12" r="10" fill="#ef693e"/><path fill="currentColor" d="M0 29L15 10H22L33 23L38 19L48 29ZM2 32Q12 29 24 32T46 32Q36 39 24 36T2 35"/></svg>Isla Lava</strong><nav><button id="explore">Explorar</button><button id="saved">♡ Guardados</button></nav><button class="dark" id="talk">✦ &nbsp; Pregunta a Lúa</button></header>
-<main><button id="forecast" aria-haspopup="dialog"><span aria-hidden="true">☀</span><strong>El tiempo</strong><small id="today">Lanzarote</small><em>Ver 7 días →</em></button><section class="hero"><div><b>ISLAS CANARIAS &nbsp; / &nbsp; ESPAÑA</b><h1>Lanzarote</h1>
+<title>Gacomar · Puerto del Carmen</title>
+<link rel="stylesheet" href="style.css?v=gacomar1">
+<header><strong><svg width="48" height="38" viewBox="0 0 48 38"><circle cx="31" cy="12" r="10" fill="#ef693e"/><path fill="currentColor" d="M0 29L15 10H22L33 23L38 19L48 29ZM2 32Q12 29 24 32T46 32Q36 39 24 36T2 35"/></svg>Gacomar</strong><nav><a href="#guest" id="stay">Estancia</a><button id="explore">Explorar</button><button id="saved">♡ Guardados</button></nav><button class="dark" id="talk">✦ &nbsp; Pregunta a Lúa</button><select id="language" aria-label="Idioma / Language / Sprache"><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option></select></header>
+<main><button id="forecast" aria-haspopup="dialog"><span aria-hidden="true">☀</span><strong>El tiempo</strong><small id="today">Puerto del Carmen</small><em>Ver 7 días →</em></button><section class="hero"><div><b>PUERTO DEL CARMEN · LANZAROTE</b><h1>Gacomar</h1>
 <p>Descubre la isla a tu ritmo con Lúa, tu guía virtual.</p>
 <form><span>✦</span><input aria-label="Pregunta a Lúa" placeholder="¿Qué te gustaría descubrir?" required maxlength="300"><button aria-label="Enviar">↑</button></form>
-<div id="ideas"><button>Ruta de 3 días</button><button>Playas tranquilas</button><button>Dónde comer</button></div></div><a class="credit" href="https://turismolanzarote.com/wp-content/uploads/2017/03/Famara_Jeziel_3.jpg" target="_blank" rel="noopener">Famara · Turismo de Lanzarote / Jeziel ↗</a></section>
+<div id="ideas"><button>Ruta de 3 días</button><button>Playas tranquilas</button><button>Dónde comer</button></div></div><a class="credit" href="https://www.airbnb.es/rooms/39251557">Gacomar · Airbnb ↗</a></section>
+<section id="guest"></section>
 <section id="places"><h2>Explora la isla</h2><div id="filters"></div><div id="grid"></div></section></main>
+<dialog id="album"><button class="close" aria-label="Cerrar">×</button><img alt=""><p></p></dialog>
 <dialog id="detail"></dialog>
 <dialog id="chat"><button class="close" aria-label="Cerrar">×</button><h2>✦ Lúa</h2><div id="log" aria-live="polite"></div><form><input aria-label="Mensaje" placeholder="Escribe tu pregunta…" required maxlength="300"><button aria-label="Enviar">↑</button></form></dialog>
 <dialog id="weather" aria-labelledby="weatherTitle"><button class="close" aria-label="Cerrar">×</button><h2 id="weatherTitle">El tiempo</h2>
 <label>Previsión de 7 días en <select id="town"></select></label>
 <div id="week" aria-live="polite"></div>
-<small>Datos de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Hora canaria · <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/arrecife-id35004" target="_blank" rel="noopener">Consultar AEMET</a></small></dialog>
-<script src="app.js?v=tiempo2"></script><script src="weather.js?v=tiempo2"></script></html>
+<small>Datos de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Hora canaria · <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/tias-id35028" target="_blank" rel="noopener">Consultar AEMET</a></small></dialog>
+<footer><a href="Gacomar-QR.pdf" target="_blank" rel="noopener">Gacomar · QR (PDF) ↗</a></footer>
+<script src="guest.js?v=gacomar1"></script><script src="app.js?v=gacomar1"></script><script src="weather.js?v=gacomar1"></script></html>

@@ -9,7 +9,7 @@ strong{font:bold 29px Georgia;letter-spacing:-1px;gap:8px}
 nav{gap:36px}
 .active{color:#bc4526}
 .dark,#filters button.on{background:#123d3b;color:white;border-radius:32px;padding:14px 22px;text-decoration:none}
-.hero{position:relative;color:white;background:linear-gradient(90deg,rgba(6,31,37,.79),rgba(6,31,37,.48) 42%,transparent 80%),url(fotos/famara.webp) center 52%/cover;padding:clamp(70px,6vw,120px) 7% 9%}
+.hero{position:relative;color:white;background:linear-gradient(90deg,rgba(6,31,37,.79),rgba(6,31,37,.48) 42%,transparent 80%),url(gacomar/30.webp) center 52%/cover;padding:clamp(70px,6vw,120px) 7% 9%}
 b{font-size:12px;letter-spacing:2.5px}
 h1,h2,h3{font:normal 48px Georgia;margin:0;letter-spacing:-.045em}
 h1{font-size:clamp(76px,9vw,162px);line-height:1.04;margin-top:12px}
@@ -52,7 +52,7 @@ header{height:66px;padding:0 4%}
 strong{font-size:22px;gap:2px}
 nav{gap:10px;font-size:13px}
 #talk{display:none}
-.hero{padding:46px 5% 140px;background-position:65% center;background-image:linear-gradient(#06242bc9,#06242b77 65%,#06242b20),url(fotos/famara.webp)}
+.hero{padding:46px 5% 140px;background-position:65% center;background-image:linear-gradient(#06242bc9,#06242b77 65%,#06242b20),url(gacomar/30.webp)}
 .hero form,.hero p,#ideas{width:100%;max-width:none}
 .hero p{margin:10px 0 19px}
 h1{font-size:19vw}
@@ -96,4 +96,32 @@ h2{font-size:38px}
  #forecast span,#forecast em{grid-row:1/3}
  #forecast em{grid-column:3}
  #forecast small{grid-column:2;font-size:13px}
+}
+#language{font:inherit;color:inherit;background:white;padding:8px;border:1px solid #bac9c6;border-radius:12px}
+#guest{padding:42px 6%;background:#f5efdf}
+#guest h2{margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:26px 0}
+.gallery button{text-align:left;font-weight:bold;font-size:15px}
+.gallery img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:16px;margin-bottom:9px}
+#album{width:fit-content;padding:12px}
+#album img{display:block;max-width:83vw;max-height:76vh;border-radius:16px}
+#album p{margin:8px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.links a{background:#123d3b;color:white;padding:13px 18px;border-radius:22px;text-decoration:none}
+details{border-top:1px solid #123d3b40;padding:16px 0;line-height:1.55}
+summary{cursor:pointer;font-weight:bold}
+details p{max-width:750px}
+footer{text-align:center;padding:30px;background:#123d3b;color:white}
+@media(max-width:980px){
+ #talk{display:none}
+ nav{gap:16px}
+}
+@media(max-width:700px){
+ header{height:auto;flex-wrap:wrap;padding:9px 5%}
+ nav{order:3;flex-basis:100%;justify-content:space-between;padding-top:10px}
+ #forecast small{font-size:11px}
+ .gallery,.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .gallery button,.links a{font-size:13px;overflow-wrap:anywhere}
+ .links a{padding:13px;border-radius:14px}
+ .hero p{max-width:100%}
 }
