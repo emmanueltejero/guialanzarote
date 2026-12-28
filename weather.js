@@ -34,6 +34,7 @@ function sky(code){
 }
 const dayLabel=new Intl.DateTimeFormat(lang,{weekday:'short',day:'numeric',month:'short',timeZone:'Atlantic/Canary'})
 let request
+let forecastForPlan=null
 async function showWeather(question='',preview=false){
  const query=normalize(question)
  const match=Object.keys(towns).find(name=>query.includes(normalize(name)))
@@ -59,6 +60,8 @@ async function showWeather(question='',preview=false){
    const day=dayLabel.format(new Date(date+'T12:00Z'))
    return [i===0?tr('Hoy','Today','Heute'):i===1?tr('Mañana','Tomorrow','Morgen'):day,sky(code),Math.round(max)+'° / '+Math.round(min)+'°',tr('Lluvia ','Rain ','Regen ')+Math.round(rain)+tr(' % · Viento máx. ',' % · Max wind ',' % · Wind max. ')+Math.round(wind)+' km/h']
   })
+  forecastForPlan={name,daily}
+  window.dispatchEvent(new Event("planforecast"))
   $("today").textContent=name+tr(' · Hoy ',' · Today ',' · Heute ')+days[0][2]
   const focus=/pasado manana|day after tomorrow|ubermorgen/.test(query)?2:/manana|tomorrow|morgen/.test(query)?1:0
   week.replaceChildren()
@@ -75,6 +78,8 @@ async function showWeather(question='',preview=false){
   if(question)message(name+' · '+days[focus].join(' · ')+'\nOpen-Meteo')
  }catch{
   if(controller!==request)return
+  forecastForPlan=null
+  window.dispatchEvent(new Event("planforecast"))
   week.textContent=tr('No se pudo cargar la previsión. Puedes consultar AEMET o volver a intentarlo.','Forecast unavailable. Check AEMET or retry.','Vorhersage nicht verfügbar. AEMET aufrufen oder erneut versuchen.')
   const retry=document.createElement('button')
   retry.textContent=tr('Reintentar','Retry','Erneut versuchen')
