@@ -129,7 +129,11 @@ function message(text,links=[],user=false){
 }
 function ask(q){
  if(!$('chat').open)$('chat').showModal()
- if(q){message(q,[],true);message(...answer(q))}
+ if(q){
+  message(q,[],true)
+  if(isWeather(q)) showWeather(q)
+  else message(...answer(q))
+ }
  $('chat').querySelector('input').focus()
 }
 message('¡Hola! Soy Lúa. Te recomiendo lugares de esta guía por zona o interés y preparo rutas de hasta tres días. ¿Qué te apetece hacer?')

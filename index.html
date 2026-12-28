@@ -6,8 +6,12 @@
 <main><section class="hero"><div><b>ISLAS CANARIAS &nbsp; / &nbsp; ESPAÑA</b><h1>Lanzarote</h1>
 <p>Descubre la isla a tu ritmo con Lúa, tu guía virtual.</p>
 <form><span>✦</span><input aria-label="Pregunta a Lúa" placeholder="¿Qué te gustaría descubrir?" required maxlength="300"><button aria-label="Enviar">↑</button></form>
-<div id="ideas"><button>Ruta de 3 días</button><button>Playas tranquilas</button><button>Dónde comer</button></div></div><a class="credit" href="https://turismolanzarote.com/wp-content/uploads/2017/03/Famara_Jeziel_3.jpg" target="_blank" rel="noopener">Famara · Turismo de Lanzarote / Jeziel ↗</a></section>
+<div id="ideas"><button>Ruta de 3 días</button><button>Playas tranquilas</button><button>Dónde comer</button><button id="forecast">☀ El tiempo</button></div></div><a class="credit" href="https://turismolanzarote.com/wp-content/uploads/2017/03/Famara_Jeziel_3.jpg" target="_blank" rel="noopener">Famara · Turismo de Lanzarote / Jeziel ↗</a></section>
 <section id="places"><h2>Explora la isla</h2><div id="filters"></div><div id="grid"></div></section></main>
 <dialog id="detail"></dialog>
 <dialog id="chat"><button class="close" aria-label="Cerrar">×</button><h2>✦ Lúa</h2><div id="log" aria-live="polite"></div><form><input aria-label="Mensaje" placeholder="Escribe tu pregunta…" required maxlength="300"><button aria-label="Enviar">↑</button></form></dialog>
-<script src="app.js"></script></html>
+<dialog id="weather" aria-labelledby="weatherTitle"><button class="close" aria-label="Cerrar">×</button><h2 id="weatherTitle">El tiempo</h2>
+<label>Previsión de 7 días en <select id="town"></select></label>
+<div id="week" aria-live="polite"></div>
+<small>Datos de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Hora canaria · <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/arrecife-id35004" target="_blank" rel="noopener">Consultar AEMET</a></small></dialog>
+<script src="app.js"></script><script src="weather.js"></script></html>
