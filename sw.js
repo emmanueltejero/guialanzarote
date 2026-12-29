@@ -1,4 +1,4 @@
-const cacheName='gacomar-v27'
+const cacheName='gacomar-v28'
 const files=[
  "local-lua.js?v=1",
  "agenda.js?v=2",
@@ -36,7 +36,7 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar34",
+ "style.css?v=gacomar35",
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",

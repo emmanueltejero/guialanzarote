@@ -711,3 +711,53 @@ main{min-height:calc(100vh - 166px)}
 #movilidad a{display:block;width:fit-content;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 #outingFilter{font:inherit;color:inherit;background:white;border:1px solid #becdc2;border-radius:12px;padding:12px;margin-top:12px;max-width:100%}
 #experienceCards article[hidden]{display:none}
+
+/* Gacomar · portada y navegación */
+#heroCover{background-image:linear-gradient(90deg,#002f33c9,#002b3259 52%,transparent 86%),linear-gradient(0deg,#03272696,transparent 36%),var(--photo,url(fotos/avenida.webp))}
+.heroCopy form,#shortcuts{box-shadow:0 10px 32px #062e3221,0 2px 6px #062e320a}
+.heroCopy h1{text-shadow:0 2px 22px #002b322b}
+#ideas button{background:#06303263;backdrop-filter:blur(8px)}
+#shortcuts button{font-weight:600}
+#shortcuts button:hover{color:var(--clay)}
+.personalMenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:none;padding:0;margin-bottom:38px}
+.personalMenu a:first-child{grid-column:1/-1;width:100%;justify-content:space-between;font-size:clamp(28px,3vw,42px);margin:0}
+.personalMenu a:first-child svg{width:26px;height:26px}
+.personalMenu a:not(:first-child){position:relative;display:flex;align-items:end;isolation:isolate;overflow:hidden;padding:20px;min-height:clamp(145px,13vw,230px);background:#144642;border:none;border-radius:18px;color:white;font:500 clamp(20px,1.9vw,32px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.personalMenu a:not(:first-child)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#001f23eb,transparent 73%),var(--cover) center/cover}
+.personalMenu a[href$="#aventura"]{--cover:url(fotos/cuervo.webp)}
+.personalMenu a[href$="#pareja"]{--cover:url(fotos/papagayo.webp)}
+.personalMenu a[href$="#familia"]{--cover:url(fotos/aqualava.webp)}
+.personalMenu a[href$="#lluvia"]{--cover:url(fotos/cueva.webp)}
+#pageBar{background:#103f3c;color:#fffaf0}
+#pageBar svg{color:#ffcb98}
+#pageBar a,#pageBar button{min-height:38px}
+#experienceCards article,.eventGrid article,.personalCards article,#diningList article{border:1px solid #163b3917;box-shadow:0 4px 16px #163b3908}
+.experienceLinks a,.personalLinks a{padding-block:6px}
+:focus-visible{outline:3px solid #e07745;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .personalMenu a::before{transition:transform .4s}
+ .personalMenu a:hover::before{transform:scale(1.05)}
+ #ideas button:hover{background:#123d3b}
+}
+@media(max-width:900px){
+ #mobileDock{background:#fffdf8f5;backdrop-filter:blur(16px);box-shadow:0 -6px 26px #002f3312}
+ #mobileDock a[aria-current]{background:linear-gradient(#fae9db,transparent);box-shadow:none;border-radius:0 0 16px 16px}
+ #mobileDock #dockLua svg{background:#be4829;box-shadow:0 3px 8px #963e2229}
+ #pageBar{grid-template-columns:auto 1fr auto}
+ #pageBar h1{font-size:clamp(17px,4.6vw,23px);line-height:1.15;overflow-wrap:anywhere}
+ .personalMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+}
+@media(max-width:760px){
+ #heroCover{background-image:linear-gradient(105deg,#002b32b8,#002b325e 76%,#002b3212),linear-gradient(0deg,#032726b3,transparent 48%),var(--photo,url(fotos/avenida.webp));background-position:center,center,57% center;padding-top:38px}
+ .heroCopy p{max-width:31ch;text-wrap:pretty}
+ #heroCover form input{font-size:16px}
+ #heroCover form input::placeholder{font-size:14px}
+ #ideas button,.slider button{min-height:38px}
+ #shortcuts{border-radius:18px}
+ #shortcuts button+button{border-left:1px solid #113c3812}
+ #descubrir{margin-top:30px}
+ .personalMenu a:not(:first-child){min-height:clamp(108px,30vw,160px);padding:13px;border-radius:15px;font-size:clamp(17px,5vw,23px)}
+ #forecast{background:#fff1d8}
+ #experienceCards article,.eventGrid article{border-radius:16px}
+ .experienceLinks a,.personalLinks a{min-height:40px;display:inline-flex;align-items:center}
+}
