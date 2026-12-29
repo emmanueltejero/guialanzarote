@@ -3,7 +3,7 @@ const tourism='https://turismolanzarote.com/'
 const experienceLabels={
  mercados:tr('Mercadillos','Markets','Märkte'),
  bodegas:tr('Bodegas','Wineries','Weingüter'),
- excursiones:tr('Excursiones','Boat trips','Bootsausflüge')
+ excursiones:tr('Excursiones','Day trips','Ausflüge')
 }
 // Regular weekly schedules from the individual Turismo Lanzarote listings.
 const islandMarkets=[
@@ -27,12 +27,24 @@ const experienceOptions={
    tr('Explora el Museo del Vino y sus antiguas prensas. Pregunta qué visitas incluyen una cata de malvasía.','Explore the wine museum and its old presses. Ask which visits include a Malvasía tasting.','Entdecke die alten Pressen im Weinmuseum. Frage nach Führungen mit Malvasía-Verkostung.')]
  ],
  excursiones:[
+  [tr('Delfines y otros cetáceos','Dolphins and whales','Delfine und Wale'),'Waverider Rib Experience','www.waveriderlanzarote.com','672969852',
+   tr('Los avistamientos dependen de la fauna y del mar. Confirma el puerto y las restricciones para menores antes de salir.','Sightings depend on wildlife and sea conditions. Check the harbour and age restrictions.','Sichtungen hängen von Tieren und Seegang ab. Hafen und Altersgrenzen vorab klären.'),'sea',/delfin|cetace|dolphin|whale|waverider|wale\b/],
+  ['Ferry · Fuerteventura','Fred. Olsen Express · Playa Blanca → Corralejo','www.fredolsen.es',null,
+   tr('Pasea por el casco antiguo de Corralejo. Reserva la vuelta y comprueba la documentación. Si llevas coche de alquiler, pide autorización.','Walk around Corralejo old town. Book the return and check ID requirements. Get permission before taking a hire car.','Erkunde die Altstadt von Corralejo. Rückfahrt buchen und Ausweise prüfen. Für Mietwagen vorher eine Genehmigung einholen.'),'islands',/fuerteventura|corralejo|fred.? olsen/],
+  [tr('Senderismo guiado','Guided hiking','Geführte Wanderung'),'Guía en Lanzarote','guiaenlanzarote.com/es','681801727',
+   tr('Pregunta por rutas entre volcanes y elige según desnivel, distancia y edad del grupo. Lleva agua, protección solar y calzado cerrado.','Ask about volcanic trails, elevation gain, distance and suitable ages. Bring water, sun protection and closed shoes.','Frage nach Vulkanwanderungen, Höhenmetern, Strecke und Mindestalter. Wasser, Sonnenschutz und feste Schuhe mitnehmen.'),'land',/senderismo|hiking|trekking|wanderung/],
+  ['Ferry · La Graciosa','Biosfera Express · Órzola → Caleta de Sebo','biosferaexpress.com','928842585',
+   tr('Para ir por libre, cruza desde Órzola y explora Caleta de Sebo a pie. Comprueba la última salida de regreso antes de alejarte del puerto.','Sail from Órzola and explore Caleta de Sebo on foot. Check the last return sailing before leaving the harbour.','Ab Órzola übersetzen und Caleta de Sebo zu Fuß entdecken. Vor dem Losgehen die letzte Rückfahrt prüfen.'),'islands',/graciosa|biosfera express|caleta de sebo/],
+  [tr('Parasailing y motos de agua','Parasailing and jet skis','Parasailing und Jetski'),'Paracraft · Puerto del Carmen / Marina Rubicón','watersports-lanzarote.com/es','619068680',
+   tr('Elige la base más cercana y confirma edad mínima, seguro y condiciones del mar antes de reservar.','Choose the closest base and check minimum age, insurance and sea conditions before booking.','Wähle die nächste Station und prüfe Mindestalter, Versicherung und Seegang vor der Buchung.'),'sea',/parasail|parascending|motos? de agua|jet ?ski|paracraft/],
+  [tr('Excursión privada','Private tour','Privater Ausflug'),'Lanzarote Experience Tours','www.lanzaroteexperiencetours.com','646080585',
+   tr('Propón tus paradas y pide un presupuesto que detalle recogida en Puerto del Carmen, idioma, entradas y regreso.','Suggest stops and request a quote covering Puerto del Carmen pickup, language, admission and return.','Wunschziele nennen und nach Abholung in Puerto del Carmen, Sprache, Eintritten und Rückfahrt fragen.'),'land',/excursion privada|private tour|privater ausflug/],
   ['Catlanza','Puerto Calero · Papagayo','www.catlanza.com','928513022',
-   tr('Navega en catamarán hacia la costa de Papagayo. Confirma la salida y qué incluye la comida.','Sail by catamaran towards Papagayo. Confirm departure and what the meal includes.','Mit dem Katamaran Richtung Papagayo. Abfahrt und Verpflegung bestätigen lassen.')],
+   tr('Navega en catamarán hacia la costa de Papagayo. Confirma la salida y qué incluye la comida.','Sail by catamaran towards Papagayo. Confirm departure and what the meal includes.','Mit dem Katamaran Richtung Papagayo. Abfahrt und Verpflegung bestätigen lassen.'),'sea',/catlanza|catamaran|katamaran/],
   ['Líneas Romero','Órzola · La Graciosa','www.lineasromero.com','928842055',
-   tr('Cruza a La Graciosa y recorre su costa en catamarán. Comprueba si el billete incluye el ferry de vuelta.','Cross to La Graciosa and explore its coast by catamaran. Check whether the return ferry is included.','Erkunde die Küste von La Graciosa per Katamaran. Prüfe, ob die Rückfahrt mit der Fähre enthalten ist.')],
+   tr('Cruza a La Graciosa y recorre su costa en catamarán. Comprueba si el billete incluye el ferry de vuelta.','Cross to La Graciosa and explore its coast by catamaran. Check whether the return ferry is included.','Erkunde die Küste von La Graciosa per Katamaran. Prüfe, ob die Rückfahrt mit der Fähre enthalten ist.'),'islands',/lineas romero|graciosa|catamaran|katamaran/],
   ['Submarine Safaris','Puerto Calero','www.submarinesafaris.com','928512898',
-   tr('Observa el fondo marino desde un submarino. Calcula una hora con el embarque y consulta la edad mínima.','Explore underwater from a submarine. Allow an hour including boarding and check the minimum age.','Im U-Boot die Unterwasserwelt entdecken. Eine Stunde inklusive Einstieg einplanen und Mindestalter prüfen.')]
+   tr('Observa el fondo marino desde un submarino. Calcula una hora con el embarque y consulta la edad mínima.','Explore underwater from a submarine. Allow an hour including boarding and check the minimum age.','Im U-Boot die Unterwasserwelt entdecken. Eine Stunde inklusive Einstieg einplanen und Mindestalter prüfen.'),'sea',/submarino|submarine|u-boot/]
  ]
 }
 const dayNames=[0,1,2,3,4,5,6].map(d=>new Intl.DateTimeFormat(lang,{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2024,0,7+d))))
@@ -42,7 +54,7 @@ const experienceMap=label=>exploreLink('https://www.google.com/maps/search/?api=
 for(const [group,options] of Object.entries(experienceOptions)){
  for(const [name,area,site,phone] of options){
   const links=exploreLink('https://'+site+'/',tr('Visitas y reservas','Tours & booking','Touren & Buchung'))+
-   `<a href="tel:+34${phone}">${tr('Llamar','Call','Anrufen')}</a>`+(group==='bodegas'?experienceMap(name+', '+area):'')
+   (phone?`<a href="tel:+34${phone}">${tr('Llamar','Call','Anrufen')}</a>`:'')+(group==='bodegas'?experienceMap(name+', '+area):'')
   registerFavorite(group+'-'+site,name,experienceLabels[group],area,links)
  }
 }
@@ -80,22 +92,31 @@ function renderExperiences(key,day=-1){
  }
  const wine=key==='bodegas'
  const tip=wine?tr('Reserva la visita con antelación. Si vais a catar, organizad el transporte. Quien conduce no bebe.','Book ahead. Arrange transport for tastings. Drivers should not drink.','Vorab reservieren und Heimfahrt planen. Wer fährt, trinkt keinen Alkohol.'):
- tr('Confirma el punto de embarque y la política de cancelación por mal tiempo antes de reservar.','Confirm the boarding point and weather cancellation policy before booking.','Vor der Buchung Treffpunkt und Stornobedingungen bei schlechtem Wetter prüfen.')
+ tr('Confirma el punto de encuentro y la política de cancelación por mal tiempo antes de reservar.','Confirm the meeting point and weather cancellation policy before booking.','Vor der Buchung Treffpunkt und Stornobedingungen bei schlechtem Wetter prüfen.')
  body.innerHTML=`<p>${tip}</p><div id="experienceCards">${experienceOptions[key].map(([name,area,site,phone,tip])=>`
  <article>${extraHeart(key+'-'+site)}<b>${area}</b><h3>${name}</h3><p>${tip}</p>
- <div class="experienceLinks">${exploreLink('https://'+site+'/',tr('Visitas y reservas','Tours & booking','Touren & Buchung'))}
- <a href="tel:+34${phone}">${tr('Llamar','Call','Anrufen')}</a>${wine?experienceMap(name+', '+area):''}</div></article>`).join('')}</div>`
+ <div class="experienceLinks">${extraCatalog.get(key+'-'+site).links}</div></article>`).join('')}</div>`
+ if(!wine){
+  const filter=document.createElement('select')
+  filter.id='outingFilter'
+  filter.setAttribute('aria-label',experienceLabels.excursiones)
+  for(const [id,title] of [['',tr('Todas las excursiones','All trips','Alle Ausflüge')],['sea',tr('En el mar','At sea','Auf See')],['islands',tr('Otras islas','Other islands','Andere Inseln')],['land',tr('En tierra','On land','An Land')]])filter.add(new Option(title,id))
+  filter.onchange=()=>Array.from($('experienceCards').children).forEach((card,i)=>card.hidden=!!filter.value&&experienceOptions.excursiones[i][5]!==filter.value)
+  $('experienceCards').before(filter)
+  body.insertAdjacentHTML('beforeend',`<div class="experienceLinks">Turismo Lanzarote · ${exploreLink(tourism+'actividades-de-ocio/',tr('Actividades','Activities','Aktivitäten'))} ${exploreLink(tourism+'transporte-maritimo/',tr('Ferris','Ferries','Fähren'))}</div>`)
+ }
 }
 for(const button of $('experienceTabs').children)button.onclick=()=>visitPage('experiencias',{hash:button.dataset.panel})
 function experienceQuestion(text){
  const q=normalize(text)
  if(agendaAnswer(q))return true
- const key=/\b(mercadillos?|mercados?|markets?|markt|markte)\b/.test(q)?'mercados':
+ const matches=experienceOptions.excursiones.filter(row=>row[6].test(q))
+ const key=matches.length||/ferry|ferries|ferris|fahre\b|ausfluge|day trips/.test(q)?'excursiones':/\b(mercadillos?|mercados?|markets?|markt|markte)\b/.test(q)?'mercados':
  /bodega santa barbara/.test(q)?null:/\b(bodegas?|wineries|winery|weingut|weinguter|el grifo|cata de vinos?|wine tasting)\b/.test(q)?'bodegas':
  /catamaran|katamaran|submarino|submarine safaris|catlanza|boat trip|excursion(es)? (en barco\b|maritima)|^excursiones$|bootsausflug/.test(q)?'excursiones':null
  if(!key)return false
  let day=-1
- let result=experienceOptions[key]?.map(([name,area])=>name+' · '+area)
+ let result=(matches.length?matches:experienceOptions[key])?.map(([name,area])=>name+' · '+area)
  if(key==='mercados'){
   day=dayNames.findIndex(name=>q.includes(normalize(name)))
   if(/\b(hoy|today|heute)\b/.test(q))day=canaryWeekday()
