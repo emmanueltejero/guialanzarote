@@ -1,12 +1,13 @@
+const apartmentTitle=tr('Apartamento','Apartment','Ferienwohnung','Appartement','Appartamento')
 const bookingEmail='gacomarpuertodelcarmen@gmail.com'
 const bookingTitle=tr('Reserva directa','Book direct','Direkt buchen','Réservation directe','Prenotazione diretta')
 const bookingCTA=tr('Consultar fechas y precio','Ask about dates and rates','Verfügbarkeit und Preis anfragen','Demander les disponibilités et le tarif','Chiedi disponibilità e prezzo')
 const bookingIntro=tr('Escribe directamente a los anfitriones de Gacomar.','Email your Gacomar hosts directly.','Schreibt direkt an eure Gastgeber im Gacomar.','Écrivez directement à vos hôtes de Gacomar.','Scrivi direttamente ai proprietari di Gacomar.')
-const bookingLink='/estancia/#reserva'
+const bookingLink='/apartamento/'
 $('shortcuts').insertAdjacentHTML('afterend',`
 <a id="bookHome" href="${bookingLink}">
  <img src="gacomar/30.webp" alt="">
- <span><b>Gacomar · ${bookingTitle}</b><small>${bookingCTA} →</small></span>
+ <span><b>${apartmentTitle} Gacomar</b><small>${bookingCTA} →</small></span>
 </a>`)
 const checkInLabel=tr('Entrada','Check-in','Anreise','Arrivée','Arrivo')
 const checkOutLabel=tr('Salida','Check-out','Abreise','Départ','Partenza')

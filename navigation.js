@@ -1,6 +1,7 @@
 // GitHub Pages serves each directory directly. Keep the current document for
 // internal navigation so chat, map state and unsaved form inputs survive.
 const pageNames={
+ apartamento:apartmentTitle,
  agenda:agendaTitle,
  'planes-para-ti':personalTitle,
  inicio:tr('Inicio','Home','Start',"Accueil","Inizio"),playas:labels.Playas,rutas:routesTitle,gastronomia:foodTitle,
@@ -9,6 +10,7 @@ const pageNames={
  favoritos:tr('Favoritos','Saved','Favoriten',"Favoris","Preferiti")
 }
 const pageSections={
+ apartamento:["apartment"],
  agenda:["agenda"],
  'planes-para-ti':['personal'],
  inicio:['forecast','heroCover','shortcuts','bookHome','hoy','descubrir','instalar'],
@@ -44,6 +46,8 @@ function visitPage(key,options={}){
   history.pushState({filter:options.filter},'',path)
  }
  currentPage=key
+ const slot=key==="apartamento"?$("aptBooking"):stayTarget
+ if($("reserva").parentNode!==slot)slot.append($("reserva"))
  const sections=pageSections[key]
  for(const el of document.querySelectorAll('main > :not(dialog)')){
   el.hidden=el===pageBar?key==='inicio':!sections.includes(el.id)
@@ -73,7 +77,8 @@ function visitPage(key,options={}){
  if(hash==='playas')loadCoast()
  if(hash==='servicios')showServices()
  else if(hash==='llegada')$('llegada').scrollIntoView()
- else if(key==='estancia'&&(hash==='reserva'||hash==='movilidad'||mobilityTopics.some(t=>t[0]===hash)))$(hash).scrollIntoView()
+ else if(hash==="reserva"&&["apartamento","estancia"].includes(key))$("reserva").scrollIntoView()
+ else if(key==="estancia"&&(hash==='movilidad'||mobilityTopics.some(t=>t[0]===hash)))$(hash).scrollIntoView()
  else if(hash==='catalogo-playas'||options.catalog)$('places').scrollIntoView()
  else if(hash==='hoy'||hash==='practical')$(hash).scrollIntoView()
  else window.scrollTo(0,0)

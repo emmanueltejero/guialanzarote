@@ -36,6 +36,7 @@
   })
  }
  add(weatherLabel,'Gacomar',['clima meteo forecast viento wind'],()=>$('forecast').click())
+ add(apartmentTitle+" Gacomar",bookingTitle,["apartamento apartment"],()=>visitPage("apartamento"))
  add(bookingTitle,pageNames.estancia,[bookingCTA,"Gacomar email contacto reservar booking"],()=>visitPage("estancia",{hash:"reserva"}))
  add(mobilityTitle,pageNames.estancia,[],()=>visitPage("estancia",{hash:"movilidad"}))
  for(const [id,name,,tip] of mobilityTopics)add(name,mobilityTitle,[tip,({aparcar:"parking aparcamiento",alquilar:"rent a car Cabrera Medina Autos Guayre Autos Elizabeth",guaguas:"bus autobús IntercityBus"})[id]],()=>visitPage("estancia",{hash:id}))

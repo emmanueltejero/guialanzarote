@@ -24,7 +24,7 @@ function slide(delta){
  const [slug,label]=slides[position]
  hero.style.setProperty('--photo',`url("${slug==='pool'?'gacomar/30':'fotos/'+slug}.webp")`)
  $('location').innerHTML=icon('camera')+label
- $('location').href=sources[slug]||'/estancia/#reserva'
+ $('location').href=sources[slug]||'/apartamento/'
  $('location').title=sources[slug]?'Turismo de Lanzarote':'Gacomar'
  $('counter').textContent='0'+(position+1)+' / 04'
 }

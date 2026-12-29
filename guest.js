@@ -105,12 +105,6 @@ el('guest').innerHTML=`
  <div class="links">
  <a href="tel:112">${tr('Emergencias','Emergency','Notruf',"Urgences","Emergenze")} · 112</a></div>`
 const album=el('album')
-document.querySelectorAll('.gallery button').forEach((button,i)=>button.onclick=()=>{
- const image=album.querySelector('img')
- image.src=button.querySelector('img').src
- image.alt=album.querySelector('p').textContent=rooms[i][1]
- album.showModal()
-})
 album.querySelector('button').onclick=()=>album.close()
 const descriptions=tr(null,[
  'Take the park bus along the Volcano Route in the Montañas del Fuego. Check admission before leaving and stay within the designated areas.',
