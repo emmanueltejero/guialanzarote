@@ -1,5 +1,6 @@
-const cacheName='gacomar-v25'
+const cacheName='gacomar-v26'
 const files=[
+ "local-lua.js?v=1",
  "agenda.js?v=2",
  "search.js?v=3",
  "fotos/gran-karting.webp",
@@ -11,7 +12,7 @@ const files=[
  "home.js?v=gacomar26",
  "favorites.js?v=gacomar21", "services.js?v=gacomar24",
  "experiences.js?v=gacomar25", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
- "coast.js?v=gacomar24",
+ "coast.js?v=gacomar25",
  "fotos/bastian.webp",
  "fotos/jablillo.webp",
  "fotos/flamingo.webp",
@@ -39,7 +40,7 @@ const files=[
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",
- "app.js?v=gacomar25",
+ "app.js?v=gacomar26",
  "weather.js?v=gacomar8",
  "guide.js?v=gacomar22",
  "dining.js?v=gacomar24",
@@ -49,7 +50,7 @@ const files=[
  "hoy.js?v=gacomar24",
  "sunset.js?v=gacomar9",
  "install.js",
- "lua.js?v=gacomar19",
+ "lua.js?v=gacomar20",
  "trips.js?v=gacomar17",
  "assets/dm-sans-latin-wght-normal.woff2",
  "assets/fraunces-latin-wght-italic.woff2",

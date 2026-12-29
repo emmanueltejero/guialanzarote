@@ -25,14 +25,8 @@ async function checkLua(){
    luaTools.hidden=false;return
   }
  }catch{}
- try{
-  const res=await fetch(luaEndpoint,{credentials:'omit',signal:AbortSignal.timeout(4500)})
-  if(res.ok&&(await res.json()).ready)luaTools.hidden=false
- }catch{}
-
-
 }
-luaTools.hidden=true
+checkLua()
 function luaFacts(q){
  const words=normalize(q+' '+luaHistory.map(x=>x.question).join(' ')).split(/[^a-z0-9]+/).filter(w=>w.length>3)
  const facts=[
@@ -81,7 +75,7 @@ async function askLua(question){
   inputs.forEach(el=>el.disabled=false)
  }
 }
-new MutationObserver(()=>{if($("chat").open&&luaTools.hidden)checkLua()}).observe($("chat"),{attributes:true,attributeFilter:["open"]})
+
 const mobileLua=document.createElement('button')
 mobileLua.id='mobileLua'
 mobileLua.textContent='✦ Lúa'

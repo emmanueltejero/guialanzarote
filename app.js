@@ -255,6 +255,7 @@ function ask(q){
  if(!$('chat').open)$('chat').showModal()
  if(q){
   message(q,[],true)
+  if(localLua(q))return
   const trip=tripRequest(q)
   if(trip.priority&&trip.days>=1&&trip.days<=7)showTrip(q,trip.days)
   else if(!trip.days&&personalAnswer(q))return

@@ -75,14 +75,7 @@ async function loadCoast(){
  const mode=coast.querySelector('select').value
  const candidates=mode==='near'?coastAreas['Puerto del Carmen']:mode==='walk'?
   ['pocillos','dorada','cucharas','reducto','garita','famara']:['chica','flamingo','jablillo','reducto']
- const options=candidates.map(slug=>{
-  const name=Object.keys(coastAreas).find(n=>coastAreas[n].includes(slug))
-  const d=air[name]?.daily
-  const wind=d?.wind_speed_10m_max?.[0],waves=sea[name]?.daily.wave_height_max?.[0],code=d?.weather_code?.[0]
-  const valid=[wind,waves,code].every(Number.isFinite)
-  const score=valid?wind+waves*20:Infinity
-  return {slug,name,wind,waves,valid,score,rough:valid&&(wind>=30||waves>=1.5||code>=95)}
- }).sort((a,b)=>a.score-b.score)
+ const options=rankCoasts(candidates,air,sea)
  const mild=options.filter(o=>o.valid&&!o.rough)
  status.textContent=mild.length?tr('Menos viento y oleaje previstos en estas zonas','Lower forecast wind and waves in these areas','Weniger Wind und Wellen in diesen Regionen'):
  options.some(o=>o.valid)?tr('Condiciones adversas. Evita el baño y revisa los avisos.','Adverse conditions. Avoid swimming and check warnings.','Ungünstige Bedingungen. Nicht baden und Warnungen beachten.'):
@@ -103,4 +96,15 @@ async function loadCoast(){
   card.onclick=()=>openPlace(i)
   list.append(card)
  }
+}
+
+function rankCoasts(candidates,air,sea){
+ return candidates.map(slug=>{
+  const name=Object.keys(coastAreas).find(n=>coastAreas[n].includes(slug))
+  const d=air[name]?.daily
+  const wind=d?.wind_speed_10m_max?.[0],waves=sea[name]?.daily.wave_height_max?.[0],code=d?.weather_code?.[0]
+  const valid=[wind,waves,code].every(Number.isFinite)
+  const score=valid?wind+waves*20:Infinity
+  return {slug,name,wind,waves,valid,score,rough:valid&&(wind>=30||waves>=1.5||code>=95)}
+ }).sort((a,b)=>a.score-b.score)
 }
