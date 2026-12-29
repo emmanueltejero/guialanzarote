@@ -1,4 +1,4 @@
-const cacheName='gacomar-v21'
+const cacheName='gacomar-v22'
 const files=[
  "search.js?v=1",
  "fotos/gran-karting.webp",
@@ -34,7 +34,7 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar30",
+ "style.css?v=gacomar31",
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",
@@ -49,7 +49,7 @@ const files=[
  "sunset.js?v=gacomar9",
  "install.js",
  "lua.js?v=gacomar19",
- "trips.js?v=gacomar16",
+ "trips.js?v=gacomar17",
  "assets/dm-sans-latin-wght-normal.woff2",
  "assets/fraunces-latin-wght-italic.woff2",
  "assets/fraunces-latin-wght-normal.woff2",

@@ -96,7 +96,9 @@ function tripMaps(day){
  if(points.length)params.set('waypoints',points.join('|'))
  return mapsUrl+'dir/?'+params
 }
-function tripCards(container,days){
+function tripCards(container,days,changed){
+ container.parentElement.querySelector('.tripTools')?.remove()
+ tripTools(container,days)
  container.replaceChildren()
  for(const [i,day] of days.entries()){
   const card=document.createElement('article')
@@ -108,6 +110,19 @@ function tripCards(container,days){
   card.querySelector('div').textContent=day.tip
   const section=card.querySelector('section')
   section.insertAdjacentHTML('beforeend',day.stops.length?atlasLink(tripMaps(day),(day.walking?modes.walk:modes.drive)+' · Google Maps'):atlasLink('https://www.aemet.es/es/eltiempo/prediccion/avisos','AEMET'))
+  if(day.stops.length){
+   const estimate=document.createElement('small')
+   estimate.textContent=travelEstimate(day)
+   const edit=document.createElement('button')
+   edit.textContent=tr('Editar día','Edit day','Tag bearbeiten')
+   edit.onclick=()=>editDay(day,next=>{
+    days[i]=next
+    changed()
+    tripCards(container,days,changed)
+    container.children[i].scrollIntoView({block:'nearest'})
+   })
+   section.append(estimate,edit)
+  }
   container.append(card)
  }
 }
@@ -126,8 +141,15 @@ function refreshTrips(){
   panel.innerHTML='<summary></summary><p></p><div class="tripCards"></div><button></button>'
   panel.querySelector('summary').textContent=days[0].date+' · '+days.length+' '+tr('días','days','Tage')+' · '+days[0].stops.map(tripNames).join(' → ')
   panel.querySelector('p').textContent=advice
-  tripCards(panel.querySelector('.tripCards'),days)
   const remove=panel.querySelector('button')
+  const summary=panel.querySelector('summary')
+  const prefix=summary.textContent.split(' · ').slice(0,2).join(' · ')
+  tripCards(panel.querySelector('.tripCards'),days,()=>{
+   list[index].advice=''
+   localStorage.setItem(tripKey,JSON.stringify(list))
+   panel.querySelector('p').textContent=tr('Cambios guardados','Changes saved','Änderungen gespeichert')
+   summary.textContent=prefix+' · '+days[0].stops.map(tripNames).join(' → ')
+  })
   remove.textContent=tr('Eliminar viaje','Delete trip','Reise löschen')
   remove.onclick=()=>{
    if(!confirm(tr('¿Eliminar este viaje?','Delete this trip?','Diese Reise löschen?')))return
@@ -163,19 +185,49 @@ function showTrip(question,count){
  kids.checked=!/sin ninos|without kids|ohne kinder/.test(q)&&/nino|familia|peques|kids|children|family|kinder/.test(q)
  const interest=panel.querySelector('.interest')
  interest.value=/playa|beach|strand/.test(q)?'sea':/gastronom|comer|food|essen/.test(q)?'food':/museo|museum|arte|cultur|kultur/.test(q)?'culture':/natur|volcan|hiking|senderismo/.test(q)?'nature':''
- let days,revision=0,regions={}
+ const end=document.createElement('label')
+ end.innerHTML=tr('Último día','Last day','Letzter Tag')+' <input type="date">'
+ length.parentElement.after(end)
+ const last=end.firstElementChild
+ let days,revision=0,regions={},edited=false
+ function syncDates(){
+  last.min=start.value
+  last.max=tripDate(start.value,6).toISOString().slice(0,10)
+  last.value=tripDate(start.value,Number(length.value)-1).toISOString().slice(0,10)
+ }
  save.disabled=true
  function update(){
   revision++
   if(!start.value)start.value=localDay()
+  syncDates()
   days=tripDays({q,regions,interest:interest.value,start:start.value,count:Number(length.value),walk:walk.checked,kids:kids.checked})
   panel.querySelector('small').textContent=days.some(d=>d.weather)?tr('Previsión orientativa por zona donde esté disponible.','Forecast by area where available.','Prognose nach Region, soweit verfügbar.'):tr('Sin previsión para estas fechas.','No forecast for these dates.','Keine Vorhersage für diese Tage.')
   save.textContent=tripSave
   delete save.dataset.saved
   advice.textContent=''
-  tripCards(panel.querySelector('.tripCards'),days)
+  tripCards(panel.querySelector('.tripCards'),days,()=>{
+   edited=true
+   revision++
+   advice.textContent=''
+   save.disabled=false
+   save.textContent=tripSave
+   delete save.dataset.saved
+   panel.querySelector('small').textContent=tr('Guarda tu versión antes de cambiar las opciones.','Save your version before changing options.','Vor dem Ändern der Optionen speichern.')
+  })
  }
- panel.onchange=update
+ let previous
+ const controls=[...panel.querySelectorAll('.tripOptions input,.tripOptions select')]
+ function remember(){previous=controls.map(c=>c.type==='checkbox'?c.checked:c.value)}
+ panel.onchange=e=>{
+  if(edited&&!save.dataset.saved&&!confirm(tr('¿Generar otro plan y descartar los cambios?','Generate another plan and discard edits?','Neuen Plan erstellen und Änderungen verwerfen?'))){
+   controls.forEach((c,i)=>c[c.type==='checkbox'?'checked':'value']=previous[i])
+   return
+  }
+  if(e.target===last&&last.value&&last.validity.valid)length.value=1+(last.valueAsNumber-start.valueAsNumber)/86400000
+  edited=false
+  update()
+  remember()
+ }
  save.onclick=()=>{
   if(save.dataset.saved){
    $('chat').close()
@@ -194,10 +246,12 @@ function showTrip(question,count){
  }
  $('log').append(panel)
  update()
+ remember()
  $('log').scrollTop+=panel.getBoundingClientRect().top-$('log').getBoundingClientRect().top
  panel.querySelector('small').textContent=tr('Consultando el tiempo por zona…','Checking regional forecasts…','Regionale Vorhersagen werden geladen …')
  regionalWeather().then(data=>{
   regions=data
+  if(edited)return
   const unchanged=revision===1
   update()
   save.disabled=false
@@ -216,4 +270,106 @@ async function tripAdvice(question,days,box,current){
  }catch{
   if(current())luaStatus.textContent=tr('Itinerario de la guía local.','Itinerary from the local guide.','Reiseplan aus dem lokalen Reiseführer.')
  }
+}
+
+const planLabel=tr('Planificar mi viaje','Plan my trip','Reise planen')
+const newTrip=document.createElement('button')
+newTrip.className='dark tripStart'
+newTrip.textContent=planLabel+' ↗'
+newTrip.onclick=()=>ask(tr('Itinerario de 3 días','3 day itinerary','Reiseplan für 3 Tage'))
+$('tourList').before(newTrip)
+
+function travelEstimate(day){
+ let from=gacPoint,total=0
+ for(const stop of day.stops){
+  const to=guidePoints[stop]||venues.find(v=>v.name===stop)?.coords
+  if(!to)return ''
+  total+=L.latLng(from).distanceTo(to)
+  from=to
+ }
+ if(!total)return ''
+ // Approximate detours from straight-line distances, at 4 or 45 km/h.
+ const minutes=Math.ceil(total*1.35*0.06/(day.walking?4:45)/5)*5
+ const duration=minutes<60?minutes+' min':Math.floor(minutes/60)+' h'+(minutes%60?' '+minutes%60+' min':'')
+ return (day.walking&&minutes>120?tr('Caminata larga','Long walk','Langer Fußweg')+' · ':'')+'≈ '+duration+' · '+tr('desde Gacomar, sin visitas ni vuelta','from Gacomar, excluding visits and return','ab Gacomar, ohne Besuche und Rückfahrt')
+}
+
+function editDay(day,apply){
+ const box=document.createElement('dialog')
+ box.className='dayEdit'
+ box.setAttribute('aria-labelledby','editHeading')
+ const stops=[...day.stops]
+ box.innerHTML=`<h3 id="editHeading">${dayLabel.format(tripDate(day.date,0))}</h3>
+ <label><input type="checkbox"> ${modes.walk}</label><ol></ol>
+ <label>${tr('Añadir parada','Add stop','Stopp hinzufügen')} <select></select></label>
+ <p></p><button class="dark">${tr('Aplicar cambios','Apply changes','Übernehmen')}</button>
+ <button>${tr('Cancelar','Cancel','Abbrechen')}</button>`
+ const walk=box.querySelector('input'),pick=box.querySelector('select'),list=box.querySelector('ol')
+ walk.checked=day.walking
+ const choices=[...photos,...venues.map(v=>v.name)]
+ function draw(){
+  list.replaceChildren()
+  stops.forEach((s,i)=>{
+   const row=document.createElement('li')
+   row.innerHTML='<span></span>'
+   row.firstChild.textContent=tripNames(s)
+   for(const [symbol,action,target] of [['↑',tr('Subir','Move up','Hoch'),i-1],['↓',tr('Bajar','Move down','Runter'),i+1],['×',tr('Quitar','Remove','Entfernen'),null]]){
+    const button=document.createElement('button')
+    button.textContent=symbol
+    button.setAttribute('aria-label',action+' '+tripNames(s))
+    button.disabled=target!==null&&(target<0||target>=stops.length)
+    button.onclick=()=>{
+     stops.splice(i,1)
+     if(target!==null)stops.splice(target,0,s)
+     draw()
+    }
+    row.append(button)
+   }
+   list.append(row)
+  })
+  pick.replaceChildren(new Option(tr('Elige un lugar','Choose a place','Ort auswählen'),''))
+  for(const [label,items] of [[pageNames.descubrir,photos],[foodTitle,choices.slice(photos.length)]]){
+   const group=document.createElement('optgroup')
+   group.label=label
+   for(const s of items.filter(s=>!stops.includes(s)).sort((a,b)=>tripNames(a).localeCompare(tripNames(b),lang)))group.append(new Option(tripNames(s),s))
+   pick.append(group)
+  }
+  pick.disabled=stops.length>=4
+  box.querySelector('.dark').disabled=!stops.length
+  box.querySelector('p').textContent=stops.length+'/4 · '+travelEstimate({stops,walking:walk.checked})
+ }
+ pick.onchange=()=>{if(pick.value)stops.push(pick.value);draw()}
+ walk.onchange=draw
+ box.lastElementChild.onclick=()=>box.close()
+ box.querySelector('.dark').onclick=()=>{
+  box.close()
+  apply({...day,stops,walking:walk.checked,tip:tr('Comprueba horarios y tiempo en destino.','Check opening hours and local weather.','Öffnungszeiten und Wetter vor Ort prüfen.'),weather:''})
+ }
+ box.onclose=()=>box.remove()
+ document.body.append(box)
+ draw()
+ box.showModal()
+}
+
+function tripTools(container,days){
+ const tools=document.createElement('div')
+ tools.className='tripTools'
+ const text='Gacomar · Lanzarote\n\n'+days.map(d=>d.date+' · '+(d.walking?modes.walk:modes.drive)+'\n'+(d.stops.map(tripNames).join(' → ')||d.tip)+'\n'+travelEstimate(d)).join('\n\n')
+ const link=document.createElement('a')
+ link.href='https://wa.me/?text='+encodeURIComponent(text)
+ link.target='_blank'
+ link.rel='noopener noreferrer'
+ link.textContent='WhatsApp ↗'
+ const print=document.createElement('button')
+ print.textContent=tr('Imprimir / PDF','Print / PDF','Drucken / PDF')
+ print.onclick=()=>{
+  const sheet=document.createElement('pre')
+  sheet.id='tripPrint'
+  sheet.textContent=text
+  document.body.append(sheet)
+  window.addEventListener('afterprint',()=>sheet.remove(),{once:true})
+  window.print()
+ }
+ tools.append(link,print)
+ container.before(tools)
 }
