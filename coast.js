@@ -15,13 +15,21 @@ async function regionalData(marine=false){
  const params=new URLSearchParams({latitude:coord(0),longitude:coord(1),timezone:'Atlantic/Canary',
   daily:marine?'wave_height_max':fields.join(','),forecast_days:marine?1:7})
  const base=marine?'marine-api.open-meteo.com/v1/marine':'api.open-meteo.com/v1/forecast'
- const response=await fetch('https://'+base+'?'+params,{signal:AbortSignal.timeout(9000)})
+ if(marine)params.set('current','sea_surface_temperature')
+ const signal=AbortSignal.timeout(9000)
+ const request=()=>fetch('https://'+base+'?'+params,{signal})
+ let response=await request()
+ // Keep the wave forecast if a model rejects the optional temperature field.
+ if(marine&&response.status===400){
+  params.delete('current')
+  response=await request()
+ }
  if(!response.ok)throw Error()
  const rows=await response.json()
  return Object.fromEntries(names.map((name,i)=>{
   const daily=rows[i]?.daily
   if(!daily?.time?.includes(localDay()))throw Error()
-  return [name,{name,daily}]
+  return [name,{name,daily,water:rows[i].current?.sea_surface_temperature}]
  }))
 }
 function regionalWeather(){
@@ -40,11 +48,19 @@ coast.innerHTML=`<b>LANZAROTE · ${tr('HOY','TODAY','HEUTE')}</b><h2>${tr('¿Qu�
 <button id="allSea">${tr('Todas las playas','All beaches','Alle Strände')} ↗</button>
 <button id="planStay">${tr('Planificar mi viaje','Plan my trip','Reise planen')} ↗</button></div>
 <p id="seaStatus" role="status"></p><div id="seaList"></div>
-<small>${tr('Máximos diarios por zona. El oleaje en la costa puede variar. Antes del baño, consulta las banderas y a los socorristas.','Daily area peaks. Surf can vary locally. Check flags and ask lifeguards before swimming.','Tageshöchstwerte der Region. Lokaler Wellengang kann abweichen. Vor dem Baden Flaggen und Badeaufsicht beachten.')} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">AEMET ↗</a></small>`
+<small>${tr('Viento y olas máximos del día y temperatura superficial del agua por zona. El oleaje en la costa puede variar. Antes del baño, consulta las banderas y a los socorristas.','Daily wind and wave peaks and sea surface temperature by area. Surf can vary locally. Check flags and ask lifeguards before swimming.','Maximalwind, maximale Wellenhöhe und aktuelle Wassertemperatur der Region. Lokaler Wellengang kann abweichen. Vor dem Baden Flaggen und Badeaufsicht beachten.')} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">AEMET ↗</a></small>`
 $('allSea').onclick=()=>showPlaces('Playas')
 $('planStay').onclick=()=>ask(tr('Ruta de 3 días','3 day itinerary','Reiseplan für 3 Tage'))
 coast.querySelector('select').onchange=loadCoast
 $('compareSea').onclick=loadCoast
+const seaIcons={
+ wind:'M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h9a3 3 0 1 1-3 3',
+ waves:'M2 9q2.5-4 5 0t5 0t5 0t5 0M2 15q2.5-4 5 0t5 0t5 0t5 0',
+ water:'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 9v9'
+}
+function seaMetric(key,label,value){
+ return `<span class="seaMetric" title="${label}"><svg role="img" aria-label="${label}" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="${seaIcons[key]}"/></svg>${value}</span>`
+}
 async function loadCoast(){
  const button=$('compareSea'),status=$('seaStatus'),list=$('seaList')
  if(button.disabled)return
@@ -70,8 +86,17 @@ async function loadCoast(){
  tr('Sin previsión completa. Explora las playas por ubicación.','Forecast incomplete. Browse beaches by location.','Prognose unvollständig. Strände nach Ort ansehen.')
  for(const {slug,name,wind,waves,valid} of (mild.length?mild:options).slice(0,3)){
   const i=photos.indexOf(slug),card=document.createElement('button')
-  const info=valid?`${Math.round(wind)} km/h · ${waves.toFixed(1)} m`:tr('Sin datos','No data','Keine Daten')
-  card.innerHTML=`${photo(i)}<span>${name}<strong>${places[i][0]} ↗</strong>${info}</span>`
+  const water=sea[name]?.water
+  const fmt=value=>value.toLocaleString(lang,{maximumFractionDigits:1})
+  const badge=mild[0]?.slug===slug?`<span class="seaBadge">${tr('Recomendada hoy','Today’s pick','Heute empfohlen')}</span>`:''
+  const distance=atlasDistance(atlasItems.find(item=>item.place===i))
+  const info=valid?seaMetric('wind',tr('Viento','Wind','Wind'),Math.round(wind)+' km/h')+
+   seaMetric('waves',tr('Oleaje','Waves','Wellen'),fmt(waves)+' m'):tr('Sin previsión','No forecast','Keine Vorhersage')
+  const temp=Number.isFinite(water)?fmt(water)+' °C':'—'
+  card.innerHTML=`${photo(i)}<span class="seaBody">${badge}${name}
+   <strong>${places[i][0]} ↗</strong>
+   <span class="seaStats">${info}${seaMetric('water',tr('Temperatura del agua','Water temperature','Wassertemperatur'),temp)}</span>
+   <span class="seaDistance">Gacomar · ${distance} ${tr('en línea recta','straight line','Luftlinie')}</span></span>`
   card.onclick=()=>openPlace(i)
   list.append(card)
  }

@@ -473,8 +473,17 @@ input::placeholder{color:#63726c}
 .seaBar,#seaList{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .seaBar select{font:inherit;max-width:100%;padding:12px;border:1px solid #becdc2;border-radius:12px;background:white;color:inherit}
 .seaBar button{font-weight:600;min-height:44px}
-#seaList button{flex:1 1 270px;background:#edf3ef;text-align:left;border-radius:16px;display:flex;align-items:center;overflow:hidden;font-size:14px}
-#seaList img.art{margin:0;border-radius:0;width:34%;height:118px;object-fit:cover;position:static}
-#seaList span{padding:10px}
-#seaList strong{margin:5px 0;font-size:16px}
+#seaList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));align-items:stretch}
+#seaList button{background:#edf3ef;text-align:left;border-radius:16px;display:grid;grid-template-columns:29% 1fr;overflow:hidden}
+#seaList img.art{margin:0;border-radius:0;width:100%;height:100%;min-height:128px;object-fit:cover}
+#seaList span{font-size:13px;color:inherit;line-height:1.35}
+#seaList .seaBody{padding:14px;color:#49635c;align-self:center}
+#seaList strong{display:block;margin:3px 0 10px;font-size:21px;color:var(--ink);line-height:1.15}
+#seaList .seaBadge{display:block;width:fit-content;padding:4px 10px;margin-bottom:8px;background:var(--ink);color:white;font-size:12px;border-radius:20px;font-weight:600}
+#seaList .seaStats,#seaList .seaMetric{display:flex;align-items:center;gap:4px}
+#seaList .seaStats{flex-wrap:wrap;gap:6px 12px;color:var(--ink);font-weight:600}
+#seaList .seaMetric{white-space:nowrap}
+#seaList svg{color:var(--clay)}
+#seaList .seaDistance{display:block;margin-top:8px;font-size:12px}
+@media(max-width:420px){#seaList .seaBody{padding:12px 9px}#seaList .seaStats{gap:5px 8px}#seaList strong{font-size:19px}}
 #playas small{display:block;margin-top:16px;line-height:1.55}
