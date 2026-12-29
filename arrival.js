@@ -61,6 +61,7 @@ arrivalShortcut.onclick=()=>visitPage('estancia',{hash:'llegada'})
 document.querySelector('.homeMore').prepend(arrivalShortcut)
 
 function arrivalAnswer(question){
+ if(mobilityReply(normalize(question)))return true
  const q=normalize(question)
  if(!/aeropuerto|airport|flughafen|como llegar a gacomar|how to get to gacomar/.test(q))return false
  const choice=/taxi/.test(q)?0:/bus|guagua|161|261/.test(q)?1:/coche|car hire|driv|mietwagen/.test(q)?2:-1
@@ -71,6 +72,74 @@ function arrivalAnswer(question){
  box.innerHTML=(choice>=0?arrivalCards[choice][3]:'')+`<button>${arrivalTitle} →</button>`
  box.querySelector('button').onclick=()=>{$('chat').close();visitPage('estancia',{hash:'llegada'})}
  $('log').append(box)
+ $('log').scrollTop=$('log').scrollHeight
+ return true
+}
+
+const mobilityTitle=tr('Cómo moverse','Getting around','Unterwegs auf Lanzarote')
+const mobilityTopics=[
+ ['aparcar',tr('Dónde aparcar','Parking','Parken'),/aparc|estacionamiento|parking|parkplatz|parken/,
+ tr('En Gacomar, busca plaza en las calles cercanas. Comprueba las señales, los vados y las zonas reservadas. El mapa muestra opciones cercanas sin garantizar plazas ni tarifas.',
+ 'Near Gacomar, look for street parking. Check signs, driveways and reserved spaces. Map results do not guarantee availability or prices.',
+ 'Suche in den Straßen bei Gacomar. Achte auf Schilder, Einfahrten und reservierte Flächen. Verfügbarkeit und Preise sind nicht garantiert.')],
+ ['alquilar',tr('Alquiler de coches','Car hire','Mietwagen'),/alquil.*(coche|vehiculo)|rent a car|car rental|car hire|mietwagen/,
+ tr('Compara el precio total, la franquicia, la fianza y la política de combustible. Confirma la tarjeta admitida y el coste de la silla infantil o del segundo conductor.',
+ 'Compare the total price, excess, deposit and fuel policy. Check accepted cards and fees for child seats or an additional driver.',
+ 'Vergleiche Gesamtpreis, Selbstbeteiligung, Kaution und Tankregelung. Prüfe akzeptierte Karten und Kosten für Kindersitze oder Zusatzfahrer.')],
+ ['guaguas',tr('Guaguas y transporte público','Buses and public transport','Bus und Nahverkehr'),/guagua|autobus|\bbus(es)?\b|transporte publico|public transport|nahverkehr/,
+ tr('Desde Gacomar, abre el trayecto y elige la hora de salida. Comprueba la parada, los transbordos y la última guagua de vuelta, especialmente en domingos y festivos.',
+ 'Open the route from Gacomar and choose a departure time. Check the stop, connections and last bus back, especially on Sundays and holidays.',
+ 'Öffne die Route ab Gacomar und wähle die Abfahrtszeit. Prüfe Haltestelle, Umstiege und letzten Rückbus, besonders an Sonn- und Feiertagen.')]
+]
+const mobility=document.createElement('section')
+mobility.id='movilidad'
+mobility.className='block'
+mobility.innerHTML=`<h2>${mobilityTitle}</h2><div class="eventGrid"></div>`
+$('practical').before(mobility)
+const mobilityDestinations=['Playa Blanca','Arrecife','Costa Teguise','Puerto Calero','Villa de Teguise','Haría','Famara','Órzola']
+for(const [id,title,,tip] of mobilityTopics){
+ const card=document.createElement('article')
+ card.id=id
+ card.innerHTML=`<h3>${title}</h3><p>${tip}</p>`
+ if(id==='alquilar'){
+  card.innerHTML+=`<p>${tr('Antes de salir, fotografía el coche y confirma dónde devolverlo y cómo entregar las llaves fuera de horario.','Take photos before driving off. Confirm the return point and after-hours key drop.','Fotografiere das Auto vor der Abfahrt. Kläre Rückgabeort und Schlüsselabgabe außerhalb der Öffnungszeiten.')}</p>
+  ${atlasLink('https://turismolanzarote.com/alquiler-de-vehiculos/','Turismo Lanzarote')}
+  ${atlasLink('https://www.cabreramedina.com/','Cabrera Medina')}
+  ${atlasLink('https://autoselizabeth.com/es/','Autos Elizabeth')}
+  ${atlasLink('https://autosguayre.com','Autos Guayre')}`
+ }else{
+  const parking=id==='aparcar'
+  const select=document.createElement('select')
+  select.setAttribute('aria-label',title+' · '+tr('Destino','Destination','Ziel'))
+  if(parking)select.add(new Option('Gacomar',arrivalAddress))
+  select.add(new Option(tr('Aeropuerto','Airport','Flughafen')+' · ACE',airportName))
+  for(const name of mobilityDestinations)select.add(new Option(name,name+', Lanzarote'))
+  if(parking)places.forEach(([name],i)=>select.add(new Option(name,mapLabel(i))))
+  const links=document.createElement('div')
+  select.onchange=()=>{
+   const dest=select.value
+   links.innerHTML=parking?atlasLink(mapsUrl+'search/?'+new URLSearchParams({api:1,query:'aparcamiento cerca de '+dest}),tr('Buscar aparcamiento','Find parking','Parkplätze suchen')):
+    atlasLink(arrivalRoute('transit',arrivalAddress,dest),tr('Ida desde Gacomar','From Gacomar','Ab Gacomar'))+
+    atlasLink(arrivalRoute('transit',dest,arrivalAddress),tr('Volver a Gacomar','Back to Gacomar','Zurück nach Gacomar'))+
+    atlasLink(arrivalBus,tr('Horarios del operador','Bus timetables','Busfahrpläne'))
+  }
+  select.onchange()
+  card.append(select,links)
+ }
+ mobility.firstElementChild.nextElementSibling.append(card)
+}
+const mobilityShortcut=document.createElement('a')
+mobilityShortcut.href='/estancia/#movilidad'
+mobilityShortcut.textContent=mobilityTitle+' →'
+$('guest').querySelector('.links').append(mobilityShortcut)
+function mobilityReply(q){
+ const topic=mobilityTopics.find(t=>t[2].test(q))
+ if(!topic||topic[0]==='guaguas'&&/aeropuerto|airport|flughafen/.test(q))return false
+ message(topic[3])
+ const button=document.createElement('button')
+ button.textContent=topic[1]+' →'
+ button.onclick=()=>{$('chat').close();visitPage('estancia',{hash:topic[0]})}
+ $('log').append(button)
  $('log').scrollTop=$('log').scrollHeight
  return true
 }

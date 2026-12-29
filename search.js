@@ -36,6 +36,8 @@
   })
  }
  add(weatherLabel,'Gacomar',['clima meteo forecast viento wind'],()=>$('forecast').click())
+ add(mobilityTitle,pageNames.estancia,[],()=>visitPage("estancia",{hash:"movilidad"}))
+ for(const [id,name,,tip] of mobilityTopics)add(name,mobilityTitle,[tip,({aparcar:"parking aparcamiento",alquilar:"rent a car Cabrera Medina Autos Guayre Autos Elizabeth",guaguas:"bus autobús IntercityBus"})[id]],()=>visitPage("estancia",{hash:id}))
  add(arrivalTitle,pageNames.estancia,['bus taxi guagua transfer'],()=>visitPage('estancia',{hash:'llegada'}))
  places.forEach(([name,type,zone,tip],i)=>add(name,labels[type]+' · '+labels[zone],[type,tip,isCentre(i)?'CACT':''],()=>openPlace(i)))
  tours.forEach(t=>add(t.title,routesTitle,[modes[t.mode],...getStops(t).map(i=>places[i]?.[0])],()=>openTour(t)))

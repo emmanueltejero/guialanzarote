@@ -702,3 +702,10 @@ main{min-height:calc(100vh - 166px)}
 .eventGrid h4{font:500 23px/1.2 Fraunces,Georgia,serif;margin:9px 0}
 #agenda a,.agendaJump{display:inline-block;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:6px 8px 6px 0}
 .agendaJump,.moreEvents{margin:18px 0}
+
+#movilidad,#movilidad article{scroll-margin-top:145px}
+#movilidad .eventGrid{margin-top:22px;align-items:start}
+#movilidad h3{font-size:24px}
+#movilidad p{font-size:15px;line-height:1.55;margin:13px 0}
+#movilidad select{width:100%;padding:10px;font:inherit;font-size:16px;border:1px solid #becdc2;border-radius:10px;background:var(--paper);color:inherit;margin:5px 0}
+#movilidad a{display:block;width:fit-content;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 0}

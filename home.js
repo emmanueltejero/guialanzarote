@@ -32,6 +32,7 @@ for(const [slug,title,info,action] of collections){
 }
 for(const [label,action] of [
  [agendaTitle,()=>visitPage("agenda")],
+ [tr("Cómo moverse","Getting around","Unterwegs auf Lanzarote"),()=>visitPage("estancia",{hash:"movilidad"})],
  [experienceLabels.mercados,()=>renderExperiences('mercados')],
  [experienceLabels.bodegas,()=>renderExperiences('bodegas')],
  [experienceLabels.excursiones,()=>renderExperiences('excursiones')],
