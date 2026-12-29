@@ -44,6 +44,7 @@
  'GitHub Pages, Open-Meteo und OpenStreetMap können beim Laden der Website, Wetterdaten und Karten eure IP erhalten. Für externe Seiten gelten eigene Richtlinien.',
  'GitHub Pages, Open-Meteo et OpenStreetMap peuvent recevoir votre IP au chargement du site, de la météo et des cartes. Les sites externes ont leurs propres politiques.',
  'GitHub Pages, Open-Meteo e OpenStreetMap possono ricevere il tuo IP caricando sito, meteo e mappe. I siti esterni hanno politiche proprie.'),
+ '<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> · <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> · <a href="https://policies.google.com/privacy">Google</a>',
  tr('Para acceder, corregir o borrar tus datos, limitar el tratamiento, oponerte o solicitar portabilidad, escríbenos. Puedes reclamar ante la AEPD.',
  'Contact us for access, correction, erasure, restriction, objection or portability. You can complain to the AEPD.',
  'Schreibt uns für Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch oder Datenübertragbarkeit. Beschwerden sind bei der AEPD möglich.',
