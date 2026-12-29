@@ -652,3 +652,5 @@ main{min-height:calc(100vh - 166px)}
  .personalFilters a{font-size:13px;padding:10px 12px}
  .personalCards{grid-template-columns:1fr}
 }
+.personalCards .kartPick{aspect-ratio:2;background:var(--ink);color:#ffdfaa;padding:20px 46px 20px 20px;justify-content:center;flex-direction:column;text-align:center;font-size:clamp(20px,2vw,28px)}
+.kartPick svg{height:28px;width:28px}
