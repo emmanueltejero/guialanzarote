@@ -840,3 +840,15 @@ article.sharedCard{outline:3px solid var(--clay);outline-offset:3px}
  .aptGallery button:nth-child(2),.aptGallery button:last-child{grid-column:span 2}
  .aptGallery span{font-size:11px;padding:16px 5px 5px}
 }
+footer{padding:38px var(--edge);font-size:14px;line-height:1.6;color:#e3eee9}
+.footBrand{font:30px Georgia,serif;color:#fffaf0;margin-bottom:4px}
+.footLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:14px auto 20px;border-bottom:1px solid #ffffff35;padding-bottom:14px}
+.footLinks :is(a,button){display:inline-flex;align-items:center;color:white;min-height:44px;font:inherit;padding:0;text-decoration:none}
+.footLinks :is(a,button):hover{text-decoration:underline}
+footer small{display:block;font-size:13px}
+footer small:last-child{font-style:italic;color:#c1dad1}
+#siteNotice{padding:26px;width:min(92vw,640px);max-height:80dvh;overflow-wrap:anywhere;line-height:1.6}
+#siteNotice h2{margin:0 36px 20px 0;font-size:30px}
+#siteNotice a{text-decoration:underline;color:inherit}
+#siteNotice summary{cursor:pointer;font-weight:650}
+@media print{footer{display:none}}
