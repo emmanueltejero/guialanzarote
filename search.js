@@ -38,6 +38,7 @@
  add(weatherLabel,'Gacomar',['clima meteo forecast viento wind'],()=>$('forecast').click())
  add(mobilityTitle,pageNames.estancia,[],()=>visitPage("estancia",{hash:"movilidad"}))
  for(const [id,name,,tip] of mobilityTopics)add(name,mobilityTitle,[tip,({aparcar:"parking aparcamiento",alquilar:"rent a car Cabrera Medina Autos Guayre Autos Elizabeth",guaguas:"bus autobús IntercityBus"})[id]],()=>visitPage("estancia",{hash:id}))
+ add(hariaLabel,foodTitle,["comer restaurantes Haría"],()=>visitPage("gastronomia",{hash:"haria"}))
  add(arrivalTitle,pageNames.estancia,['bus taxi guagua transfer'],()=>visitPage('estancia',{hash:'llegada'}))
  places.forEach(([name,type,zone,tip],i)=>add(name,labels[type]+' · '+labels[zone],[type,tip,isCentre(i)?'CACT':''],()=>openPlace(i)))
  tours.forEach(t=>add(t.title,routesTitle,[modes[t.mode],...getStops(t).map(i=>places[i]?.[0])],()=>openTour(t)))
@@ -45,7 +46,7 @@
   const [kind]=key.split('-')
   const v=venues.find(v=>'food-'+v.id===key)
   const tags=v?[...v.types.map(t=>diningTypes[t][0]),mealTags(v),v.tip]:[]
-  add(name,v?v.town+' · '+group:group,[area,...tags,v?.types.includes('cafe')?'cafeterías':''],()=>{
+  add(name,v?v.town+' · '+group:group,[area,v&&hariaTowns.includes(v.town)?'Haría restaurantes comer':'',...tags,v?.types.includes('cafe')?'cafeterías':''],()=>{
    if(v){visitPage('gastronomia');clearDining();renderDining(true)}
    else if(kind==='plan')visitPage('planes-para-ti',{hash:key.slice(5)})
    else visitPage('experiencias',{hash:kind})

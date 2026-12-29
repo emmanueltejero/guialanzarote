@@ -1,9 +1,12 @@
 // Google Maps snapshot from 2026-04-06. Ratings are static.
 // https://github.com/cactuslanzaroteit/lanzarote-restaurant-campaign/blob/ad863a5ccb72e842dee2ccb91d2c4a6bec1180ea/data/lanzarote-restaurants.json
 function venue(name,town,address,types,score,reviews,id,coords,tip,cuisine,price,features){
- const query=new URLSearchParams({api:1,query:[name,address,town,'Lanzarote'].join(', '),query_place_id:id})
+ const query=new URLSearchParams({api:1,query:[name,address,town,'Lanzarote'].join(', ')})
+ if(coords)query.set('query_place_id',id)
  return {name,town,address,types,score,reviews,id,coords,tip,cuisines:cuisine.split(' '),price,features,url:'https://www.google.com/maps/search/?'+query}
 }
+const hariaTowns=['Haría','Arrieta','Órzola','Punta Mujeres','Máguez','Ye','Mala','Guinate','Tabayesco']
+const hariaLabel=tr('Haría · todo el municipio','Haría · entire municipality','Haría · gesamte Gemeinde')
 const venues=[
  venue("Antonio Restaurante","Puerto del Carmen","C. Reina Sofía, 29",["restaurant"],4.9,591,"ChIJW3nhLp0lRgwRBK3fJMfIsf8",[28.92566,-13.675577],
   tr("Atún para cenar y tarta de queso para compartir. Preguntad por el vino de la casa.","Try the tuna and share a slice of cheesecake. Ask about the house wine.","Probiert den Thunfisch und teilt euch ein Stück Käsekuchen. Fragt nach dem Hauswein."), "med", "€€", []),
@@ -31,6 +34,17 @@ const venues=[
   tr("Sabores mexicanos en la avenida. Guacamole para el centro y un mojito.","Mexican flavours on the promenade. Share guacamole over a mojito.","Mexikanische Küche an der Promenade. Teilt euch Guacamole zu einem Mojito."), "mex", "€20–30", ["terrace"]),
  venue("Esquina Teguise","Teguise","C. León y Castillo, 10",["cafe", "bar"],4.7,709,"ChIJPxbb8TUhRgwRZaXbuYxTCpc",[29.058435,-13.560322],
   tr("Brunch después de pasear por la villa. Probad los batidos de fruta y consultad las opciones veganas.","After a walk through town, stop for brunch, fruit smoothies and vegan options.","Nach dem Stadtbummel gibt es hier Brunch, Fruchtsmoothies und vegane Optionen."), "cafe", "€10–20", ["breakfast", "terrace"]),
+ // Additional coastal records from the same repository, data/lanzarote-restaurants-final.json
+ venue("Bar Cafetería El Pisquito", "Arrieta", "C. la Noria, 6", ["bar", "cafe", "restaurant"], 4.8, 2811, "ChIJYxS4s42hSAwRzkNH6em8NwI", [29.1324058, -13.4600797],
+  tr("Preguntad por las raciones de pescado para compartir.", "Ask about fish dishes to share.", "Fragt nach Fischgerichten zum Teilen."), "fish", "€20–30", ["terrace"]),
+ venue("Restaurante Amanecer", "Arrieta", "C. la Garita, 46", ["restaurant"], 4.6, 6049, "ChIJl4kqp42hSAwR02I8K7OG0Gg", [29.1314243, -13.4609659],
+  tr("Después de La Garita, preguntad por el pescado del día y el precio por kilo.", "After La Garita, ask about the catch of the day and the price per kilo.", "Nach La Garita nach Tagesfang und Kilopreis fragen."), "fish", "€20–30", ["terrace"]),
+ venue("Restaurante La Maresía", "Órzola", "C. la Quemadita, 18", ["restaurant"], 4.6, 1935, "ChIJCZ6Ev5-mSAwR7H3-CmY31Yk", [29.2225825, -13.4527179],
+  tr("Si volvéis de La Graciosa, confirmad antes la hora de cierre de la cocina.", "Returning from La Graciosa? Check when the kitchen closes.", "Bei der Rückkehr von La Graciosa vorher die Küchenzeiten prüfen."), "fish", "€20–30", ["terrace"]),
+ venue("La Puerta Verde","Haría","Calle Fajardo",["restaurant"],null,null,"haria-puerta-verde",null,
+  tr("Una parada en el casco de Haría tras visitar la Casa Museo César Manrique. Consultad la carta del día.","Stop in Haría village after the César Manrique House Museum. Check the daily menu.","Nach dem César-Manrique-Hausmuseum im Ortskern von Haría die Tageskarte ansehen."),"med","",[]),
+ venue("Tacande","Haría","Plaza León y Castillo",["restaurant"],null,null,"haria-tacande",null,
+  tr("Para comer en la plaza después del mercadillo del sábado, consultad disponibilidad antes de ir.","For lunch on the square after Saturday’s market, check availability ahead.","Für ein Mittagessen am Platz nach dem Samstagsmarkt vorher anfragen."),"creative","",[]),
  venue("La Casa de la Playa","Arrieta","C. el Lajero, 1C",["restaurant"],4.5,6223,"ChIJ0dHNMu2hSAwRqzWFHgM8Kjw",[29.128157,-13.464757],
   tr("Junto a la playa de La Garita, preguntad por la pesca del día con papas y mojo.","By La Garita beach, ask for the catch of the day with potatoes and mojo sauce.","Am Strand La Garita schmeckt der Tagesfang mit Kartoffeln und Mojo."), "fish local", "€20–30", ["breakfast", "terrace", "sea"]),
  venue("El Guachinche de Luis","Costa Teguise","Av. Islas Canarias, 19, CC Las Maretas, local 23",["restaurant", "bar"],4.8,1236,"ChIJb_RCJy6cSAwR4_t3FZjp94s",[29.000037,-13.489859],
@@ -151,12 +165,13 @@ const diningReviews=v=>v.reviews.toLocaleString(lang)+' '+tr('reseñas','reviews
 $('food').insertAdjacentHTML('afterbegin',`
 <b>${venues.length} ${tr('sitios','places','Lokale')} · ${diningTowns.length} ${tr('localidades','towns','Orte')}</b>
 <h2>${foodTitle}</h2>
-<p>${tr('Seleccionamos locales con al menos 4,5 sobre 5 y 100 reseñas. Las valoraciones son orientativas. Consultad la nota actual y los horarios en Google Maps.','We picked places with at least 4.5 stars and 100 reviews. Ratings are a guide. Check Google Maps for current ratings and opening hours.','Wir haben Lokale mit mindestens 4,5 Sternen und 100 Rezensionen ausgewählt. Die Bewertungen dienen zur Orientierung. Aktuelle Bewertungen und Öffnungszeiten findet ihr auf Google Maps.')}</p>
+<p>${tr('Las valoraciones son orientativas. Consultad la nota actual y los horarios en Google Maps.','Ratings are a guide. Check Google Maps for current ratings and opening hours.','Die Bewertungen dienen zur Orientierung. Aktuelle Bewertungen und Öffnungszeiten findet ihr auf Google Maps.')}</p>
 <div id="diningTypes">${Object.entries(diningTypes).map(([type,[label,slug]])=>
  `<button data-type="${type}"><img loading="lazy" src="fotos/${slug}.webp" alt="">${label}</button>`).join('')}</div>
 <div class="diningTools">
  <select id="diningTown" aria-label="${tr('Localidad','Town','Ort')}">
  <option value="">${tr('Toda la isla','Whole island','Ganze Insel')}</option>
+ <option value="haria-all">${hariaLabel}</option>
  ${[homeTown,...diningTowns.filter(t=>t!==homeTown)].map(t=>`<option>${t}</option>`).join('')}
  </select>
  <select id="diningOrder" aria-label="${tr('Ordenar por','Sort by','Sortieren nach')}">
@@ -187,7 +202,7 @@ $('food').insertAdjacentHTML('afterbegin',`
 let diningType='all'
 const diningLimit=6
 function diningMatches(type,town){
- return venues.filter(v=>(type==='all'||v.types.includes(type))&&(!town||town===v.town))
+ return venues.filter(v=>(type==='all'||v.types.includes(type))&&(town==='haria-all'?hariaTowns.includes(v.town):!town||town===v.town))
 }
 function renderDining(expanded=false){
  const town=$('diningTown').value
@@ -206,7 +221,7 @@ function renderDining(expanded=false){
  $('diningCount').textContent=tr(`${shown.length} de ${list.length} locales`,`${shown.length} of ${list.length} places`,`${shown.length} von ${list.length} Lokalen`)
  $('diningList').innerHTML=shown.map(v=>`<article>
   ${extraHeart('food-'+v.id)}<b>${v.town}${v.price?' · '+v.price:''}</b><h3>${v.name}</h3>
-  <div class="rating"><em>★ ${diningScore(v)}</em> ${diningReviews(v)}</div>
+  ${v.score?`<div class="rating"><em>★ ${diningScore(v)}</em> ${diningReviews(v)}</div>`:''}
   <div class="mealTags">${mealTags(v)}</div>
   <p>${v.tip}</p>
   <small>${icon('map-pin')}${v.address}</small>
@@ -261,15 +276,19 @@ function showDiningAnswer(question){
  else if(!named&&!/\b(restaurants?|restaurantes?|cenar|cena|dinner|abendessen|comer|comida|gastronomia|almorzar|almuerzo|eat|food|lunch|essen|mittagessen)\b/.test(q))return false
  // Match Costa Teguise before Teguise and avoid matching Tías inside other words.
  const town=[...diningTowns].sort((a,b)=>b.length-a.length).find(t=>new RegExp('\\b'+normalize(t)+'\\b').test(q))
- const area=named?.town||town||(/gacomar|nearby|near me|cerca|in der nahe|sin coche|on foot|a pie|zu fu[ßs]/.test(q)?homeTown:'')
+ const area=named?.town||(town==='Haría'&&!/casco|pueblo|village|ortskern/.test(q)?'haria-all':town)||(/gacomar|nearby|near me|cerca|in der nahe|sin coche|on foot|a pie|zu fu[ßs]/.test(q)?homeTown:'')
  if(requested.includes('breakfast')&&!/cafeteria|coffee shop|cafe\b/.test(q))type='all'
  const options=diningMatches(type,area).filter(v=>requested.every(f=>v.features.includes(f)))
  const byRating=/mejor valorad|mejor puntuad|top rated|highest rated|bestbewertet/.test(q)
  if(byRating)options.sort((a,b)=>b.score-a.score||b.reviews-a.reviews)
+ if(area==='haria-all'&&!byRating)options.sort((a,b)=>{
+  const rank=v=>hariaTowns.indexOf(v.town)+hariaTowns.length*venues.filter(other=>other.town===v.town).indexOf(v)
+  return rank(a)-rank(b)
+ })
  const picks=named?[named]:options.slice(0,3)
  const heading=picks.length?(named?foodTitle:requested.length?requested.map(f=>mealFeatures[f]).join(' · '):diningTypes[type][0]):tr('Sin resultados en la guía','No matches in the guide','Keine Treffer im Reiseführer')
- message(heading+' · '+(area||'Lanzarote')+'\n'+(picks.length?tr('Valoraciones orientativas de Google Maps','Google Maps ratings for reference','Google-Maps-Bewertungen zur Orientierung')+'\n\n':'')+
-  picks.map(v=>v.name+' · ★ '+diningScore(v)+' · '+diningReviews(v)+'\n'+v.tip).join('\n\n'))
+ message(heading+' · '+(area==='haria-all'?hariaLabel:area||'Lanzarote')+'\n'+(picks.some(v=>v.score)?tr('Valoraciones orientativas de Google Maps','Google Maps ratings for reference','Google-Maps-Bewertungen zur Orientierung')+'\n\n':'')+
+  picks.map(v=>v.name+' · '+v.town+(v.score?' · ★ '+diningScore(v)+' · '+diningReviews(v):'')+'\n'+v.tip).join('\n\n'))
  for(const v of picks){
   const link=document.createElement('a')
   link.className='diningLink'

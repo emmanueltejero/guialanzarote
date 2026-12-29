@@ -55,7 +55,7 @@ const atlasItems=[
   name,address:labels[zone],type:type==='Playas'?'beach':'sights',place:i,
   coords:guidePoints[photos[i]],destination:mapLabel(i)
  })).filter(item=>item.coords),
- ...venues.map(v=>({
+  ...venues.filter(v=>v.coords).map(v=>({
   name:v.name,address:v.address+', '+v.town,coords:v.coords,venue:v,
   type:v.types.includes('cafe')?'cafe':'food'
  }))

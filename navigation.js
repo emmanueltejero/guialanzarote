@@ -69,6 +69,7 @@ function visitPage(key,options={}){
  if(key==="agenda")renderAgenda()
  if(key==='planes-para-ti')showPersonal(hash)
  if(key==='experiencias')renderExperiences(Object.hasOwn(experienceLabels,hash)?hash:'mercados')
+ if(key==="gastronomia"&&hash==="haria"){clearDining();$("diningTown").value="haria-all";renderDining(true)}
  if(hash==='playas')loadCoast()
  if(hash==='servicios')showServices()
  else if(hash==='llegada')$('llegada').scrollIntoView()
