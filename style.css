@@ -794,3 +794,18 @@ article.sharedCard{outline:3px solid var(--clay);outline-offset:3px}
 [data-theme=dark] :is(input,textarea)::placeholder{color:#b4ccc5;opacity:1}
 [data-theme=dark] #tripPrint{background:white;color:black}
 [data-theme=dark] #heroCover form input{background:transparent;color:var(--ink)}
+#bookHome{margin:24px var(--edge) 0;display:flex;align-items:center;gap:18px;border-radius:18px;background:var(--warm,#f5efdf);color:inherit;text-decoration:none;overflow:hidden;padding-right:14px}
+#bookHome img{width:clamp(84px,16vw,180px);height:94px;object-fit:cover}
+#bookHome span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;flex:1;gap:5px;padding:10px 0}
+#bookHome small{font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#reserva{scroll-margin-top:135px;margin:26px 0;padding:clamp(16px,3vw,36px);background:var(--surface,white);border-radius:22px;overflow-wrap:anywhere}
+#reserva a{color:inherit;text-decoration:underline}
+#reserva small{display:block;max-width:76ch;line-height:1.55;margin-bottom:12px}
+#reserva textarea{width:100%;height:160px}
+#requestStay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:0;padding:0;box-shadow:none;margin:20px 0;align-items:end}
+#requestStay label{font-size:14px;font-weight:600;min-width:0}
+#requestStay :is(input,select,button){display:block;font:inherit;width:100%;min-width:0;height:auto;min-height:46px;border:1px solid #799991;border-radius:12px;padding:10px;background:transparent;color:inherit;margin-top:6px}
+#requestStay input:focus{outline:2px solid teal}
+#requestStay button:first-of-type{background:#11584e;color:white;font-weight:650}
+#requestStay:focus-within{outline:none}
+@media(max-width:680px){#requestStay{grid-template-columns:1fr;gap:8px}#bookHome{gap:12px;font-size:15px}}

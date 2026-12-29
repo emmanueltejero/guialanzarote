@@ -24,8 +24,8 @@ function slide(delta){
  const [slug,label]=slides[position]
  hero.style.setProperty('--photo',`url("${slug==='pool'?'gacomar/30':'fotos/'+slug}.webp")`)
  $('location').innerHTML=icon('camera')+label
- $('location').href=sources[slug]||'https://www.airbnb.es/rooms/39251557'
- $('location').title=sources[slug]?'Turismo de Lanzarote':'Airbnb'
+ $('location').href=sources[slug]||'/estancia/#reserva'
+ $('location').title=sources[slug]?'Turismo de Lanzarote':'Gacomar'
  $('counter').textContent='0'+(position+1)+' / 04'
 }
 for(const [id,delta,label] of [['prev',-1,tr('Anterior','Previous','Zurück',"Précédent","Precedente")],['next',1,tr('Siguiente','Next','Weiter',"Suivant","Successivo")]]){

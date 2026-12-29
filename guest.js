@@ -102,7 +102,7 @@ el('guest').innerHTML=`
  <div class="links">${nearby.map(([label,query],i)=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/${i===0||i===3?'dir/?api=1&destination=':'search/?api=1&query='}${encodeURIComponent(query+(i===3?'':', Puerto del Carmen, Lanzarote'))}${i===0?'&travelmode=walking':''}">${label} ↗</a>`).join('')}</div>
  ${guestInfo.map(([,title,body],i)=>`<details><summary>${title}</summary><p>${body}</p>${i===0?'<a href="https://www.airbnb.es/trips/v1">Airbnb ↗</a>':''}</details>`).join('')}
  <p>${tr('El anuncio avisa de posibles obras en la zona. Consultad al anfitrión para más información.','The listing mentions possible building work nearby. Ask the host for an update.','Laut Inserat sind Bauarbeiten in der Nähe möglich. Fragt den Gastgeber nach dem aktuellen Stand.',"L’annonce signale de possibles travaux à proximité. Consultez votre hôte.","L’annuncio segnala possibili lavori nelle vicinanze. Chiedete aggiornamenti all’host.")}</p>
- <div class="links"><a href="https://www.airbnb.es/rooms/39251557" target="_blank" rel="noopener">${tr('Volver a reservar','Book again','Erneut buchen',"Réserver à nouveau","Prenota di nuovo")} · Airbnb ↗</a>
+ <div class="links">
  <a href="tel:112">${tr('Emergencias','Emergency','Notruf',"Urgences","Emergenze")} · 112</a></div>`
 const album=el('album')
 document.querySelectorAll('.gallery button').forEach((button,i)=>button.onclick=()=>{

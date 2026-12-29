@@ -286,6 +286,7 @@ function ask(q){
  if(!$('chat').open)$('chat').showModal()
  if(q){
   message(q,[],true)
+  if(bookingQuestion(normalize(q)))return
   const original=q
   q=guideKeywords(q)
   if(localLua(q))return

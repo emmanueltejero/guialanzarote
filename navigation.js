@@ -11,7 +11,7 @@ const pageNames={
 const pageSections={
  agenda:["agenda"],
  'planes-para-ti':['personal'],
- inicio:['forecast','heroCover','shortcuts','hoy','descubrir','instalar'],
+ inicio:['forecast','heroCover','shortcuts','bookHome','hoy','descubrir','instalar'],
  playas:['playas','places'],rutas:['plans'],gastronomia:['food'],descubrir:['shortcuts','descubrir','places'],
  experiencias:['experiencias'],atardeceres:['atardecer'],mapa:['mapa'],estancia:['guest','movilidad','practical'],favoritos:['places']
 }
@@ -73,7 +73,7 @@ function visitPage(key,options={}){
  if(hash==='playas')loadCoast()
  if(hash==='servicios')showServices()
  else if(hash==='llegada')$('llegada').scrollIntoView()
- else if(key==='estancia'&&(hash==='movilidad'||mobilityTopics.some(t=>t[0]===hash)))$(hash).scrollIntoView()
+ else if(key==='estancia'&&(hash==='reserva'||hash==='movilidad'||mobilityTopics.some(t=>t[0]===hash)))$(hash).scrollIntoView()
  else if(hash==='catalogo-playas'||options.catalog)$('places').scrollIntoView()
  else if(hash==='hoy'||hash==='practical')$(hash).scrollIntoView()
  else window.scrollTo(0,0)
