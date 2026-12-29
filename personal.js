@@ -1,5 +1,6 @@
 const personalTitle=tr('Planes para ti','Plans for you','Pläne für dich')
 const planGroups={
+ aventura:tr('Aventura','Adventure','Abenteuer'),
  pareja:tr('En pareja','For couples','Zu zweit'),
  familia:tr('Con niños','With kids','Mit Kindern'),
  lluvia:tr('Mal tiempo','Bad weather','Schlechtwetter')
@@ -25,8 +26,28 @@ const personalPlans=[
   tip:tr('Reservad una visita de tarde en La Geria y seguid hasta Mácher para cenar a la brasa. Si queréis catar los dos, organizad el transporte antes de salir.',
    'Book an afternoon winery visit in La Geria and continue to Mácher for a grill dinner. Arrange a driver in advance if you both want to taste wine.',
    'Bucht nachmittags eine Führung in La Geria und fahrt zum Grillabend nach Mácher. Organisiert vorab eine Fahrt, wenn ihr beide Wein probieren möchtet.')},
+ {id:'acuario',group:'familia',rain:true,image:'acuario',hours:'1–2 h',stops:['Lanzarote Aquarium, Costa Teguise'],
+  title:'Lanzarote Aquarium',area:'Costa Teguise',website:'https://aquariumlanzarote.com/es/inicio/',
+  tip:tr('Un plan bajo techo para cuando llueve. Buscad peces payaso en los acuarios y cruzad el túnel de cristal. ¿Quién descubre primero una raya?',
+   'An indoor option for rainy days. Look for clownfish in the tanks and walk through the glass tunnel. Who can spot a ray first?',
+   'Ein Ausflug für Regentage. Sucht Clownfische in den Becken und geht durch den Glastunnel. Wer entdeckt zuerst einen Rochen?')},
+ {id:'rancho',group:'familia',image:'rancho',hours:'4–6 h',stops:['Rancho Texas Lanzarote Park, Puerto del Carmen'],
+  title:'Rancho Texas Lanzarote Park',area:'Puerto del Carmen',website:'https://ranchotexaslanzarote.com/',
+  tip:tr('Empezad por los animales a primera hora y reservad la tarde para la zona de agua. Confirmad qué piscinas están abiertas y llevad bañador, toalla y protección solar.',
+   'See the animals early and save the afternoon for the water area. Check which pools are open and pack swimwear, towels and sunscreen.',
+   'Besucht morgens die Tiere und plant den Nachmittag am Wasser. Prüft, welche Becken geöffnet sind, und nehmt Badesachen, Handtücher und Sonnenschutz mit.')},
+ {id:'karting',group:'familia',image:'karting',hours:'1–2 h',stops:['Lanzarote Karting, San Bartolomé'],
+  title:'Lanzarote Karting',area:'San Bartolomé',website:'https://lanzarotekarting.com/',
+  tip:tr('Antes de reservar una tanda, consultad la edad y la estatura mínimas para cada kart. Llevad calzado cerrado. La ruta lleva al circuito de San Bartolomé. Confirmad la dirección al reservar en otra web.',
+   'Check the minimum age and height for each kart before booking. Wear closed shoes. Directions lead to the San Bartolomé track. Confirm the address if booking through another site.',
+   'Prüft vorab Mindestalter und Körpergröße je Kart. Tragt geschlossene Schuhe. Die Route führt zur Bahn in San Bartolomé. Bei Buchung über eine andere Website die Adresse prüfen.')},
+ {id:'museo-atlantico',group:'aventura',image:'atlantico',hours:'3–4 h',stops:['Marina Rubicón, Playa Blanca'],
+  title:'Museo Atlántico',area:'Playa Blanca',website:'https://underwatermuseumlanzarote.com/es/',
+  tip:tr('Las esculturas están bajo el mar. Consultad con el centro de buceo la titulación, la edad mínima y las condiciones del mar. El mapa señala Marina Rubicón como referencia. Confirmad el punto de encuentro con el operador.',
+   'The sculptures are underwater. Ask the dive centre about certification, minimum age and sea conditions. The map shows Marina Rubicón for orientation. Confirm the meeting point with the operator.',
+   'Die Skulpturen liegen unter Wasser. Erfragt bei der Tauchbasis Brevet, Mindestalter und Seegang. Die Karte zeigt Marina Rubicón zur Orientierung. Lasst euch den Treffpunkt bestätigen.')},
  {id:'aqualava',group:'familia',image:'aqualava',hours:'3–5 h',stops:['Aqualava Waterpark, Playa Blanca'],
-  park:'https://www.aqualava.net/',tourismSlug:'aqualava-water-park',
+  park:'https://aqualava.net/es/',tourismSlug:'aqualava-water-park',
   title:'Aqualava Waterpark',
   tip:tr('Para ir con peques o disfrutar sin prisas, empezad en el castillo infantil y seguid por el río lento. Las piscinas se climatizan con energía geotérmica. También hay piscina de olas.',
    'For younger kids or a slower pace, start at the children’s castle and float along the lazy river. Geothermal energy heats the pools. There is also a wave pool.',
@@ -68,6 +89,10 @@ const personalPlans=[
    'In a moderate breeze, ask about indoor workshops at the farmhouse museum. You will cross open courtyards. Finish with coffee and cake in San Bartolomé.',
    'Bei mäßigem Wind fragt nach Workshops in den Innenräumen des Bauernmuseums. Die Höfe sind offen. Zum Abschluss gibt es Kaffee und Kuchen in San Bartolomé.')}
 ]
+const leisureTitle=tr('Parques y ocio','Parks & leisure','Parks & Freizeit')
+const leisureKey='ocio'
+const matchesPlan=(p,key)=>key===parkKey?!!p.park:key===leisureKey?!!(p.park||p.website):
+ !key||p.group===key||(key==='lluvia'&&p.rain)
 const personalSection=$('personal')
 const planUrl=id=>'/planes-para-ti/#'+id
 const planLink=p=>atlasLink(tripMaps(p),'Google Maps')
@@ -83,24 +108,26 @@ homeExplore.prepend(personalMenu)
 function showPersonal(hash){
  const selected=personalPlans.find(p=>p.id===hash)
  const group=selected?.group||(Object.hasOwn(planGroups,hash)?hash:'')
- const parksOnly=hash===parkKey
- const choices=parksOnly?personalPlans.filter(p=>p.park):group?personalPlans.filter(p=>p.group===group):personalPlans
+ const active=[parkKey,leisureKey].includes(hash)?hash:group
+ const choices=personalPlans.filter(p=>matchesPlan(p,active))
  if(selected)choices.sort((a,b)=>Number(b===selected)-Number(a===selected))
  personalSection.innerHTML=`
  <b>GACOMAR · PUERTO DEL CARMEN</b>
  <h2>${tr('¿Qué os apetece hacer?','What are you in the mood for?','Worauf habt ihr Lust?')}</h2>
- <div class="personalFilters">${Object.entries({'':labels.Todo,...planGroups,[parkKey]:parkTitle}).map(([key,title])=>
-  `<a href="${planUrl(key)}" ${(parksOnly?parkKey:group)===key?'aria-current="true"':''}>${title}</a>`).join('')}</div>
+ <div class="personalFilters">${Object.entries({'':labels.Todo,...planGroups,[leisureKey]:leisureTitle,[parkKey]:parkTitle}).map(([key,title])=>
+  `<a href="${planUrl(key)}" ${active===key?'aria-current="true"':''}>${title}</a>`).join('')}</div>
  <p>${tr('Duraciones orientativas desde Gacomar. Confirmad horarios y reservas antes de salir.','Approximate times from Gacomar. Check opening hours and bookings before leaving.','Ungefähre Dauer ab Gacomar. Vorab Öffnungszeiten und Buchungen prüfen.')}</p>
- ${parksOnly||group==='familia'?`<aside>${parkInfo}</aside>`:''}
- ${!parksOnly&&(!group||group==='lluvia')?`<aside>${tr('Con temporal, aplazad las salidas y consultad los avisos.','In severe weather, postpone outings and check warnings.','Bei Unwetter Ausflüge verschieben und Warnungen beachten.')} ${atlasLink('https://www.aemet.es/es/eltiempo/prediccion/avisos','AEMET')}</aside>`:''}
+ ${active===parkKey||active==='familia'?`<aside>${parkInfo}</aside>`:''}
+ ${!active||active==='lluvia'?`<aside>${tr('Con temporal, aplazad las salidas y consultad los avisos.','In severe weather, postpone outings and check warnings.','Bei Unwetter Ausflüge verschieben und Warnungen beachten.')} ${atlasLink('https://www.aemet.es/es/eltiempo/prediccion/avisos','AEMET')}</aside>`:''}
  <div class="personalCards">${choices.map(p=>`<article>
   <img loading="lazy" src="fotos/${p.image}.webp" alt="">
   ${extraHeart('plan-'+p.id)}
   <div><b>${planGroups[p.group]} · ${p.hours} · ${p.walking?modes.walk:modes.drive}</b>
   <h3>${p.title}</h3>
-  <div class="personalStops">${p.park?atlasLink('https://www.holaislascanarias.com/centros-de-ocio-y-atracciones-turisticas/lanzarote/'+p.tourismSlug+'/',(p.id==='aqualava'?'Playa Blanca':'Costa Teguise')+' · Turismo de Canarias'):p.stops.map(s=>photos.includes(s)?`<button data-stop="${s}">${tripNames(s)}</button>`:atlasLink(venues.find(v=>v.name===s).url,s)).join(' → ')}</div>
+  <div class="personalStops">${p.website?p.area:p.park?atlasLink('https://www.holaislascanarias.com/centros-de-ocio-y-atracciones-turisticas/lanzarote/'+p.tourismSlug+'/',(p.id==='aqualava'?'Playa Blanca':'Costa Teguise')+' · Turismo de Canarias'):p.stops.map(s=>photos.includes(s)?`<button data-stop="${s}">${tripNames(s)}</button>`:atlasLink(venues.find(v=>v.name===s).url,s)).join(' → ')}</div>
   <p>${p.tip}</p><div class="personalLinks">${planLink(p)}
+  ${p.website?atlasLink(p.website,tr('Información y reservas','Info & booking','Infos und Buchung')):''}
+  ${p.id==='karting'?atlasLink('https://kartinglanzarote.com/','kartinglanzarote.com'):''}
   ${p.park?atlasLink(p.park,tr('Horarios y entradas','Hours & tickets','Öffnungszeiten & Tickets')):''}
   ${p.id==='oeste'?`<a href="/atardeceres/">${sunsetTitle}</a>`:p.id==='vinedos'?`<a href="/experiencias/#bodegas">${experienceLabels.bodegas}</a>`:''}
   </div></div></article>`).join('')}</div>`
@@ -108,16 +135,21 @@ function showPersonal(hash){
 }
 function personalAnswer(text){
  const q=normalize(text)
+ const activity=personalPlans.find(p=>p.website&&({
+  acuario:/acuario|aquarium/,rancho:/rancho texas/,karting:/karting|go.?karts?/,
+  'museo-atlantico':/museo atlantico|museo submarino|underwater museum|unterwassermuseum|museo subacuatico/
+ })[p.id].test(q))
  const parks=/parques? acuaticos?|aqualava|aqua ?parks?|water ?parks?|wasserpark|wasserparks|toboganes/.test(q)
  const group=/mal tiempo|si llueve|dia de lluvia|dia de viento|rainy day|bad weather|schlechtwetter|bei regen|bei wind/.test(q)?'lluvia':
  /en pareja|romantic|para dos|for couples|zu zweit|romantisch/.test(q)?'pareja':
  /con ninos|con peques|en familia|with (kids|children)|mit kindern/.test(q)?'familia':''
- if(!parks&&(!group||!/plan|que (hacer|ver)|ideas?|recomiend|activida|what to do|activities|recommend|unternehmen|ausflug|tipps/.test(q)))return false
- if(parks)message(personalPlans.filter(p=>p.park).map(p=>p.stops[0]+' · '+p.tip).join('\n\n')+'\n\n'+parkInfo)
- else message(planGroups[group]+'\n'+personalPlans.filter(p=>p.group===group).map(p=>p.title+' · '+p.hours).join('\n'))
+ if(!activity&&!parks&&(!group||!/plan|que (hacer|ver)|ideas?|recomiend|activida|what to do|activities|recommend|unternehmen|ausflug|tipps/.test(q)))return false
+ if(activity)message(activity.title+' · '+activity.area+'\n'+activity.tip)
+ else if(parks)message(personalPlans.filter(p=>p.park).map(p=>p.stops[0]+' · '+p.tip).join('\n\n')+'\n\n'+parkInfo)
+ else message(planGroups[group]+'\n'+personalPlans.filter(p=>matchesPlan(p,group)).map(p=>p.title+' · '+p.hours).join('\n'))
  const button=document.createElement('button')
- button.textContent=(parks?parkTitle:personalTitle)+' →'
- button.onclick=()=>{$('chat').close();visitPage('planes-para-ti',{hash:parks?parkKey:group})}
+ button.textContent=(activity?.title||(parks?parkTitle:personalTitle))+' →'
+ button.onclick=()=>{$('chat').close();visitPage('planes-para-ti',{hash:activity?.id||(parks?parkKey:group)})}
  $('log').append(button)
  $('log').scrollTop=$('log').scrollHeight
  return true

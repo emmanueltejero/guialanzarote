@@ -1,7 +1,8 @@
-const cacheName='gacomar-v17'
+const cacheName='gacomar-v18'
 const files=[
+ "fotos/acuario.webp", "fotos/rancho.webp", "fotos/atlantico.webp", "fotos/karting.webp",
  "fotos/aqualava.webp", "fotos/aquapark.webp",
- "personal.js?v=gacomar26",
+ "personal.js?v=gacomar27",
  "navigation.js?v=gacomar25",
  "arrival.js?v=gacomar24",
  "home.js?v=gacomar24",
