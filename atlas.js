@@ -19,6 +19,8 @@ const mapsUrl='https://www.google.com/maps/'
 const supermarkets=mapsUrl+'search/?'+new URLSearchParams({api:1,query:'Supermercados cerca de '+gacAddress})
 // Tourism reference points from holaislascanarias.com and approximate town centres.
 const guidePoints={
+ caldera:[29.044056,-13.682056],charcones:[28.90526,-13.85443],
+ corona:[29.186327,-13.482377],bajorisco:[29.185721,-13.510855],malpaso:[29.131806,-13.513611],
  // Approximate lagoon reference from holaislascanarias.com/espacios-naturales/lanzarote/charco-de-los-clicos/
  clicos:[28.977147,-13.827658],
  timanfaya:[29.012623,-13.769578],papagayo:[28.84292,-13.78813],teguise:[29.059188,-13.562594],
@@ -41,7 +43,7 @@ const atlasItems=[
  ...places.map(([name,type,zone],i)=>({
   name,address:labels[zone],type:type==='Playas'?'beach':'sights',place:i,
   coords:guidePoints[photos[i]],destination:mapLabel(i)
- })),
+ })).filter(item=>item.coords),
  ...venues.map(v=>({
   name:v.name,address:v.address+', '+v.town,coords:v.coords,venue:v,
   type:v.types.includes('cafe')?'cafe':'food'
@@ -63,7 +65,7 @@ function atlasDirections(item){
 }
 const atlasLink=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`
 function routeLink(item){
- if(photos[item.place]==='graciosa')return atlasLink(mapsUrl+'search/?api=1&query='+encodeURIComponent(item.destination),'Google Maps')
+ if(['graciosa','charcones'].includes(photos[item.place]))return atlasLink(mapsUrl+'search/?api=1&query='+encodeURIComponent(item.destination),'Google Maps')
  return atlasLink(atlasDirections(item),item.local?walkText:driveText)
 }
 const atlasHome=atlasLink(mapsUrl+'dir/?'+new URLSearchParams({api:1,destination:gacAddress}),tr('Volver a Gacomar','Back to Gacomar','Zurück zu Gacomar'))

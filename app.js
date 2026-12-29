@@ -51,7 +51,7 @@ function render(){
  $('saved').classList.toggle('active',onlySaved)
  document.querySelector('#places h2').textContent=onlySaved?tr('Mis guardados','Saved places','Favoriten'):tr('Explora la isla','Explore the island','Entdeckt die Insel')
  $('filters').replaceChildren()
- for(const c of new Set(['Todo','Puerto','CACT',...places.map(p=>p[1])])){
+ for(const c of new Set(['Todo','Puerto','CACT','Especiales',...places.map(p=>p[1])])){
   const button=document.createElement('button')
   button.textContent=labels[c]
   button.setAttribute('aria-pressed',category===c);if(category===c) button.className='on'
@@ -60,7 +60,7 @@ function render(){
  }
  $('grid').replaceChildren()
  places.forEach(([name,type,zone],i)=>{
-  if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='Puerto'?zone!=='Puerto':category==='CACT'?!isCentre(i):category!==type)))return
+  if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='Especiales'?!specialSlugs.includes(photos[i]):category==='Puerto'?zone!=='Puerto':category==='CACT'?!isCentre(i):category!==type)))return
   if(query&&!normalize([...places[i],labels[type],labels[zone],isCentre(i)?'CACT':''].join(' ')).includes(query))return
   count++
   if(count>limit&&!expanded)return
@@ -92,6 +92,7 @@ const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2021/07/Castillo-de-San-Jose%CC%81-Turismo-Lanzarote.jpeg"
 ]
 
+labels.Especiales=tr('Rincones especiales','Hidden gems','Besondere Orte')
 for(const [slug,name,type,zone,tags,...texts] of islandPlaces){
  places.push([name,type,zone,tr(...texts),tags])
  photos.push(slug)
@@ -104,7 +105,7 @@ function openPlace(i){
  const [name,type,zone,description]=places[i]
  const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">${tr('Planifica tu visita en CACT','Plan your CACT visit','CACT-Besuch planen')} ↗</a>`:''
  $('detail').scrollTop=0
- $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${tr('Fuente','Source','Quelle')} · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(photos[i]==='clicos'?name+', El Golfo, Lanzarote':mapLabel(i))}">Google Maps ↗</a>${visit}`
+ $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${photos[i]==='grietas'?'Montaña Blanca · ':''}${['grietas','malpaso'].includes(photos[i])?'Turismo de Islas Canarias':'Turismo de Lanzarote'}${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(photos[i]==='clicos'?name+', El Golfo, Lanzarote':mapLabel(i))}">Google Maps ↗</a>${visit}`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
  const save=document.createElement('button')
  save.className='savePlace'
@@ -128,7 +129,15 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 render()
 function answer(question){
  const q=normalize(question)
- const alias = /clicos|lago verde|charco verde|laguna verde|green lagoon|gruner see|mirador de el golfo/.test(q)?'clicos':/montanas? del fuego|islote de hilario/.test(q)?'timanfaya':/miac/.test(q)?'castillo':null
+ if(/rincones especiales|hidden gems|besondere orte/.test(q))return [labels.Especiales,specialSlugs.map(slug=>photos.indexOf(slug))]
+ const aliases=[
+  [/grietas/,'grietas'],[/malpaso|mirador de haria/,'malpaso'],
+  [/bajo (el )?risco|gracioseros|playa del risco/,'bajorisco'],
+  [/charcones/,'charcones'],[/lagomar/,'lagomar'],[/la corona/,'corona'],[/caldera blanca/,'caldera'],
+  [/clicos|lago verde|charco verde|laguna verde|green lagoon|gruner see|mirador de el golfo/,'clicos'],
+  [/montanas? del fuego|islote de hilario/,'timanfaya'],[/miac/,'castillo']
+ ]
+ const alias=aliases.find(([pattern])=>pattern.test(q))?.[1]
  const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
  if(/guagua|autobus|airport|flughafen|aeropuerto|\bbus\b/.test(q))return [practical[0][2]]
@@ -217,11 +226,12 @@ for(const form of document.forms)form.onsubmit=e=>{
  input.value=''
 }
 
-function openClicosLink(){
+function openGuideLink(){
+ if(location.hash==='#rincones')showPlaces('Especiales')
  if(location.hash==='#clicos')openPlace(photos.indexOf('clicos'))
 }
-window.addEventListener('hashchange',openClicosLink)
+window.addEventListener('hashchange',openGuideLink)
 $('detail').addEventListener('close',()=>{
  if(location.hash==='#clicos')history.replaceState(null,'',location.pathname+location.search)
 })
-openClicosLink()
+openGuideLink()

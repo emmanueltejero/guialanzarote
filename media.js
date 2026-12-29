@@ -1,4 +1,11 @@
 const sources = {
+  "corona": "https://turismolanzarote.com/wp-content/uploads/2021/06/Haria-VolcanLaCorona-LR-05_%C2%A9-Turismo-Lanzarote.jpg",
+  "bajorisco": "https://turismolanzarote.com/wp-content/uploads/2020/06/Playas_Hari%CC%81a_Bajo-El-Risco_2_LR_%C2%A9Turismo-Lanzarote.jpg",
+  "charcones": "https://turismolanzarote.com/wp-content/uploads/2020/06/Playas_Yaiza_El_CharconesJanubio_03_LR_%C2%A9Turismo-Lanzarote.jpg",
+  "caldera": "https://turismolanzarote.com/wp-content/uploads/2020/12/Tinajo-CalderaBlanca-02_LR_%C2%A9-Turismo-Lanzarote.jpg",
+  "lagomar": "https://turismolanzarote.com/wp-content/uploads/2026/06/lagomar_lanzarote_nazareth_restaurant_41.jpg.webp",
+  "grietas": "https://recursos.canariasdestino.com/sites/default/files/2026-07/montana_blanca-cab-d.jpg",
+  "malpaso": "https://recursos.canariasdestino.com/sites/default/files/2026-07/cab_desk_PH9076.jpg",
   "clicos": "https://turismolanzarote.com/wp-content/uploads/2021/01/Charco-de-los-Clicos_02_LR_%C2%A9-Turismo-Lanzarote.jpg",
   "avenida": "https://turismolanzarote.com/wp-content/uploads/2018/08/Tias-AvenidaPuertoDelCarmen-04_LR_%C2%A9-Turismo-Lanzarote.jpg",
   "risco": "https://turismolanzarote.com/wp-content/uploads/2020/02/Haria-VistasRiscoFamara-LR-01_%C2%A9Turismo-Lanzarote.jpg",
