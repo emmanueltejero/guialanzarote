@@ -226,6 +226,7 @@ function renderDining(expanded=false){
   <p>${v.tip}</p>
   <small>${icon('map-pin')}${v.address}</small>
   <a href="${v.url}" target="_blank" rel="noopener" aria-label="${v.name} · Google Maps">Google Maps ↗</a>
+  ${shareWhatsApp(v.name,'food-'+v.id)}
  </article>`).join('')
  const more=$('diningMore')
  more.hidden=list.length<=diningLimit

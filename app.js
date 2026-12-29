@@ -166,6 +166,7 @@ function openPlace(i){
  updateSave()
  save.onclick=()=>{toggleFavorite(i);updateSave()}
  $('detail').querySelector('.dark').after(save)
+ save.insertAdjacentHTML('afterend',shareWhatsApp(places[i][0],'place-'+photos[i]))
  $('detail').showModal()
 }
 function showPlaces(filter='Todo',saved=false){
@@ -294,6 +295,6 @@ function openGuideLink(){
 }
 window.addEventListener('hashchange',openGuideLink)
 $('detail').addEventListener('close',()=>{
- if(location.hash==='#clicos')history.replaceState(null,'',location.pathname+location.search)
+ if(!$('detail').open&&(location.hash==='#clicos'||location.hash.startsWith('#ficha=place-')))history.replaceState(null,'',location.pathname+location.search)
 })
 openGuideLink()

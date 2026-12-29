@@ -761,3 +761,9 @@ main{min-height:calc(100vh - 166px)}
  #experienceCards article,.eventGrid article{border-radius:16px}
  .experienceLinks a,.personalLinks a{min-height:40px;display:inline-flex;align-items:center}
 }
+
+main article a.waShare,#detail a.waShare,#agenda a.waShare,#diningList a.waShare{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:5px 0;color:#11634f;text-decoration:none;font:600 14px/1.35 DM,sans-serif}
+.waShare svg{flex:none}
+.waShare:hover{text-decoration:underline}
+#detail a.waShare{display:flex;width:fit-content;margin-top:8px}
+article.sharedCard{outline:3px solid var(--clay);outline-offset:3px}

@@ -72,7 +72,7 @@ function marketCards(){
  const list=dayMarkets(day)
  $('experienceCards').innerHTML=list.map(([name,days,time,place,slug])=>`<article>
  <b>${days.map(d=>dayNames[d]).join(' · ')}</b><h3>${name}</h3>
- <p>${time}<br>${place}</p><div class="experienceLinks">${experienceMap(place)}${exploreLink(tourism+'comercios/'+slug+'/',tr('Horarios','Hours','Zeiten'))}</div></article>`).join('')||
+ <p>${time}<br>${place}</p><div class="experienceLinks">${experienceMap(place)}${exploreLink(tourism+'comercios/'+slug+'/',tr('Horarios','Hours','Zeiten'))}${shareWhatsApp(name,'market-'+slug)}</div></article>`).join('')||
  `<p>${tr('No tenemos mercadillos para ese día. Prueba otro día o consulta la agenda.','No markets listed for that day. Try another day or check the calendar.','Keine Märkte für diesen Tag gelistet. Wähle einen anderen Tag oder prüfe den Kalender.')}</p>`
 }
 function renderExperiences(key,day=-1){
@@ -95,7 +95,7 @@ function renderExperiences(key,day=-1){
  tr('Confirma el punto de encuentro y la política de cancelación por mal tiempo antes de reservar.','Confirm the meeting point and weather cancellation policy before booking.','Vor der Buchung Treffpunkt und Stornobedingungen bei schlechtem Wetter prüfen.')
  body.innerHTML=`<p>${tip}</p><div id="experienceCards">${experienceOptions[key].map(([name,area,site,phone,tip])=>`
  <article>${extraHeart(key+'-'+site)}<b>${area}</b><h3>${name}</h3><p>${tip}</p>
- <div class="experienceLinks">${extraCatalog.get(key+'-'+site).links}</div></article>`).join('')}</div>`
+ <div class="experienceLinks">${extraCatalog.get(key+'-'+site).links}${shareWhatsApp(name,key+'-'+site)}</div></article>`).join('')}</div>`
  if(!wine){
   const filter=document.createElement('select')
   filter.id='outingFilter'

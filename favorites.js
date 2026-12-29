@@ -26,7 +26,7 @@ function renderExtras(query){
  shelf.hidden=!matches.length
  for(const [key,{name,group,area,links}] of matches){
   const card=document.createElement('article')
-  card.innerHTML=`${extraHeart(key)}<b>${group}</b><h3>${name}</h3><p>${area}</p><div>${links}</div>`
+  card.innerHTML=`${extraHeart(key)}<b>${group}</b><h3>${name}</h3><p>${area}</p><div>${links}${shareWhatsApp(name,key)}</div>`
   shelf.append(card)
  }
  return matches.length

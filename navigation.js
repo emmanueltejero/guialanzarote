@@ -85,7 +85,9 @@ function restorePage(){
  const slug=location.pathname.split('/')[1]
  const key=Object.hasOwn(legacyPages,hash)?legacyPages[hash]:Object.hasOwn(pageNames,slug)?slug:'inicio'
  const filter=({rincones:'Especiales',cact:'CACT',naturaleza:'Naturaleza',puerto:'Puerto'})[hash]||history.state?.filter
+ if($('detail').open&&hash!=='clicos')$('detail').close()
  visitPage(key,{restore:true,hash,filter,catalog:!!filter||hash==='places'})
+ openSharedCard(hash)
 }
 document.addEventListener('click',event=>{
  const link=event.target.closest('a[href]')

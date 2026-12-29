@@ -135,6 +135,7 @@ function showPersonal(hash){
   ${p.website?atlasLink(p.website,tr('Información y reservas','Info & booking','Infos und Buchung')):''}
   ${p.park?atlasLink(p.park,tr('Horarios y entradas','Hours & tickets','Öffnungszeiten & Tickets')):''}
   ${p.id==='oeste'?`<a href="/atardeceres/">${sunsetTitle}</a>`:p.id==='vinedos'?`<a href="/experiencias/#bodegas">${experienceLabels.bodegas}</a>`:''}
+  ${shareWhatsApp(p.title,'plan-'+p.id)}
   </div></div></article>`).join('')}</div>`
  for(const button of personalSection.querySelectorAll('[data-stop]'))button.onclick=()=>openPlace(photos.indexOf(button.dataset.stop))
 }

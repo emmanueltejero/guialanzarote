@@ -40,10 +40,11 @@ agendaRoot.innerHTML=`<b>GACOMAR · LANZAROTE</b><h2>${tr('¿Qué pasa estos dí
 <h3>${tr('Próximos espectáculos','Upcoming shows','Nächste Vorstellungen')} · Escena Lanzarote</h3>
 <div id="agendaShows" class="eventGrid"></div>
 <div class="moreEvents">${tr('Más programación','More events','Weitere Termine')} · ${exploreLink('https://coolturalanzarote.com/','Cooltura Lanzarote')} · ${exploreLink(tourism+tr('agenda-de-eventos/','en/events-calendar/','de/veranstaltungskalender/'),'Turismo Lanzarote')} · ${exploreLink(cactEvents,'CACT')} · ${exploreLink('https://culturalanzarote.com/','Cultura Lanzarote')}</div>`
+const eventKey=e=>'event-'+e.url.split('/').filter(Boolean).pop()
 function agendaCard(e){
  const date=e.date?agendaFormat.format(tripDate(e.date,0)):e.time
  return `<article><b>${date} · ${agendaKinds[e.kind]}</b><h4>${e.name}</h4><p>${e.place}</p>
- ${exploreLink(e.url,e.date?tr('Lugar y entradas','Venue and tickets','Ort und Tickets'):tr('Confirmar horario','Check times','Zeiten prüfen'))} ${e.date?'':experienceMap(e.place)}</article>`
+ ${exploreLink(e.url,e.date?tr('Lugar y entradas','Venue and tickets','Ort und Tickets'):tr('Confirmar horario','Check times','Zeiten prüfen'))} ${e.date?'':experienceMap(e.place)} ${shareWhatsApp(e.name,eventKey(e))}</article>`
 }
 function renderAgenda(){
  const from=$('agendaFrom'), today=localDay()
