@@ -92,10 +92,7 @@ $('mapa').innerHTML=`
  <div id="atlasModes"><button data-mode="near">${icon('footprints')}${tr('A pie','On foot','Zu Fuß')}</button>
  <button data-mode="island">${icon('map')}${tr('Toda la isla','Whole island','Ganze Insel')}</button></div></div>
  <div id="atlasFilters"></div>
- <div id="atlasShops" hidden>
- <div><b>${nearby[1][0]}</b><h3>Lidl · Puerto del Carmen</h3></div>
- ${atlasLink(groceryRoute,walkText)} ${atlasShopping}
- </div>
+ <div id="atlasShops" hidden></div>
  <div class="atlasPanel">
  <div class="atlasCanvas"><div id="atlasMap" role="region" aria-labelledby="atlasTitle"></div>
  <button id="atlasReset">${icon('compass')}${tr('Centrar','Recenter','Zentrieren')}</button></div>

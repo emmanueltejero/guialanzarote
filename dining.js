@@ -107,6 +107,9 @@ const venues=[
   tr("Antes de salir hacia La Geria, consultad si el hotel admite desayunos de visitantes.","Before visiting La Geria, ask if non-guests can have breakfast at the hotel.","Vor dem Ausflug nach La Geria fragen, ob externe Gäste im Hotel frühstücken können."), "med", "€20–30", ["breakfast", "terrace"]),
 ]
 
+for(const v of venues){
+ registerFavorite('food-'+v.id,v.name,foodTitle,v.town+' · '+v.address,`<a href="${v.url}" target="_blank" rel="noopener">Google Maps ↗</a>`)
+}
 const diningTypes={
  all:[tr('Todos','All','Alle'),'mojo'],
  restaurant:[tr('Restaurantes','Restaurants','Restaurants'),'pescado'],
@@ -202,7 +205,7 @@ function renderDining(expanded=false){
  const shown=expanded?list:list.slice(0,diningLimit)
  $('diningCount').textContent=tr(`${shown.length} de ${list.length} locales`,`${shown.length} of ${list.length} places`,`${shown.length} von ${list.length} Lokalen`)
  $('diningList').innerHTML=shown.map(v=>`<article>
-  <b>${v.town}${v.price?' · '+v.price:''}</b><h3>${v.name}</h3>
+  ${extraHeart('food-'+v.id)}<b>${v.town}${v.price?' · '+v.price:''}</b><h3>${v.name}</h3>
   <div class="rating"><em>★ ${diningScore(v)}</em> ${diningReviews(v)}</div>
   <div class="mealTags">${mealTags(v)}</div>
   <p>${v.tip}</p>

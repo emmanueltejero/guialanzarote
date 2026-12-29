@@ -39,6 +39,13 @@ const dayNames=[0,1,2,3,4,5,6].map(d=>new Intl.DateTimeFormat(lang,{weekday:'lon
 const canaryWeekday=()=>new Date(localDay()+'T12:00Z').getUTCDay()
 const exploreLink=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
 const experienceMap=label=>exploreLink('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+', Lanzarote'),'Google Maps')
+for(const [group,options] of Object.entries(experienceOptions)){
+ for(const [name,area,site,phone] of options){
+  const links=exploreLink('https://'+site+'/',tr('Visitas y reservas','Tours & booking','Touren & Buchung'))+
+   `<a href="tel:+34${phone}">${tr('Llamar','Call','Anrufen')}</a>`+(group==='bodegas'?experienceMap(name+', '+area):'')
+  registerFavorite(group+'-'+site,name,experienceLabels[group],area,links)
+ }
+}
 experiences.innerHTML=`<b>GACOMAR · LANZAROTE</b><h2>${tr('Experiencias en la isla','Island experiences','Erlebnisse auf der Insel')}</h2>
 <div id="experienceTabs">${Object.entries(experienceLabels).map(([key,title])=>`<button data-panel="${key}" aria-controls="experienceBody"><img src="fotos/${key}.webp" loading="lazy" alt="">${title}</button>`).join('')}</div>
 <div id="experienceBody"></div>
@@ -74,7 +81,7 @@ function renderExperiences(key,day=-1){
  const tip=wine?tr('Reserva la visita con antelación. Si vais a catar, organizad el transporte. Quien conduce no bebe.','Book ahead. Arrange transport for tastings. Drivers should not drink.','Vorab reservieren und Heimfahrt planen. Wer fährt, trinkt keinen Alkohol.'):
  tr('Confirma el punto de embarque y la política de cancelación por mal tiempo antes de reservar.','Confirm the boarding point and weather cancellation policy before booking.','Vor der Buchung Treffpunkt und Stornobedingungen bei schlechtem Wetter prüfen.')
  body.innerHTML=`<p>${tip}</p><div id="experienceCards">${experienceOptions[key].map(([name,area,site,phone,tip])=>`
- <article><b>${area}</b><h3>${name}</h3><p>${tip}</p>
+ <article>${extraHeart(key+'-'+site)}<b>${area}</b><h3>${name}</h3><p>${tip}</p>
  <div class="experienceLinks">${exploreLink('https://'+site+'/',tr('Visitas y reservas','Tours & booking','Touren & Buchung'))}
  <a href="tel:+34${phone}">${tr('Llamar','Call','Anrufen')}</a>${wine?experienceMap(name+', '+area):''}</div></article>`).join('')}</div>`
 }

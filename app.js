@@ -81,8 +81,8 @@ function render(){
  const query=normalize($('find').value.trim())
  const limit=category==='Todo'&&!onlySaved&&!query?6:Infinity
  let count=0
- $('saved').setAttribute('aria-label',tr('Guardados','Saved places','Favoriten')+' ('+fav.size+')')
- $('saved').dataset.count=fav.size||''
+ updateSavedCount()
+ const extraCount=renderExtras(query)
  $('planner').hidden=!onlySaved
  if(onlySaved)renderPlanner()
  $('placesLabel').textContent=onlySaved?'GACOMAR':tr('Guía de lugares','Place guide','Ortsführer')
@@ -120,7 +120,7 @@ function render(){
  if(beaches){
   beachTools.querySelector('small').textContent=labels.Playas+' · '+count+' · '+tr('Distancias en línea recta. Consulta las banderas antes del baño.','Straight-line distances. Check flags before swimming.','Luftlinie. Vor dem Baden Flaggen beachten.')
   if(!count)$('grid').textContent=tr('Ninguna playa coincide. Prueba otra zona o limpia los filtros.','No beaches match. Try another area or clear filters.','Keine passenden Strände. Andere Region wählen oder Filter löschen.')
- }else if(!count)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.'):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
+ }else if(!count&&!extraCount)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.'):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
 }
 const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2020/04/Timanfaya_PaisajeVolca%CC%81nico_10_LR_%C2%A9-Turismo-Lanzarote.jpg",
@@ -252,7 +252,7 @@ function ask(q){
   message(q,[],true)
   const trip=tripRequest(q)
   if(trip.priority&&trip.days>=1&&trip.days<=7)showTrip(q,trip.days)
-  else if(!trip.priority&&experienceQuestion(q))return
+  else if(!trip.priority&&(serviceAnswer(q)||experienceQuestion(q)))return
   else if(trip.priority){
    if(luaEnabled())askLua(q)
    else guideReply(q)

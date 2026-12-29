@@ -524,3 +524,21 @@ input::placeholder{color:#63726c}
  #experienceTabs{gap:9px}
  #experienceTabs button{min-height:105px;border-radius:12px;padding:9px 2px;justify-content:center;font:650 clamp(11px,3.35vw,16px) DM,sans-serif}
 }
+#savedExtras,#atlasShops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;align-items:stretch;margin:20px 0}
+#atlasShops{padding:0;border:none;background:transparent}
+#savedExtras article,#atlasShops article{border-radius:18px;border:1px solid #d5dacd;padding:20px;background:#fff;scroll-margin-top:145px}
+#atlasShops{scroll-margin-top:145px}
+#atlasShops .serviceFocus{background:#edf3ef;border-color:#528577}
+#atlasShops h3{display:flex;align-items:center;gap:10px}
+#atlasShops h3 svg{color:var(--clay)}
+#atlasShops p,#savedExtras p{font-size:15px;margin:12px 0}
+#atlasShops article div,#savedExtras article div,.serviceReply{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:600}
+#atlasShops a,#savedExtras a,.serviceReply a{text-decoration:underline;text-underline-offset:3px}
+.serviceReply{margin:12px 0}
+#diningList article,#experienceCards article,#savedExtras article{position:relative}
+.extraHeart{position:absolute;top:10px;right:10px;height:42px;width:42px;border-radius:50%;background:#edf3ef;display:grid;place-items:center;color:var(--ink)}
+.extraHeart[aria-pressed=true]{color:var(--clay);background:#fceade}
+.extraHeart[aria-pressed=true] svg{fill:currentColor}
+#diningList .extraHeart .icon,.extraHeart .icon{height:21px;width:21px}
+.extraHeart+b{display:block;padding-right:42px;min-height:29px}
+#savedExtras h3{font-size:22px}
