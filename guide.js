@@ -64,7 +64,7 @@ const northTour={
 const tours=[
  {title:tr('Del volcán al océano','From volcano to ocean','Vom Vulkan zum Meer'),mode:'drive',duration:'6–8 h',fullDay:true,image:'timanfaya',
  tip:tr('Consultad las entradas a Timanfaya antes de salir. Dejad tiempo para comer en El Golfo y reservad la luz de la tarde para las salinas.','Check Timanfaya admission first. Allow time for lunch in El Golfo and save the afternoon light for the salt pans.','Prüft vorher den Eintritt für Timanfaya. Plant ein Mittagessen in El Golfo ein und besucht die Salinen im Nachmittagslicht.'),
- stops:[['timanfaya','09:30'],['golfo','12:30'],['hervideros','14:30'],['janubio','16:00']]},
+ stops:[['timanfaya','09:30'],['clicos','12:00'],['golfo','12:45'],['hervideros','14:30'],['janubio','16:00']]},
  {title:tr('La costa de Puerto del Carmen','Puerto del Carmen on foot','Puerto del Carmen zu Fuß'),mode:'walk',duration:'2–3 h',image:'grande',
  tip:tr('Empezad en la avenida, a la altura del número 51, con un café. Caminad hacia el oeste. Para volver, deshaced el camino por el paseo.','Start with coffee near number 51 on the seafront. Walk west and return along the promenade.','Startet mit einem Kaffee bei Hausnummer 51 an der Promenade. Geht nach Westen und auf demselben Weg zurück.'),
  stops:[['avenida','09:00'],['grande','09:30'],['chica','11:00']]},
@@ -118,7 +118,8 @@ function openTour(tour){
  const panel=$('journey')
  const stops=getStops(tour)
  const home='Puerto del Carmen, Lanzarote'
- const points=stops.map(mapLabel)
+ // The viewpoint and village share a parking stop. Walk to the lookout.
+ const points=stops.filter((id,i)=>!(photos[id]==='golfo'&&photos[stops[i-1]]==='clicos')).map(mapLabel)
  if(tour.mode==='drive')points.unshift(home)
  // Split at lunch to keep each leg within the mobile Maps waypoint limit.
  const legs=tour===northTour?[points.slice(0,4),[...points.slice(3),home]]:[points]

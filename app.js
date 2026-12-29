@@ -4,7 +4,7 @@ const places = [
  ['Teguise','Pueblos','Centro','Pasea desde la plaza de la Constitución hasta el palacio Spínola. El domingo suele haber mercadillo. Para ver sus calles con calma, elige otro día.','mercado mercadillo historia cultura'],
  ['Famara','Playas','Norte','Camina por la arena al pie del risco y contempla el atardecer. Hay oleaje y corrientes fuertes. Para iniciarte en el surf, busca una escuela local.','surf olas atardecer puesta sol'],
  ['La Geria','Gastronomía','Centro','Descubre las vides protegidas por muros de piedra en el picón negro. Reserva una visita a una bodega y, si vas a catar malvasía, organiza la vuelta sin conducir.','vino bodega viñedos comer'],
- ['El Golfo','Pueblos','Oeste','Acércate al mirador del Charco de los Clicos para ver la laguna verde. Después prueba pescado del día con papas arrugadas y mojo en el pueblo.','pescado marisco comer lago verde'],
+ ['El Golfo','Pueblos','Oeste','Acércate al mirador del Charco de los Clicos para ver la laguna verde. Después prueba pescado del día con papas arrugadas y mojo en el pueblo.','pescado marisco comer'],
  ['Jameos del Agua','Cultura','Norte','Descubre cómo César Manrique integró jardines y arquitectura en un tubo volcánico. Observa los pequeños cangrejos blancos sin tocar el agua ni lanzar monedas.','manrique arte cueva'],
  ['Playa Dorada','Playas','Sur','Junto al paseo de Playa Blanca, sus diques suelen suavizar el oleaje. Es una opción para familias con niños. Sigue siempre las banderas de baño.','tranquila niños familiar blanca'],
  ['Arrieta','Gastronomía','Norte','Pasea hasta la Casa Juanita y busca una terraza junto al mar para probar lapas con mojo o pescado a la plancha. Termina en la playa de La Garita.','restaurante comer cena pescado'],
@@ -104,7 +104,7 @@ function openPlace(i){
  const [name,type,zone,description]=places[i]
  const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">${tr('Planifica tu visita en CACT','Plan your CACT visit','CACT-Besuch planen')} ↗</a>`:''
  $('detail').scrollTop=0
- $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${tr('Fuente','Source','Quelle')} · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapLabel(i))}">Google Maps ↗</a>${visit}`
+ $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${tr('Fuente','Source','Quelle')} · Turismo de Lanzarote${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(photos[i]==='clicos'?name+', El Golfo, Lanzarote':mapLabel(i))}">Google Maps ↗</a>${visit}`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
  const save=document.createElement('button')
  save.className='savePlace'
@@ -128,7 +128,7 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 render()
 function answer(question){
  const q=normalize(question)
- const alias = /montanas? del fuego|islote de hilario/.test(q)?'timanfaya':/miac/.test(q)?'castillo':null
+ const alias = /clicos|lago verde|charco verde|laguna verde|green lagoon|gruner see|mirador de el golfo/.test(q)?'clicos':/montanas? del fuego|islote de hilario/.test(q)?'timanfaya':/miac/.test(q)?'castillo':null
  const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
  if(/guagua|autobus|airport|flughafen|aeropuerto|\bbus\b/.test(q))return [practical[0][2]]
@@ -216,3 +216,12 @@ for(const form of document.forms)form.onsubmit=e=>{
  ask(input.value.trim())
  input.value=''
 }
+
+function openClicosLink(){
+ if(location.hash==='#clicos')openPlace(photos.indexOf('clicos'))
+}
+window.addEventListener('hashchange',openClicosLink)
+$('detail').addEventListener('close',()=>{
+ if(location.hash==='#clicos')history.replaceState(null,'',location.pathname+location.search)
+})
+openClicosLink()

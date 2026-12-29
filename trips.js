@@ -2,7 +2,7 @@ function drivingDays(){
  const stops=[
   [['chica','grande'],tr('Playa Chica temprano, paseo por Playa Grande y tapas en Taberna de Nino.','Start early at Playa Chica, walk along Playa Grande and try tapas at Taberna de Nino.','Früh zur Playa Chica, dann an der Playa Grande entlang und Tapas in der Taberna de Nino.')],
   [['cueva','jameos','arrieta'],tr('Reservad la Cueva de los Verdes, visitad Jameos del Agua y probad pescado en Arrieta.','Book Cueva de los Verdes, visit Jameos del Agua and try fish in Arrieta.','Cueva de los Verdes reservieren, Jameos del Agua besuchen und Fisch in Arrieta probieren.')],
-  [['timanfaya','janubio','golfo'],tr('Timanfaya por la mañana, Salinas de Janubio y atardecer con cena en El Golfo.','Timanfaya in the morning, Salinas de Janubio, then sunset and dinner in El Golfo.','Vormittags Timanfaya, dann Salinas de Janubio und Abendessen zum Sonnenuntergang in El Golfo.')],
+  [['timanfaya','janubio','clicos','golfo'],tr('Timanfaya por la mañana, Salinas de Janubio, mirador de los Clicos y atardecer con cena en El Golfo.','Timanfaya in the morning, Salinas de Janubio, the Clicos viewpoint, then sunset and dinner in El Golfo.','Vormittags Timanfaya, dann Salinas de Janubio, Aussichtspunkt Los Clicos und Abendessen zum Sonnenuntergang in El Golfo.')],
   [['papagayo','dorada'],tr('Papagayo a primera hora para evitar aglomeraciones. Comed en Playa Blanca y pasead por Playa Dorada.','Beat the crowds at Papagayo, have lunch in Playa Blanca and stroll along Playa Dorada.','Früh nach Papagayo, Mittagessen in Playa Blanca und Spaziergang an der Playa Dorada.')],
   [['teguise','famara'],tr('Brunch en Esquina Teguise y paseo por la villa. Termina el día viendo el atardecer en Famara.','Brunch at Esquina Teguise and a walk through town. Catch sunset at Famara.','Brunch im Esquina Teguise und Altstadtbummel. Sonnenuntergang in Famara.')],
   [['fundacion','castillo','charco'],'Fundación César Manrique → Castillo de San José → Charco de San Ginés · Katu Taberna'],
@@ -41,7 +41,7 @@ function tripDays({start,count,walk,kids,q}){
    const named=stops.some(s=>q.includes(normalize(tripNames(s))))
    if(named)return 10
    if(!walk&&/cueva|jameos|norte|north|norden/.test(q)&&index===1)return 6
-   if(!walk&&/atardecer|sunset|sonnenuntergang|volcan/.test(q)&&index===2)return 5
+   if(!walk&&/clicos|lago verde|green lagoon|atardecer|sunset|sonnenuntergang|volcan/.test(q)&&index===2)return 5
    if(/playas?|beach|strand/.test(q)&&index===0)return 4
    if(!walk&&/museo|museum|arte/.test(q)&&index===5)return 5
    return 0

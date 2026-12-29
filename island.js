@@ -59,9 +59,14 @@ const islandPlaces=[
  ['fundacion','Fundación César Manrique','Cultura','Centro','tahiche casa lava museum kunst art museo',
  'En Tahíche, la antigua casa del artista une habitaciones blancas con espacios abiertos en burbujas de lava. Fijaos en cómo la roca entra en la vivienda. La última casa de Manrique se visita en otro lugar, en Haría.',
  'In Tahíche the artist’s former home links white rooms to spaces inside lava bubbles. Notice where the rock enters the house. His final home is a separate museum in Haría.',
- 'In Tahíche verbindet das ehemalige Wohnhaus des Künstlers weiße Zimmer mit Lavablasen. Achtet darauf, wie der Fels ins Haus ragt. Sein letztes Wohnhaus ist ein eigenes Museum in Haría.']
+ 'In Tahíche verbindet das ehemalige Wohnhaus des Künstlers weiße Zimmer mit Lavablasen. Achtet darauf, wie der Fels ins Haus ragt. Sein letztes Wohnhaus ist ein eigenes Museum in Haría.'],
+ ['clicos','Mirador del Charco de los Clicos','Naturaleza','Oeste','lago verde charco verde laguna verde mirador de el golfo yaiza green lagoon viewpoint grüner see aussichtspunkt',
+ 'Dejad el coche en el aparcamiento de la entrada de El Golfo y seguid a pie el sendero señalizado hasta el mirador. Desde arriba veréis la franja de arena negra que separa la laguna verde del Atlántico. La luz de la tarde resalta los tonos rojizos del cráter. Respetad las barreras y no entréis en la laguna.',
+ 'Park at the entrance to El Golfo and follow the marked path to the viewpoint. A strip of black sand separates the green lagoon from the Atlantic. Afternoon light brings out the red tones of the crater. Stay behind the barriers and keep out of the lagoon.',
+ 'Parkt am Ortseingang von El Golfo und folgt dem markierten Weg zum Aussichtspunkt. Schwarzer Sand trennt die grüne Lagune vom Atlantik. Im Nachmittagslicht leuchtet der Krater rot. Bleibt hinter den Absperrungen und betretet die Lagune nicht.']
 ]
 const localNames = {
+ clicos:'Aparcamiento del Charco de los Clicos, El Golfo, Yaiza',
  grande:'Playa Grande, Puerto del Carmen', chica:'Playa Chica, Puerto del Carmen',
  avenida:'Avenida de las Playas 51, Puerto del Carmen', pocillos:'Playa de los Pocillos',
  matagorda:'Playa de Matagorda', cuervo:'Aparcamiento Volcán del Cuervo',

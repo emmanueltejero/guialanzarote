@@ -19,6 +19,8 @@ const mapsUrl='https://www.google.com/maps/'
 const supermarkets=mapsUrl+'search/?'+new URLSearchParams({api:1,query:'Supermercados cerca de '+gacAddress})
 // Tourism reference points from holaislascanarias.com and approximate town centres.
 const guidePoints={
+ // Approximate lagoon reference from holaislascanarias.com/espacios-naturales/lanzarote/charco-de-los-clicos/
+ clicos:[28.977147,-13.827658],
  timanfaya:[29.012623,-13.769578],papagayo:[28.84292,-13.78813],teguise:[29.059188,-13.562594],
  famara:[29.115813,-13.553589],geria:[28.969276,-13.714922],golfo:[28.981876,-13.830538],
  jameos:[29.157859,-13.432305],dorada:[28.862489,-13.823704],arrieta:[29.132569,-13.459073],

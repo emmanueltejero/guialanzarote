@@ -1,4 +1,5 @@
 const sources = {
+  "clicos": "https://turismolanzarote.com/wp-content/uploads/2021/01/Charco-de-los-Clicos_02_LR_%C2%A9-Turismo-Lanzarote.jpg",
   "avenida": "https://turismolanzarote.com/wp-content/uploads/2018/08/Tias-AvenidaPuertoDelCarmen-04_LR_%C2%A9-Turismo-Lanzarote.jpg",
   "risco": "https://turismolanzarote.com/wp-content/uploads/2020/02/Haria-VistasRiscoFamara-LR-01_%C2%A9Turismo-Lanzarote.jpg",
   "grande": "https://turismolanzarote.com/wp-content/uploads/2017/03/Playas-PuertoDelCarmen-PlayaGrande-LR-4.jpg",
