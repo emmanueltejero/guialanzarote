@@ -4,6 +4,11 @@ const planGroups={
  familia:tr('Con niños','With kids','Mit Kindern'),
  lluvia:tr('Mal tiempo','Bad weather','Schlechtwetter')
 }
+const parkTitle=tr('Parques acuáticos','Water parks','Wasserparks')
+const parkKey='parques-acuaticos'
+const parkInfo=tr('Antes de salir, confirmad la apertura, el precio y la altura mínima de cada atracción. Acompañad a los niños en el agua.',
+ 'Before leaving, check opening dates, prices and height limits for each ride. Stay with children in the water.',
+ 'Prüft vorab Öffnungstage, Preise und Mindestgrößen der Attraktionen. Begleitet Kinder im Wasser.')
 const personalPlans=[
  {id:'puerto',group:'pareja',image:'chica',hours:'2–3 h',walking:true,stops:['chica','Taberna de Nino'],
   title:tr('Una cita junto al mar','A seaside date','Ein Abend am Meer'),
@@ -20,6 +25,18 @@ const personalPlans=[
   tip:tr('Reservad una visita de tarde en La Geria y seguid hasta Mácher para cenar a la brasa. Si queréis catar los dos, organizad el transporte antes de salir.',
    'Book an afternoon winery visit in La Geria and continue to Mácher for a grill dinner. Arrange a driver in advance if you both want to taste wine.',
    'Bucht nachmittags eine Führung in La Geria und fahrt zum Grillabend nach Mácher. Organisiert vorab eine Fahrt, wenn ihr beide Wein probieren möchtet.')},
+ {id:'aqualava',group:'familia',image:'aqualava',hours:'3–5 h',stops:['Aqualava Waterpark, Playa Blanca'],
+  park:'https://www.aqualava.net/',tourismSlug:'aqualava-water-park',
+  title:'Aqualava Waterpark',
+  tip:tr('Para ir con peques o disfrutar sin prisas, empezad en el castillo infantil y seguid por el río lento. Las piscinas se climatizan con energía geotérmica. También hay piscina de olas.',
+   'For younger kids or a slower pace, start at the children’s castle and float along the lazy river. Geothermal energy heats the pools. There is also a wave pool.',
+   'Für kleinere Kinder oder einen entspannten Tag startet an der Kinderburg und lasst euch im Strömungskanal treiben. Die Becken werden mit Erdwärme beheizt. Es gibt auch ein Wellenbad.')},
+ {id:'aquapark',group:'familia',image:'aquapark',hours:'4–6 h',stops:['Aquapark Costa Teguise'],
+  park:'https://aquaparklanzarote.es/',tourismSlug:'aquapark-costa-teguise',
+  title:'Aquapark Costa Teguise',
+  tip:tr('Si os gustan los toboganes, probad las pistas paralelas para echar una carrera en familia. En el Río Loco se baja en flotador. Comprobad el calendario de temporada antes de ir.',
+   'For slide fans, race side by side on the family slides and ride the Río Loco on an inflatable. Check seasonal opening dates before setting off.',
+   'Für Rutschenfans gibt es parallele Bahnen für ein Familienrennen. Im Río Loco geht es auf einem Reifen abwärts. Prüft vor der Fahrt die Saisonzeiten.')},
  {id:'dinosaurios',group:'familia',image:'grande',hours:'2–3 h',walking:true,stops:['Lost World Restaurant','grande'],
   title:tr('Dinosaurios y castillos de arena','Dinosaurs and sandcastles','Dinosaurier und Sandburgen'),
   tip:tr('Empezad con un desayuno entre dinosaurios en el centro Biosfera. Después bajad a Playa Grande con cubo, agua y sombrilla. Para volver a pie, contad con la subida.',
@@ -66,36 +83,41 @@ homeExplore.prepend(personalMenu)
 function showPersonal(hash){
  const selected=personalPlans.find(p=>p.id===hash)
  const group=selected?.group||(Object.hasOwn(planGroups,hash)?hash:'')
- const choices=group?personalPlans.filter(p=>p.group===group):personalPlans
+ const parksOnly=hash===parkKey
+ const choices=parksOnly?personalPlans.filter(p=>p.park):group?personalPlans.filter(p=>p.group===group):personalPlans
  if(selected)choices.sort((a,b)=>Number(b===selected)-Number(a===selected))
  personalSection.innerHTML=`
  <b>GACOMAR · PUERTO DEL CARMEN</b>
  <h2>${tr('¿Qué os apetece hacer?','What are you in the mood for?','Worauf habt ihr Lust?')}</h2>
- <div class="personalFilters">${Object.entries({'':labels.Todo,...planGroups}).map(([key,title])=>
-  `<a href="${planUrl(key)}" ${group===key?'aria-current="true"':''}>${title}</a>`).join('')}</div>
+ <div class="personalFilters">${Object.entries({'':labels.Todo,...planGroups,[parkKey]:parkTitle}).map(([key,title])=>
+  `<a href="${planUrl(key)}" ${(parksOnly?parkKey:group)===key?'aria-current="true"':''}>${title}</a>`).join('')}</div>
  <p>${tr('Duraciones orientativas desde Gacomar. Confirmad horarios y reservas antes de salir.','Approximate times from Gacomar. Check opening hours and bookings before leaving.','Ungefähre Dauer ab Gacomar. Vorab Öffnungszeiten und Buchungen prüfen.')}</p>
- ${!group||group==='lluvia'?`<aside>${tr('Con temporal, aplazad las salidas y consultad los avisos.','In severe weather, postpone outings and check warnings.','Bei Unwetter Ausflüge verschieben und Warnungen beachten.')} ${atlasLink('https://www.aemet.es/es/eltiempo/prediccion/avisos','AEMET')}</aside>`:''}
+ ${parksOnly||group==='familia'?`<aside>${parkInfo}</aside>`:''}
+ ${!parksOnly&&(!group||group==='lluvia')?`<aside>${tr('Con temporal, aplazad las salidas y consultad los avisos.','In severe weather, postpone outings and check warnings.','Bei Unwetter Ausflüge verschieben und Warnungen beachten.')} ${atlasLink('https://www.aemet.es/es/eltiempo/prediccion/avisos','AEMET')}</aside>`:''}
  <div class="personalCards">${choices.map(p=>`<article>
   <img loading="lazy" src="fotos/${p.image}.webp" alt="">
   ${extraHeart('plan-'+p.id)}
   <div><b>${planGroups[p.group]} · ${p.hours} · ${p.walking?modes.walk:modes.drive}</b>
   <h3>${p.title}</h3>
-  <div class="personalStops">${p.stops.map(s=>photos.includes(s)?`<button data-stop="${s}">${tripNames(s)}</button>`:atlasLink(venues.find(v=>v.name===s).url,s)).join(' → ')}</div>
+  <div class="personalStops">${p.park?atlasLink('https://www.holaislascanarias.com/centros-de-ocio-y-atracciones-turisticas/lanzarote/'+p.tourismSlug+'/',(p.id==='aqualava'?'Playa Blanca':'Costa Teguise')+' · Turismo de Canarias'):p.stops.map(s=>photos.includes(s)?`<button data-stop="${s}">${tripNames(s)}</button>`:atlasLink(venues.find(v=>v.name===s).url,s)).join(' → ')}</div>
   <p>${p.tip}</p><div class="personalLinks">${planLink(p)}
+  ${p.park?atlasLink(p.park,tr('Horarios y entradas','Hours & tickets','Öffnungszeiten & Tickets')):''}
   ${p.id==='oeste'?`<a href="/atardeceres/">${sunsetTitle}</a>`:p.id==='vinedos'?`<a href="/experiencias/#bodegas">${experienceLabels.bodegas}</a>`:''}
   </div></div></article>`).join('')}</div>`
  for(const button of personalSection.querySelectorAll('[data-stop]'))button.onclick=()=>openPlace(photos.indexOf(button.dataset.stop))
 }
 function personalAnswer(text){
  const q=normalize(text)
+ const parks=/parques? acuaticos?|aqualava|aqua ?parks?|water ?parks?|wasserpark|wasserparks|toboganes/.test(q)
  const group=/mal tiempo|si llueve|dia de lluvia|dia de viento|rainy day|bad weather|schlechtwetter|bei regen|bei wind/.test(q)?'lluvia':
  /en pareja|romantic|para dos|for couples|zu zweit|romantisch/.test(q)?'pareja':
  /con ninos|con peques|en familia|with (kids|children)|mit kindern/.test(q)?'familia':''
- if(!group||!/plan|que (hacer|ver)|ideas?|recomiend|activida|what to do|activities|recommend|unternehmen|ausflug|tipps/.test(q))return false
- message(planGroups[group]+'\n'+personalPlans.filter(p=>p.group===group).map(p=>p.title+' · '+p.hours).join('\n'))
+ if(!parks&&(!group||!/plan|que (hacer|ver)|ideas?|recomiend|activida|what to do|activities|recommend|unternehmen|ausflug|tipps/.test(q)))return false
+ if(parks)message(personalPlans.filter(p=>p.park).map(p=>p.stops[0]+' · '+p.tip).join('\n\n')+'\n\n'+parkInfo)
+ else message(planGroups[group]+'\n'+personalPlans.filter(p=>p.group===group).map(p=>p.title+' · '+p.hours).join('\n'))
  const button=document.createElement('button')
- button.textContent=personalTitle+' →'
- button.onclick=()=>{$('chat').close();visitPage('planes-para-ti',{hash:group})}
+ button.textContent=(parks?parkTitle:personalTitle)+' →'
+ button.onclick=()=>{$('chat').close();visitPage('planes-para-ti',{hash:parks?parkKey:group})}
  $('log').append(button)
  $('log').scrollTop=$('log').scrollHeight
  return true
