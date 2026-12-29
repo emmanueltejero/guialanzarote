@@ -36,7 +36,7 @@ const personalPlans=[
   tip:tr('Empezad por los animales a primera hora y reservad la tarde para la zona de agua. Confirmad qué piscinas están abiertas y llevad bañador, toalla y protección solar.',
    'See the animals early and save the afternoon for the water area. Check which pools are open and pack swimwear, towels and sunscreen.',
    'Besucht morgens die Tiere und plant den Nachmittag am Wasser. Prüft, welche Becken geöffnet sind, und nehmt Badesachen, Handtücher und Sonnenschutz mit.')},
- {id:'gran-karting',group:'familia',track:true,hours:'1–2 h',stops:['Gran Karting Club Lanzarote, Tías'],
+ {id:'gran-karting',image:'gran-karting',recommended:true,group:'familia',track:true,hours:'1–2 h',stops:['Gran Karting Club Lanzarote, Tías'],
   title:'Gran Karting Club Lanzarote',area:tr('Entre el aeropuerto y Puerto del Carmen','Between the airport and Puerto del Carmen','Zwischen Flughafen und Puerto del Carmen'),website:'https://kartinglanzarote.com/',
   tip:tr('Es nuestro favorito de los dos circuitos. Si vais con niños, preguntad qué karts pueden conducir según su edad y estatura antes de reservar.',
    'Our favourite of the two circuits. If you’re bringing children, ask which karts they can drive for their age and height before booking.',
@@ -125,8 +125,8 @@ function showPersonal(hash){
  ${active===parkKey||active==='familia'?`<aside>${parkInfo}</aside>`:''}
  ${!active||active==='lluvia'?`<aside>${tr('Con temporal, aplazad las salidas y consultad los avisos.','In severe weather, postpone outings and check warnings.','Bei Unwetter Ausflüge verschieben und Warnungen beachten.')} ${atlasLink('https://www.aemet.es/es/eltiempo/prediccion/avisos','AEMET')}</aside>`:''}
  <div class="personalCards">${choices.map(p=>`<article>
-  ${p.image?`<img loading="lazy" src="fotos/${p.image}.webp" alt="">`:
-   `<strong class="kartPick">${icon('heart')}${tr('Favorito de Gacomar','Gacomar’s pick','Gacomars Favorit')}</strong>`}
+  <img loading="lazy" src="fotos/${p.image}.webp" alt="">
+  ${p.recommended?`<strong class="kartPick">${icon('heart')}${tr('Favorito de Gacomar','Gacomar’s pick','Gacomars Favorit')}</strong>`:''}
   ${extraHeart('plan-'+p.id)}
   <div><b>${planGroups[p.group]} · ${p.hours} · ${p.walking?modes.walk:modes.drive}</b>
   <h3>${p.title}</h3>

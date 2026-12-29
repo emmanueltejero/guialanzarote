@@ -652,5 +652,6 @@ main{min-height:calc(100vh - 166px)}
  .personalFilters a{font-size:13px;padding:10px 12px}
  .personalCards{grid-template-columns:1fr}
 }
-.personalCards .kartPick{aspect-ratio:2;background:var(--ink);color:#ffdfaa;padding:20px 46px 20px 20px;justify-content:center;flex-direction:column;text-align:center;font-size:clamp(20px,2vw,28px)}
-.kartPick svg{height:28px;width:28px}
+.personalCards .kartPick{position:absolute;top:14px;left:12px;display:flex;align-items:center;gap:6px;background:var(--ink);color:#ffdfaa;padding:8px 12px;border-radius:20px;font-size:12px}
+.kartPick svg{height:16px;width:16px}
+.personalCards img[src="fotos/gran-karting.webp"]{object-position:center 75%}
