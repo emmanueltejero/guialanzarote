@@ -1,12 +1,14 @@
 // GitHub Pages serves each directory directly. Keep the current document for
 // internal navigation so chat, map state and unsaved form inputs survive.
 const pageNames={
+ 'planes-para-ti':personalTitle,
  inicio:tr('Inicio','Home','Start'),playas:labels.Playas,rutas:routesTitle,gastronomia:foodTitle,
  descubrir:tr('Explorar','Explore','Entdecken'),experiencias:tr('Experiencias','Experiences','Erlebnisse'),
  atardeceres:sunsetTitle,mapa:tr('Mapa','Map','Karte'),estancia:tr('Mi estancia','My stay','Aufenthalt'),
  favoritos:tr('Favoritos','Saved','Favoriten')
 }
 const pageSections={
+ 'planes-para-ti':['personal'],
  inicio:['forecast','heroCover','shortcuts','hoy','descubrir','instalar'],
  playas:['playas','places'],rutas:['plans'],gastronomia:['food'],descubrir:['shortcuts','descubrir','places'],
  experiencias:['experiencias'],atardeceres:['atardecer'],mapa:['mapa'],estancia:['guest','practical'],favoritos:['places']
@@ -62,6 +64,7 @@ function visitPage(key,options={}){
   atlas.invalidateSize()
   fitAtlas()
  }
+ if(key==='planes-para-ti')showPersonal(hash)
  if(key==='experiencias')renderExperiences(Object.hasOwn(experienceLabels,hash)?hash:'mercados')
  if(hash==='playas')loadCoast()
  if(hash==='servicios')showServices()

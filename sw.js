@@ -1,6 +1,7 @@
-const cacheName='gacomar-v15'
+const cacheName='gacomar-v16'
 const files=[
- "navigation.js?v=gacomar24",
+ "personal.js?v=gacomar25",
+ "navigation.js?v=gacomar25",
  "arrival.js?v=gacomar24",
  "home.js?v=gacomar24",
  "favorites.js?v=gacomar21", "services.js?v=gacomar24",
@@ -29,11 +30,11 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar24",
+ "style.css?v=gacomar25",
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",
- "app.js?v=gacomar24",
+ "app.js?v=gacomar25",
  "weather.js?v=gacomar8",
  "guide.js?v=gacomar22",
  "dining.js?v=gacomar24",
@@ -114,7 +115,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url)
  if(request.method!=='GET'||url.origin!==root.origin||request.headers.has('range'))return
  if(url.pathname===root.pathname+'index.html')url.pathname=root.pathname
- if(request.mode==='navigate'&&/^\/(playas|rutas|gastronomia|descubrir|experiencias|atardeceres|mapa|estancia|favoritos)\/?(index\.html)?$/.test(url.pathname)){
+ if(request.mode==='navigate'&&/^\/(planes-para-ti|playas|rutas|gastronomia|descubrir|experiencias|atardeceres|mapa|estancia|favoritos)\/?(index\.html)?$/.test(url.pathname)){
   event.respondWith(fetch(request).catch(async()=> (await caches.open(cacheName)).match('./')))
   return
  }

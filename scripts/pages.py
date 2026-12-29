@@ -3,6 +3,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 template = (root / 'index.html').read_text(encoding='utf-8')
 pages = {
+    'planes-para-ti': 'Planes para ti',
     'playas': 'Playas', 'rutas': 'Rutas', 'gastronomia': 'Dónde comer',
     'descubrir': 'Explorar', 'experiencias': 'Experiencias', 'atardeceres': 'Atardeceres',
     'mapa': 'Mapa', 'estancia': 'Mi estancia', 'favoritos': 'Favoritos',
