@@ -25,7 +25,16 @@
   node.focus({preventScroll:true})
   node.scrollIntoView({block:'center'})
  }
- for(const [key,name] of Object.entries(pageNames))add(name,'Gacomar',[],()=>visitPage(key))
+ for(const [key,name] of Object.entries(pageNames))add(name,'Gacomar',key==="agenda"?["eventos concerts conciertos veranstaltungen espectáculos exposición"]:[],()=>visitPage(key))
+ for(const e of [...performances,...weekly.filter(e=>e.kind!=="market")]){
+  if(e.date&&e.date<localDay())continue
+  add(e.name,agendaTitle,[e.place,agendaKinds[e.kind]],()=>{
+   $("agendaFrom").value=e.date||localDay()
+   $("agendaSpan").value=e.date?"1":"7"
+   $("agendaKind").value=e.kind
+   visitPage("agenda")
+  })
+ }
  add(weatherLabel,'Gacomar',['clima meteo forecast viento wind'],()=>$('forecast').click())
  add(arrivalTitle,pageNames.estancia,['bus taxi guagua transfer'],()=>visitPage('estancia',{hash:'llegada'}))
  places.forEach(([name,type,zone,tip],i)=>add(name,labels[type]+' · '+labels[zone],[type,tip,isCentre(i)?'CACT':''],()=>openPlace(i)))

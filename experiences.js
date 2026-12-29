@@ -47,6 +47,7 @@ for(const [group,options] of Object.entries(experienceOptions)){
  }
 }
 experiences.innerHTML=`<b>GACOMAR · LANZAROTE</b><h2>${tr('Experiencias en la isla','Island experiences','Erlebnisse auf der Insel')}</h2>
+ <a class="agendaJump" href="/agenda/">${tr("Agenda de Lanzarote","Lanzarote events","Lanzarote-Kalender")} →</a>
 <div id="experienceTabs">${Object.entries(experienceLabels).map(([key,title])=>`<button data-panel="${key}" aria-controls="experienceBody"><img src="fotos/${key}.webp" loading="lazy" alt="">${title}</button>`).join('')}</div>
 <div id="experienceBody"></div>
 <small>${exploreLink(tourism+'agenda-de-eventos/',tr('Agenda de eventos','Events calendar','Veranstaltungskalender'))} · ${tr('Fotos','Photos','Fotos')} © Turismo de Lanzarote</small>`
@@ -88,6 +89,7 @@ function renderExperiences(key,day=-1){
 for(const button of $('experienceTabs').children)button.onclick=()=>visitPage('experiencias',{hash:button.dataset.panel})
 function experienceQuestion(text){
  const q=normalize(text)
+ if(agendaAnswer(q))return true
  const key=/\b(mercadillos?|mercados?|markets?|markt|markte)\b/.test(q)?'mercados':
  /bodega santa barbara/.test(q)?null:/\b(bodegas?|wineries|winery|weingut|weinguter|el grifo|cata de vinos?|wine tasting)\b/.test(q)?'bodegas':
  /catamaran|katamaran|submarino|submarine safaris|catlanza|boat trip|excursion(es)? (en barco\b|maritima)|^excursiones$|bootsausflug/.test(q)?'excursiones':null

@@ -31,6 +31,7 @@ for(const [slug,title,info,action] of collections){
  homeExplore.querySelector('.homeGrid').append(button)
 }
 for(const [label,action] of [
+ [agendaTitle,()=>visitPage("agenda")],
  [experienceLabels.mercados,()=>renderExperiences('mercados')],
  [experienceLabels.bodegas,()=>renderExperiences('bodegas')],
  [experienceLabels.excursiones,()=>renderExperiences('excursiones')],

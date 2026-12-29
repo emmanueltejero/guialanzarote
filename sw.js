@@ -1,15 +1,16 @@
-const cacheName='gacomar-v22'
+const cacheName='gacomar-v23'
 const files=[
- "search.js?v=1",
+ "agenda.js?v=1",
+ "search.js?v=2",
  "fotos/gran-karting.webp",
  "fotos/acuario.webp", "fotos/rancho.webp", "fotos/atlantico.webp", "fotos/karting.webp",
  "fotos/aqualava.webp", "fotos/aquapark.webp",
  "personal.js?v=gacomar29",
- "navigation.js?v=gacomar25",
+ "navigation.js?v=gacomar26",
  "arrival.js?v=gacomar24",
- "home.js?v=gacomar24",
+ "home.js?v=gacomar25",
  "favorites.js?v=gacomar21", "services.js?v=gacomar24",
- "experiences.js?v=gacomar24", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
+ "experiences.js?v=gacomar25", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
  "coast.js?v=gacomar24",
  "fotos/bastian.webp",
  "fotos/jablillo.webp",
@@ -34,7 +35,7 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar31",
+ "style.css?v=gacomar32",
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",
@@ -119,7 +120,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url)
  if(request.method!=='GET'||url.origin!==root.origin||request.headers.has('range'))return
  if(url.pathname===root.pathname+'index.html')url.pathname=root.pathname
- if(request.mode==='navigate'&&/^\/(planes-para-ti|playas|rutas|gastronomia|descubrir|experiencias|atardeceres|mapa|estancia|favoritos)\/?(index\.html)?$/.test(url.pathname)){
+ if(request.mode==='navigate'&&/^\/(agenda|planes-para-ti|playas|rutas|gastronomia|descubrir|experiencias|atardeceres|mapa|estancia|favoritos)\/?(index\.html)?$/.test(url.pathname)){
   event.respondWith(fetch(request).catch(async()=> (await caches.open(cacheName)).match('./')))
   return
  }
