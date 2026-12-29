@@ -542,3 +542,44 @@ input::placeholder{color:#63726c}
 #diningList .extraHeart .icon,.extraHeart .icon{height:21px;width:21px}
 .extraHeart+b{display:block;padding-right:42px;min-height:29px}
 #savedExtras h3{font-size:22px}
+#shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0;margin-top:-42px}
+#shortcuts button{flex-direction:row;min-height:44px}
+#descubrir{margin:38px var(--edge) 0}
+.homeHeading,.homeHeading button,.homeMore{display:flex;align-items:center;gap:8px}
+.homeHeading{justify-content:space-between;margin-bottom:18px}
+.homeHeading h2{margin:0;font-size:clamp(28px,3vw,46px)}
+.homeHeading button{color:var(--clay);font-size:14px;font-weight:650;min-height:42px}
+.homeHeading button svg{width:17px}
+.homeGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.homeGrid button{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:end;align-items:start;padding:16px;min-height:clamp(175px,16vw,240px);color:white}
+.homeGrid img,.homeGrid button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.homeGrid button:after{content:'';background:linear-gradient(180deg,#071d2112 22%,#041f21e6)}
+.homeGrid button:hover{opacity:1}
+.homeGrid button:hover img{transform:scale(1.05)}
+.homeGrid small{font-size:12px;letter-spacing:.04em;margin-bottom:4px}
+.homeGrid strong{display:block;font-size:clamp(19px,1.52vw,25px);line-height:1.12}
+.homeGrid .icon{position:absolute;top:12px;right:12px;background:#082e3070;padding:5px;border-radius:50%;width:28px;height:28px;transform:rotate(-45deg)}
+.homeMore{margin-top:16px;flex-wrap:wrap}
+.homeMore button{font-size:14px;font-weight:600;padding:10px 15px;border:1px solid #c9d5cf;border-radius:22px}
+.homeMore button:hover{background:#e5eee7}
+@media(prefers-reduced-motion:no-preference){.homeGrid img{transition:transform .35s}}
+@media(max-width:1130px){.homeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.homeGrid button{min-height:145px}}
+@media(max-width:760px){
+ #shortcuts{padding:7px 0;margin-top:-32px}
+ #shortcuts button{flex-direction:column;gap:6px;font-size:12px;padding:8px 1px}
+ #shortcuts .icon{width:22px;height:22px}
+ .hero{padding-top:32px;padding-bottom:109px}
+ .hero p{margin:10px 0 16px}
+ .slider{bottom:51px}
+ #ideas button:last-child{display:none}
+ #descubrir{margin-top:22px}
+ .homeHeading{margin-bottom:10px;flex-wrap:wrap}
+ .homeHeading h2{font-size:clamp(23px,6.6vw,32px)}
+ .homeHeading button{font-size:13px;gap:4px}
+ .homeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .homeGrid button{padding:12px;min-height:124px;border-radius:14px}
+ .homeGrid strong{font-size:18px}
+ .homeGrid .icon{top:9px;right:9px;width:24px;height:24px}
+ .homeMore{margin-top:12px;gap:6px}
+ .homeMore button{font-size:13px;padding:9px 11px}
+}

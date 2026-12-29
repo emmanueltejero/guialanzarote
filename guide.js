@@ -35,20 +35,6 @@ for(const [id,delta,label] of [['prev',-1,tr('Anterior','Previous','Zurück')],[
 }
 slide(0)
 
-const jumps=[
- ['house',tr('Mi estancia','My stay','Aufenthalt'),()=>$('guest').scrollIntoView()],
- ['map-pin',tr('Mapa y cercanías','Map & nearby','Karte & Umgebung'),()=>openAtlas('near')],
- ['waves',labels.Playas,()=>showPlaces('Playas')],
- ['mountain',tr('Volcanes','Volcanoes','Vulkane'),()=>showPlaces('Naturaleza')],
- ['utensils',foodTitle,()=>$('food').scrollIntoView()],
- ['map',tr('Los 7 CACT','7 CACT sites','7 CACT-Ziele'),()=>showPlaces('CACT')]
-]
-for(const [symbol,title,action] of jumps){
- const button=document.createElement('button')
- button.innerHTML=icon(symbol)+title
- button.onclick=action
- $('shortcuts').append(button)
-}
 const modes={
  walk:tr('A pie','On foot','Zu Fuß'),
  drive:tr('En coche','By car','Mit Auto')
