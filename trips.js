@@ -17,7 +17,7 @@ const tripFamily=tr('Con niños','With children','Mit Kindern')
 const tripKey='gacomarTrips1'
 const tripNames=slug=>photos.includes(slug)?places[photos.indexOf(slug)][0]:slug
 const tripDate=(start,i)=>new Date(Date.parse(start+'T12:00Z')+86400000*i)
-function tripDays({start,count,walk,kids,q}){
+function tripDays({start,count,walk,kids,q,interest="",regions={}}){
  const driving=drivingDays()
  driving[0][0].push('Taberna de Nino')
  driving[1][0].push('La Casa de la Playa')
@@ -33,29 +33,42 @@ function tripDays({start,count,walk,kids,q}){
   [['avenida','grande'],tr('Último paseo por la arena y vuelta a Gacomar.','One last beach walk before returning to Gacomar.','Letzter Strandspaziergang vor der Rückkehr.')]
  ]
  const familyTip=tr('Dos paradas con tiempo para descansar. Llevad agua y protección solar.','Two stops with time for breaks. Pack water and sun protection.','Zwei Stopps mit Pausen. Wasser und Sonnenschutz mitnehmen.')
- const forecast=forecastForPlan
- // Keep complete itineraries in geographic order. Prioritise requested stops on short stays.
- const options=(walk?local:driving).map(([stops,tip],index)=>({stops,tip,index}))
- if(count<5){
-  const rank=({stops,index})=>{
-   const named=stops.some(s=>q.includes(normalize(tripNames(s))))
-   if(named)return 10
-   if(!walk&&/cueva|jameos|norte|north|norden/.test(q)&&index===1)return 6
-   if(!walk&&/clicos|lago verde|green lagoon|atardecer|sunset|sonnenuntergang|volcan/.test(q)&&index===2)return 5
-   if(/playas?|beach|strand/.test(q)&&index===0)return 4
-   if(!walk&&/museo|museum|arte/.test(q)&&index===5)return 5
-   return 0
-  }
-  options.sort((a,b)=>rank(b)-rank(a))
+ if(interest==='sea'||/jablillo|cucharas|bastian/.test(q)){
+  driving.push([['jablillo','bastian','cucharas'],tr('Paseo por las playas de Costa Teguise. Consulta las banderas.','Walk the Costa Teguise beaches. Check the flags.','Strandspaziergang in Costa Teguise. Flaggen beachten.')])
+  driving[3][0].push('flamingo')
+  driving[1][0].push('garita')
+  local[1]=[['pocillos','matagorda'],tr('Paseo largo por el litoral.','Long coastal walk.','Langer Küstenspaziergang.')]
  }
- return options.slice(0,count).sort((a,b)=>a.index-b.index).map(({stops,tip,index},i)=>{
+ const priorities=walk?{sea:[1,0,4],food:[2,3,5],culture:[5,2],nature:[0,1]}:
+  {sea:[3,7,0,6],food:[1,4,0,5],culture:[5,1,6],nature:[2,6,4,1]}
+ const options=(walk?local:driving).map(([stops,tip],index)=>{
+  const area=tripAreas[walk?0:index]
+  const forecast=regions[area]||(forecastForPlan?.name===area?forecastForPlan:null)
+  const order=priorities[interest]?.indexOf(index)??-1
+  let rank=order<0?0:8-order
+  if(stops.some(s=>q.includes(normalize(tripNames(s)))))rank+=12
+  if(!walk&&/cueva|jameos|norte|north|norden/.test(q)&&index===1)rank+=6
+  if(!walk&&/clicos|lago verde|green lagoon|atardecer|sunset|sonnenuntergang|volcan/.test(q)&&index===2)rank+=5
+  return {stops,tip,index,forecast,rank}
+ })
+ // Prefer a suitable day for each area while keeping every outing unique.
+ return Array.from({length:count},(_,i)=>{
+  const date=tripDate(start,i).toISOString().slice(0,10)
+  const score=option=>{
+   const d=option.forecast?.daily
+   const j=d?.time.indexOf(date)??-1
+   if(j<0)return option.rank
+   const [code,max,,rain,wind]=fields.map(k=>d[k][j])
+   return option.rank-(code>=95||wind>=60||max>=38?100:code>=45||rain>=50||wind>=30||max>=30?25:0)
+  }
+  options.sort((a,b)=>score(b)-score(a)||a.index-b.index)
+  let {stops,tip,index,forecast}=options.shift()
   let walking=walk||index===0
   if(kids){
    if(!walk&&index===3)stops=['dorada']
    else stops=stops.slice(0,2)
    tip=stops.length===2?familyTip:tr('Playa junto al paseo, con pausas a la sombra.','Beach by the promenade with breaks in the shade.','Strand an der Promenade mit Schattenpausen.')
   }
-  const date=tripDate(start,i).toISOString().slice(0,10)
   const d=forecast?.daily
   const idx=d?.time.indexOf(date)??-1
   let weather=''
@@ -131,6 +144,10 @@ function showTrip(question,count){
  panel.className='tripPlan'
  panel.innerHTML=`<div class="tripOptions"><label>${tr('Inicio','Start','Beginn')} <input type="date" value="${localDay()}"></label>
  <label>${tr('Días','Days','Tage')} <select>${[1,2,3,4,5,6,7].map(n=>`<option>${n}</option>`).join('')}</select></label>
+ <label>${tr('Interés','Interest','Interesse')} <select class="interest">
+ <option value="">${tr('Variado','Mixed','Gemischt')}</option>
+ <option value="sea">${labels.Playas}</option><option value="nature">${labels.Naturaleza}</option>
+ <option value="culture">${labels.Cultura}</option><option value="food">${labels.Gastronomía}</option></select></label>
  <label><input type="checkbox" class="walk"> ${modes.walk}</label>
  <label><input type="checkbox" class="kids"> ${tripFamily}</label></div>
  <small></small><div class="tripAdvice"></div><button class="tripSave">${tripSave}</button><div class="tripCards"></div>`
@@ -144,12 +161,15 @@ function showTrip(question,count){
  length.value=count
  walk.checked=/sin coche|a pie|sin auto|without a car|no car|on foot|ohne auto|zu fu[ßs]/.test(q)
  kids.checked=!/sin ninos|without kids|ohne kinder/.test(q)&&/nino|familia|peques|kids|children|family|kinder/.test(q)
- let days,revision=0
+ const interest=panel.querySelector('.interest')
+ interest.value=/playa|beach|strand/.test(q)?'sea':/gastronom|comer|food|essen/.test(q)?'food':/museo|museum|arte|cultur|kultur/.test(q)?'culture':/natur|volcan|hiking|senderismo/.test(q)?'nature':''
+ let days,revision=0,regions={}
+ save.disabled=true
  function update(){
   revision++
   if(!start.value)start.value=localDay()
-  days=tripDays({q,start:start.value,count:Number(length.value),walk:walk.checked,kids:kids.checked})
-  panel.querySelector('small').textContent=days.some(d=>d.weather)?tr('Previsión orientativa de la zona seleccionada donde esté disponible.','Forecast for the selected area where available.','Prognose für den gewählten Ort, soweit verfügbar.'):tr('Sin previsión para estas fechas.','No forecast for these dates.','Keine Vorhersage für diese Tage.')
+  days=tripDays({q,regions,interest:interest.value,start:start.value,count:Number(length.value),walk:walk.checked,kids:kids.checked})
+  panel.querySelector('small').textContent=days.some(d=>d.weather)?tr('Previsión orientativa por zona donde esté disponible.','Forecast by area where available.','Prognose nach Region, soweit verfügbar.'):tr('Sin previsión para estas fechas.','No forecast for these dates.','Keine Vorhersage für diese Tage.')
   save.textContent=tripSave
   delete save.dataset.saved
   advice.textContent=''
@@ -175,7 +195,14 @@ function showTrip(question,count){
  $('log').append(panel)
  update()
  $('log').scrollTop+=panel.getBoundingClientRect().top-$('log').getBoundingClientRect().top
- if(luaEnabled())tripAdvice(question,days,advice,()=>revision===1)
+ panel.querySelector('small').textContent=tr('Consultando el tiempo por zona…','Checking regional forecasts…','Regionale Vorhersagen werden geladen …')
+ regionalWeather().then(data=>{
+  regions=data
+  const unchanged=revision===1
+  update()
+  save.disabled=false
+  if(unchanged&&luaEnabled())tripAdvice(question,days,advice,()=>revision===2)
+ })
 }
 async function tripAdvice(question,days,box,current){
  const plan=days.map(d=>[d.date,d.walking?modes.walk:modes.drive,d.stops.map(tripNames).join(' → '),d.weather,d.tip].join(' · ')).join('\n')

@@ -131,6 +131,8 @@ function answer(question){
  const q=normalize(question)
  if(/rincones especiales|hidden gems|besondere orte/.test(q))return [labels.Especiales,specialSlugs.map(slug=>photos.indexOf(slug))]
  const aliases=[
+  [/playa de janubio/,'janubiobeach'],[/jablillo/,'jablillo'],[/bastian/,'bastian'],[/reducto/,'reducto'],
+  [/garita/,'garita'],[/canteria/,'canteria'],[/cucharas/,'cucharas'],[/flamingo/,'flamingo'],
   [/grietas/,'grietas'],[/malpaso|mirador de haria/,'malpaso'],
   [/bajo (el )?risco|gracioseros|playa del risco/,'bajorisco'],
   [/charcones/,'charcones'],[/lagomar/,'lagomar'],[/la corona/,'corona'],[/caldera blanca/,'caldera'],
@@ -209,6 +211,12 @@ function ask(q){
   }
   else if(/atardecer|puesta (de|del) sol|pone el sol|ocaso|sunset|sun go down|sonnenuntergang|sonne unter/.test(normalize(q)))return sunsetAnswer(q)
   else if(/que (hacemos|hacer|puedo hacer) hoy|plan(es)? (de |para )?hoy|what.*do today|today.s plan|heute (machen|unternehmen)|was machen wir heute/.test(normalize(q)))suggestToday()
+  else if(/(que playa|playas? (para )?hoy|which beach|beach today|welcher strand|strand heute)/.test(normalize(q))){
+   $('chat').close()
+   $('playas').scrollIntoView()
+   loadCoast()
+   return
+  }
   else if(isWeather(q)) showWeather(q)
   else if(luaEnabled())askLua(q)
   else guideReply(q)

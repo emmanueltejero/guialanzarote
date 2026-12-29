@@ -469,3 +469,12 @@ input::placeholder{color:#63726c}
 .tripCards a,#myTrips button{display:inline-block;margin-top:12px;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #myTrips{margin:20px 0}
 #myTrips h3{margin-bottom:14px}
+#playas{scroll-margin-top:70px}
+.seaBar,#seaList{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.seaBar select{font:inherit;max-width:100%;padding:12px;border:1px solid #becdc2;border-radius:12px;background:white;color:inherit}
+.seaBar button{font-weight:600;min-height:44px}
+#seaList button{flex:1 1 270px;background:#edf3ef;text-align:left;border-radius:16px;display:flex;align-items:center;overflow:hidden;font-size:14px}
+#seaList img.art{margin:0;border-radius:0;width:34%;height:118px;object-fit:cover;position:static}
+#seaList span{padding:10px}
+#seaList strong{margin:5px 0;font-size:16px}
+#playas small{display:block;margin-top:16px;line-height:1.55}

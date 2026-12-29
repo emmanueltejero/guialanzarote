@@ -19,6 +19,17 @@ const mapsUrl='https://www.google.com/maps/'
 const supermarkets=mapsUrl+'search/?'+new URLSearchParams({api:1,query:'Supermercados cerca de '+gacAddress})
 // Tourism reference points from holaislascanarias.com and approximate town centres.
 const guidePoints={
+ // Approximate beach locations
+ bastian:[28.994,-13.496],
+ jablillo:[28.994,-13.489],
+ flamingo:[28.856,-13.84],
+ cucharas:[29.001,-13.487],
+ garita:[29.127,-13.465],
+ reducto:[28.956,-13.558],
+ honda:[28.952,-13.59],
+ quemada:[28.906,-13.737],
+ canteria:[29.224,-13.46],
+ janubiobeach:[28.936,-13.834],
  caldera:[29.044056,-13.682056],charcones:[28.90526,-13.85443],
  corona:[29.186327,-13.482377],bajorisco:[29.185721,-13.510855],malpaso:[29.131806,-13.513611],
  // Approximate lagoon reference from holaislascanarias.com/espacios-naturales/lanzarote/charco-de-los-clicos/
