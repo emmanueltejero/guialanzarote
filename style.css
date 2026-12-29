@@ -504,3 +504,23 @@ input::placeholder{color:#63726c}
 .mealTags{font-size:14px;line-height:1.45;color:#43605a;margin-top:10px;font-weight:600}
 @media(max-width:950px){#food .diningTools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){#food .diningTools{grid-template-columns:1fr}#food .diningTools select{font-size:16px;padding:10px 14px}}
+#experiencias{scroll-margin-top:78px;background:#f3f5ef}
+#experienceTabs,#experienceCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+#experienceTabs button{position:relative;isolation:isolate;border-radius:16px;overflow:hidden;text-align:left;padding:18px;display:flex;align-items:end;min-height:145px;color:white;font:550 24px Fraunces,Georgia,serif}
+#experienceTabs img,#experienceTabs button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#experienceTabs button:after{content:'';background:linear-gradient(transparent,#062522e6)}
+#experienceTabs [aria-pressed=true]{outline:3px solid var(--clay);outline-offset:3px}
+#experienceTabs [aria-pressed=true]:before{content:'✓';position:absolute;right:9px;top:9px;background:var(--ink);border-radius:50%;width:26px;text-align:center;font:16px/26px Arial}
+.marketOptions,.experienceLinks{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.marketOptions select{background:white;border:1px solid #becdc2;padding:11px 16px;border-radius:22px;color:inherit;font:inherit}
+#experienceCards article{padding:21px;border-radius:18px;background:white;display:flex;flex-direction:column}
+#experienceCards h3{margin:8px 0 0;font-size:24px}
+#experienceCards p{font-size:15px;margin:10px 0 18px}
+.experienceLinks{margin-top:auto;font-weight:650}
+#experiencias a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:930px){#experienceCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ #experienceCards{grid-template-columns:1fr;gap:10px}
+ #experienceTabs{gap:9px}
+ #experienceTabs button{min-height:105px;border-radius:12px;padding:9px 2px;justify-content:center;font:650 clamp(11px,3.35vw,16px) DM,sans-serif}
+}
