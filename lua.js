@@ -2,7 +2,7 @@
 const luaEndpoint='https://lua.gacomarlanzarote.com/'
 const luaTools=document.createElement('div')
 luaTools.id='luaTools'
-luaTools.innerHTML=`<label><input type="checkbox"> ${tr('Conversar con IA','Chat with AI','Mit KI chatten')}</label><small role="status"></small>`
+luaTools.innerHTML=`<label><input type="checkbox"> ${tr('Conversar con IA','Chat with AI','Mit KI chatten',"Discuter avec l’IA","Chat con IA")}</label><small role="status"></small>`
 $('log').before(luaTools)
 const luaSwitch=luaTools.querySelector('input')
 const luaStatus=luaTools.querySelector('small')
@@ -12,8 +12,8 @@ const luaHistory=[]
 const luaEnabled=()=>luaSwitch.checked
 const luaOptions={expectedInputs:[{type:'text',languages:[lang]}],expectedOutputs:[{type:'text',languages:[lang]}]}
 function luaHint(){
- luaStatus.textContent=luaDevice?tr('La IA se ejecuta en este dispositivo.','AI runs on this device.','KI läuft auf diesem Gerät.'):
- tr('Si activas la IA, Cloudflare procesará tu consulta y hasta dos intercambios anteriores con IA. Evita datos personales.','If enabled, Cloudflare processes your question and up to two previous AI exchanges. Avoid personal details.','Bei Aktivierung verarbeitet Cloudflare deine Frage und bis zu zwei vorherige KI-Dialoge. Keine persönlichen Daten eingeben.')
+ luaStatus.textContent=luaDevice?tr('La IA se ejecuta en este dispositivo.','AI runs on this device.','KI läuft auf diesem Gerät.',"L’IA fonctionne sur cet appareil.","L’IA funziona su questo dispositivo."):
+ tr('Si activas la IA, Cloudflare procesará tu consulta y hasta dos intercambios anteriores con IA. Evita datos personales.','If enabled, Cloudflare processes your question and up to two previous AI exchanges. Avoid personal details.','Bei Aktivierung verarbeitet Cloudflare deine Frage und bis zu zwei vorherige KI-Dialoge. Keine persönlichen Daten eingeben.',"Si vous activez l’IA, Cloudflare traite votre question et jusqu’à deux échanges précédents avec l’IA. Évitez les données personnelles.","Attivando l’IA, Cloudflare elabora la domanda e fino a due scambi precedenti con l’IA. Evitate dati personali.")
 }
 luaSwitch.onchange=()=>{luaHistory.length=0;luaHint()}
 luaHint()
@@ -56,7 +56,7 @@ async function askLua(question){
  luaSwitch.disabled=true
  const inputs=[...document.querySelectorAll('form input,form button,#ideas button')]
  inputs.forEach(el=>el.disabled=true)
- luaStatus.textContent=tr('Lúa está pensando…','Lúa is thinking…','Lúa denkt nach …')
+ luaStatus.textContent=tr('Lúa está pensando…','Lúa is thinking…','Lúa denkt nach …',"Lúa réfléchit…","Lúa sta pensando…")
  try{
   const text=await luaGenerate({lang,question,history:luaHistory,guide:luaFacts(question)},AbortSignal.timeout(20000))
   if(typeof text!=='string'||!text.trim())throw Error()
@@ -64,11 +64,11 @@ async function askLua(question){
   luaHistory.push({question,reply:reply.slice(0,650)})
   if(luaHistory.length>2)luaHistory.shift()
   const ids=places.flatMap(([n],i)=>normalize(reply).includes(normalize(n))?[i]:[]).slice(0,4)
-  message(tr('Lúa · IA','Lúa · AI','Lúa · KI')+'\n'+reply,ids)
+  message(tr('Lúa · IA','Lúa · AI','Lúa · KI',"Lúa · IA","Lúa · IA")+'\n'+reply,ids)
   luaHint()
  }catch{
-  luaStatus.textContent=tr('IA no disponible. Responde la guía local.','AI unavailable. Using the local guide.','KI nicht verfügbar. Lokale Tipps werden angezeigt.')
-  guideReply(question)
+  luaStatus.textContent=tr('IA no disponible. Responde la guía local.','AI unavailable. Using the local guide.','KI nicht verfügbar. Lokale Tipps werden angezeigt.',"IA indisponible. Réponse du guide local.","IA non disponibile. Risponde la guida locale.")
+  guideReply(guideKeywords(question))
  }finally{
   luaBusy=false
   luaSwitch.disabled=false

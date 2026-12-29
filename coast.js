@@ -39,21 +39,21 @@ function regionalWeather(){
  return regionCache.data
 }
 const coast=$('playas')
-coast.innerHTML=`<b>LANZAROTE · ${tr('HOY','TODAY','HEUTE')}</b><h2>${tr('¿Qué playa elegir hoy?','Which beach today?','Welcher Strand heute?')}</h2>
-<div class="seaBar"><select aria-label="${tr('Preferencia','Preference','Vorliebe')}">
-<option value="cove">${tr('Calas y playas resguardadas','Sheltered beaches','Geschützte Strände')}</option>
-<option value="walk">${tr('Pasear junto al mar','Seaside walks','Spaziergang am Meer')}</option>
-<option value="near">${tr('Puerto del Carmen','Puerto del Carmen','Puerto del Carmen')}</option></select>
-<button class="dark" id="compareSea">${tr('Comparar playas','Compare beaches','Strände vergleichen')}</button>
-<button id="allSea">${tr('Todas las playas','All beaches','Alle Strände')} ↗</button>
-<button id="planStay">${tr('Planificar mi viaje','Plan my trip','Reise planen')} ↗</button></div>
+coast.innerHTML=`<b>LANZAROTE · ${tr('HOY','TODAY','HEUTE',"AUJOURD’HUI","OGGI")}</b><h2>${tr('¿Qué playa elegir hoy?','Which beach today?','Welcher Strand heute?',"Quelle plage aujourd’hui ?","Quale spiaggia oggi?")}</h2>
+<div class="seaBar"><select aria-label="${tr('Preferencia','Preference','Vorliebe',"Préférence","Preferenza")}">
+<option value="cove">${tr('Calas y playas resguardadas','Sheltered beaches','Geschützte Strände',"Plages abritées","Spiagge riparate")}</option>
+<option value="walk">${tr('Pasear junto al mar','Seaside walks','Spaziergang am Meer',"Balades en bord de mer","Passeggiate sul mare")}</option>
+<option value="near">${tr('Puerto del Carmen','Puerto del Carmen','Puerto del Carmen',"Puerto del Carmen","Puerto del Carmen")}</option></select>
+<button class="dark" id="compareSea">${tr('Comparar playas','Compare beaches','Strände vergleichen',"Comparer les plages","Confronta spiagge")}</button>
+<button id="allSea">${tr('Todas las playas','All beaches','Alle Strände',"Toutes les plages","Tutte le spiagge")} ↗</button>
+<button id="planStay">${tr('Planificar mi viaje','Plan my trip','Reise planen',"Planifier mon séjour","Pianifica il viaggio")} ↗</button></div>
 <p id="seaStatus" role="status"></p><div id="seaList"></div>
-<small>${tr('Viento y olas máximos del día y temperatura superficial del agua por zona. El oleaje en la costa puede variar. Antes del baño, consulta las banderas y a los socorristas.','Daily wind and wave peaks and sea surface temperature by area. Surf can vary locally. Check flags and ask lifeguards before swimming.','Maximalwind, maximale Wellenhöhe und aktuelle Wassertemperatur der Region. Lokaler Wellengang kann abweichen. Vor dem Baden Flaggen und Badeaufsicht beachten.')} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">AEMET ↗</a></small>`
+<small>${tr('Viento y olas máximos del día y temperatura superficial del agua por zona. El oleaje en la costa puede variar. Antes del baño, consulta las banderas y a los socorristas.','Daily wind and wave peaks and sea surface temperature by area. Surf can vary locally. Check flags and ask lifeguards before swimming.','Maximalwind, maximale Wellenhöhe und aktuelle Wassertemperatur der Region. Lokaler Wellengang kann abweichen. Vor dem Baden Flaggen und Badeaufsicht beachten.',"Vent et vagues maximums du jour et température de surface par zone. Les vagues varient localement. Vérifiez les drapeaux et consultez les sauveteurs.","Massime giornaliere di vento e onde e temperatura superficiale per zona. Le onde possono variare. Controllate le bandiere e chiedete ai bagnini.")} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">AEMET ↗</a></small>`
 $('allSea').onclick=()=>{
  resetBeachFilters()
  visitPage('playas',{catalog:true})
 }
-$('planStay').onclick=()=>ask(tr('Ruta de 3 días','3 day itinerary','Reiseplan für 3 Tage'))
+$('planStay').onclick=()=>ask(tr('Ruta de 3 días','3 day itinerary','Reiseplan für 3 Tage',"Itinéraire de 3 jours","Itinerario di 3 giorni"))
 coast.querySelector('select').onchange=loadCoast
 $('compareSea').onclick=loadCoast
 const seaIcons={
@@ -69,7 +69,7 @@ async function loadCoast(){
  if(button.disabled)return
  button.disabled=true
  list.replaceChildren()
- status.textContent=tr('Consultando viento y oleaje…','Checking wind and waves…','Wind und Wellen werden geprüft …')
+ status.textContent=tr('Consultando viento y oleaje…','Checking wind and waves…','Wind und Wellen werden geprüft …',"Vérification du vent et des vagues…","Controllo vento e onde…")
  const [air,sea]=await Promise.all([regionalWeather(),regionalData(true).catch(()=>({}))])
  button.disabled=false
  const mode=coast.querySelector('select').value
@@ -77,22 +77,22 @@ async function loadCoast(){
   ['pocillos','dorada','cucharas','reducto','garita','famara']:['chica','flamingo','jablillo','reducto']
  const options=rankCoasts(candidates,air,sea)
  const mild=options.filter(o=>o.valid&&!o.rough)
- status.textContent=mild.length?tr('Menos viento y oleaje previstos en estas zonas','Lower forecast wind and waves in these areas','Weniger Wind und Wellen in diesen Regionen'):
- options.some(o=>o.valid)?tr('Condiciones adversas. Evita el baño y revisa los avisos.','Adverse conditions. Avoid swimming and check warnings.','Ungünstige Bedingungen. Nicht baden und Warnungen beachten.'):
- tr('Sin previsión completa. Explora las playas por ubicación.','Forecast incomplete. Browse beaches by location.','Prognose unvollständig. Strände nach Ort ansehen.')
+ status.textContent=mild.length?tr('Menos viento y oleaje previstos en estas zonas','Lower forecast wind and waves in these areas','Weniger Wind und Wellen in diesen Regionen',"Vent et vagues plus faibles prévus ici","Meno vento e onde previsti in queste zone"):
+ options.some(o=>o.valid)?tr('Condiciones adversas. Evita el baño y revisa los avisos.','Adverse conditions. Avoid swimming and check warnings.','Ungünstige Bedingungen. Nicht baden und Warnungen beachten.',"Conditions défavorables. Évitez la baignade et consultez les alertes.","Condizioni avverse. Evitate il bagno e controllate le allerte."):
+ tr('Sin previsión completa. Explora las playas por ubicación.','Forecast incomplete. Browse beaches by location.','Prognose unvollständig. Strände nach Ort ansehen.',"Prévisions incomplètes. Cherchez une plage par zone.","Previsioni incomplete. Cercate una spiaggia per zona.")
  for(const {slug,name,wind,waves,valid} of (mild.length?mild:options).slice(0,3)){
   const i=photos.indexOf(slug),card=document.createElement('button')
   const water=sea[name]?.water
   const fmt=value=>value.toLocaleString(lang,{maximumFractionDigits:1})
-  const badge=mild[0]?.slug===slug?`<span class="seaBadge">${tr('Recomendada hoy','Today’s pick','Heute empfohlen')}</span>`:''
+  const badge=mild[0]?.slug===slug?`<span class="seaBadge">${tr('Recomendada hoy','Today’s pick','Heute empfohlen',"Suggestion du jour","Scelta di oggi")}</span>`:''
   const distance=atlasDistance(atlasItems.find(item=>item.place===i))
-  const info=valid?seaMetric('wind',tr('Viento','Wind','Wind'),Math.round(wind)+' km/h')+
-   seaMetric('waves',tr('Oleaje','Waves','Wellen'),fmt(waves)+' m'):tr('Sin previsión','No forecast','Keine Vorhersage')
+  const info=valid?seaMetric('wind',tr('Viento','Wind','Wind',"Vent","Vento"),Math.round(wind)+' km/h')+
+   seaMetric('waves',tr('Oleaje','Waves','Wellen',"Vagues","Onde"),fmt(waves)+' m'):tr('Sin previsión','No forecast','Keine Vorhersage',"Pas de prévisions","Previsioni assenti")
   const temp=Number.isFinite(water)?fmt(water)+' °C':'—'
   card.innerHTML=`${photo(i)}<span class="seaBody">${badge}${name}
    <strong>${places[i][0]} ↗</strong>
-   <span class="seaStats">${info}${seaMetric('water',tr('Temperatura del agua','Water temperature','Wassertemperatur'),temp)}</span>
-   <span class="seaDistance">Gacomar · ${distance} ${tr('en línea recta','straight line','Luftlinie')}</span></span>`
+   <span class="seaStats">${info}${seaMetric('water',tr('Temperatura del agua','Water temperature','Wassertemperatur',"Température de l’eau","Temperatura dell’acqua"),temp)}</span>
+   <span class="seaDistance">Gacomar · ${distance} ${tr('en línea recta','straight line','Luftlinie',"à vol d’oiseau","in linea d’aria")}</span></span>`
   card.onclick=()=>openPlace(i)
   list.append(card)
  }

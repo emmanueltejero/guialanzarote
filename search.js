@@ -1,5 +1,5 @@
 ;(()=>{
- const title=tr('Buscar en la guía','Search the guide','Reiseführer durchsuchen')
+ const title=tr('Buscar en la guía','Search the guide','Reiseführer durchsuchen',"Rechercher dans le guide","Cerca nella guida")
  const trigger=document.createElement('button')
  trigger.id='guideSearch'
  trigger.setAttribute('aria-label',title)
@@ -11,7 +11,7 @@
  panel.id='searchPanel'
  panel.setAttribute('aria-labelledby','lookupTitle')
  panel.innerHTML=`<div><h2 id="lookupTitle">${title}</h2><button aria-label="${closeLabel}">×</button></div>
- <input autofocus type="search" autocomplete="off" aria-label="${title}" placeholder="${tr('Playa, restaurante, wifi…','Beach, restaurant, Wi-Fi…','Strand, Restaurant, WLAN…')}">
+ <input autofocus type="search" autocomplete="off" aria-label="${title}" placeholder="${tr('Playa, restaurante, wifi…','Beach, restaurant, Wi-Fi…','Strand, Restaurant, WLAN…',"Plage, restaurant, Wi-Fi…","Spiaggia, ristorante, Wi-Fi…")}">
  <p role="status"></p><div id="lookupList"></div>`
  document.body.append(panel)
  const input=panel.querySelector('input'), list=$('lookupList')
@@ -74,8 +74,8 @@
   const score=e=>e.key===q?0:e.key.startsWith(q)?1:e.key.includes(q)?2:3
   const hits=q?entries.filter(e=>words.every(w=>e.text.includes(w))).sort((a,b)=>score(a)-score(b)):
    entries.filter(e=>[weatherLabel,arrivalTitle,pageNames.playas,foodTitle,personalTitle,routesTitle].includes(e.name))
-  panel.querySelector('p').textContent=!q?tr('Accesos rápidos','Quick links','Schnellzugriff'):hits.length?
-   tr('Resultados','Results','Treffer')+' · '+hits.length:tr('Sin resultados. Prueba otro término.','No results. Try another word.','Keine Treffer. Versuche ein anderes Wort.')
+  panel.querySelector('p').textContent=!q?tr('Accesos rápidos','Quick links','Schnellzugriff',"Accès rapide","Accessi rapidi"):hits.length?
+   tr('Resultados','Results','Treffer',"Résultats","Risultati")+' · '+hits.length:tr('Sin resultados. Prueba otro término.','No results. Try another word.','Keine Treffer. Versuche ein anderes Wort.',"Aucun résultat. Essayez un autre mot.","Nessun risultato. Provate un’altra parola.")
   list.replaceChildren(...hits.map(e=>{
    const b=document.createElement('button'), small=document.createElement('small')
    small.textContent=e.group

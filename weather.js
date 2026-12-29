@@ -21,16 +21,16 @@ town.value='Puerto del Carmen'
 const fields=['weather_code','temperature_2m_max','temperature_2m_min','precipitation_probability_max','wind_speed_10m_max']
 const isWeather=q=>/\b(weather|wetter|rain|regen|wind|sunny|sonnig|temperatur|temperature|tiempo|clima|meteo|prevision|pronostico|temperaturas?|lluvia|llueve|llover\w*|viento|calor|frio|soleado|nublado)\b/.test(normalize(q))&&!/cuanto tiempo|tiempo (se tarda|necesito)/.test(normalize(q))
 function sky(code){
- if(code===0)return '☀️ '+tr('Despejado','Clear','Klar')
- if(code===1)return '🌤️ '+tr('Poco nuboso','Mostly clear','Heiter')
- if(code===2)return '⛅ '+tr('Intervalos nubosos','Partly cloudy','Wolkig')
- if(code===3)return '☁️ '+tr('Cubierto','Overcast','Bedeckt')
- if(code<50)return '🌫️ '+tr('Niebla','Fog','Nebel')
- if(code<60)return '🌦️ '+tr('Llovizna','Drizzle','Nieselregen')
- if(code<70)return '🌧️ '+tr('Lluvia','Rain','Regen')
- if(code<80||code===85||code===86)return '🌨️ '+tr('Nieve','Snow','Schnee')
- if(code<90)return '🌦️ '+tr('Chubascos','Showers','Schauer')
- return '⛈️ '+tr('Tormentas','Storms','Gewitter')
+ if(code===0)return '☀️ '+tr('Despejado','Clear','Klar',"Dégagé","Sereno")
+ if(code===1)return '🌤️ '+tr('Poco nuboso','Mostly clear','Heiter',"Plutôt dégagé","Prevalentemente sereno")
+ if(code===2)return '⛅ '+tr('Intervalos nubosos','Partly cloudy','Wolkig',"Partiellement nuageux","Parzialmente nuvoloso")
+ if(code===3)return '☁️ '+tr('Cubierto','Overcast','Bedeckt',"Couvert","Coperto")
+ if(code<50)return '🌫️ '+tr('Niebla','Fog','Nebel',"Brouillard","Nebbia")
+ if(code<60)return '🌦️ '+tr('Llovizna','Drizzle','Nieselregen',"Bruine","Pioviggine")
+ if(code<70)return '🌧️ '+tr('Lluvia','Rain','Regen',"Pluie","Pioggia")
+ if(code<80||code===85||code===86)return '🌨️ '+tr('Nieve','Snow','Schnee',"Neige","Neve")
+ if(code<90)return '🌦️ '+tr('Chubascos','Showers','Schauer',"Averses","Rovesci")
+ return '⛈️ '+tr('Tormentas','Storms','Gewitter',"Orages","Temporali")
 }
 const dayLabel=new Intl.DateTimeFormat(lang,{weekday:'short',day:'numeric',month:'short',timeZone:'Atlantic/Canary'})
 let request
@@ -44,7 +44,7 @@ async function showWeather(question='',preview=false){
  const params=new URLSearchParams({latitude,longitude,daily:fields.join(','),timezone:'Atlantic/Canary',forecast_days:7})
  if(!preview&&!weather.open)weather.showModal()
  weather.scrollTop=0
- week.textContent=tr('Consultando la previsión…','Loading forecast…','Vorhersage wird geladen …')
+ week.textContent=tr('Consultando la previsión…','Loading forecast…','Vorhersage wird geladen …',"Chargement des prévisions…","Caricamento previsioni…")
  request?.abort()
  const controller=request=new AbortController()
  const timer=setTimeout(()=>controller.abort(),10000)
@@ -58,11 +58,11 @@ async function showWeather(question='',preview=false){
    const [code,max,min,rain,wind]=fields.map(field=>daily[field][i])
    if(![code,max,min,rain,wind].every(Number.isFinite))throw Error()
    const day=dayLabel.format(new Date(date+'T12:00Z'))
-   return [i===0?tr('Hoy','Today','Heute'):i===1?tr('Mañana','Tomorrow','Morgen'):day,sky(code),Math.round(max)+'° / '+Math.round(min)+'°',tr('Lluvia ','Rain ','Regen ')+Math.round(rain)+tr(' % · Viento máx. ',' % · Max wind ',' % · Wind max. ')+Math.round(wind)+' km/h']
+   return [i===0?tr('Hoy','Today','Heute',"Aujourd’hui","Oggi"):i===1?tr('Mañana','Tomorrow','Morgen',"Demain","Domani"):day,sky(code),Math.round(max)+'° / '+Math.round(min)+'°',tr('Lluvia ','Rain ','Regen ',"Pluie ","Pioggia ")+Math.round(rain)+tr(' % · Viento máx. ',' % · Max wind ',' % · Wind max. '," % · Vent maximal "," % · Vento massimo ")+Math.round(wind)+' km/h']
   })
   forecastForPlan={name,daily}
   window.dispatchEvent(new Event("planforecast"))
-  $("today").textContent=name+tr(' · Hoy ',' · Today ',' · Heute ')+days[0][2]
+  $("today").textContent=name+tr(' · Hoy ',' · Today ',' · Heute '," · Aujourd’hui "," · Oggi ")+days[0][2]
   const focus=/pasado manana|day after tomorrow|ubermorgen/.test(query)?2:/manana|tomorrow|morgen/.test(query)?1:0
   week.replaceChildren()
   days.forEach((values,i)=>{
@@ -80,12 +80,12 @@ async function showWeather(question='',preview=false){
   if(controller!==request)return
   forecastForPlan=null
   window.dispatchEvent(new Event("planforecast"))
-  week.textContent=tr('No se pudo cargar la previsión. Puedes consultar AEMET o volver a intentarlo.','Forecast unavailable. Check AEMET or retry.','Vorhersage nicht verfügbar. AEMET aufrufen oder erneut versuchen.')
+  week.textContent=tr('No se pudo cargar la previsión. Puedes consultar AEMET o volver a intentarlo.','Forecast unavailable. Check AEMET or retry.','Vorhersage nicht verfügbar. AEMET aufrufen oder erneut versuchen.',"Prévisions indisponibles. Consultez AEMET ou réessayez.","Previsioni non disponibili. Consultate AEMET o riprovate.")
   const retry=document.createElement('button')
-  retry.textContent=tr('Reintentar','Retry','Erneut versuchen')
+  retry.textContent=tr('Reintentar','Retry','Erneut versuchen',"Réessayer","Riprova")
   retry.onclick=()=>showWeather(question)
   week.append(retry)
-  if(question)message(tr('No se pudo consultar el tiempo en ','Weather unavailable for ','Keine Wetterdaten für ')+name+tr('. Prueba de nuevo en unos minutos.','. Please try again later.','. Bitte später erneut versuchen.'))
+  if(question)message(tr('No se pudo consultar el tiempo en ','Weather unavailable for ','Keine Wetterdaten für ',"Météo indisponible pour ","Meteo non disponibile per ")+name+tr('. Prueba de nuevo en unos minutos.','. Please try again later.','. Bitte später erneut versuchen.',". Réessayez plus tard.",". Riprovate più tardi."))
  }finally{clearTimeout(timer)}
 }
 weather.querySelector('.close').onclick=()=>weather.close()

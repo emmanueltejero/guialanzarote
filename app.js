@@ -39,25 +39,25 @@ function toggleFavorite(i){
  render()
 }
 const beachPlans=[
- [tr('Con niños','With children','Mit Kindern'),['grande','pocillos','dorada','flamingo','reducto','bastian']],
- [tr('Paseo marítimo','Promenade','Strandpromenade'),['grande','pocillos','matagorda','dorada','flamingo','reducto','honda','cucharas','bastian','jablillo']],
- [tr('Esnórquel','Snorkelling','Schnorcheln'),['chica','papagayo','jablillo']],
- [tr('Paisaje y fotografía','Scenery and photos','Landschaft und Fotos'),['canteria','janubiobeach','famara','papagayo','bajorisco','quemada','blanco']],
- [tr('Comer junto al mar','Seaside dining','Essen am Meer'),['garita','quemada','honda','grande','cucharas','reducto']]
+ [tr('Con niños','With children','Mit Kindern',"Avec enfants","Con bambini"),['grande','pocillos','dorada','flamingo','reducto','bastian']],
+ [tr('Paseo marítimo','Promenade','Strandpromenade',"Promenade","Passeggiata"),['grande','pocillos','matagorda','dorada','flamingo','reducto','honda','cucharas','bastian','jablillo']],
+ [tr('Esnórquel','Snorkelling','Schnorcheln',"Randonnée palmée","Snorkeling"),['chica','papagayo','jablillo']],
+ [tr('Paisaje y fotografía','Scenery and photos','Landschaft und Fotos',"Paysages et photos","Paesaggi e foto"),['canteria','janubiobeach','famara','papagayo','bajorisco','quemada','blanco']],
+ [tr('Comer junto al mar','Seaside dining','Essen am Meer',"Manger face à la mer","Mangiare sul mare"),['garita','quemada','honda','grande','cucharas','reducto']]
 ]
 const beachTools=document.createElement('div')
 beachTools.id='beachTools'
 beachTools.innerHTML=`
- <label>${tr('Zona','Area','Region')}<select id="beachZone">
- <option value="">${tr('Toda la isla','Whole island','Ganze Insel')}</option>
+ <label>${tr('Zona','Area','Region',"Zone","Zona")}<select id="beachZone">
+ <option value="">${tr('Toda la isla','Whole island','Ganze Insel',"Toute l’île","Tutta l’isola")}</option>
  ${['Puerto','Sur','Norte','Este','Oeste'].map(z=>`<option value="${z}">${labels[z]}</option>`).join('')}</select></label>
- <label>${tr('Plan','Activity','Aktivität')}<select id="beachPlan">
- <option value="">${tr('Cualquier plan','All activities','Alle Aktivitäten')}</option>
+ <label>${tr('Plan','Activity','Aktivität',"Activité","Attività")}<select id="beachPlan">
+ <option value="">${tr('Cualquier plan','All activities','Alle Aktivitäten',"Toutes les activités","Tutte le attività")}</option>
  ${beachPlans.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label>
- <label>${tr('Ordenar por','Sort by','Sortieren nach')}<select id="beachOrder">
- <option value="near">${tr('Cercanía a Gacomar','Nearest Gacomar','Nähe zu Gacomar')}</option>
+ <label>${tr('Ordenar por','Sort by','Sortieren nach',"Trier par","Ordina per")}<select id="beachOrder">
+ <option value="near">${tr('Cercanía a Gacomar','Nearest Gacomar','Nähe zu Gacomar',"Près de Gacomar","Vicino a Gacomar")}</option>
  <option value="name">A – Z</option></select></label>
- <button type="button">${tr('Limpiar filtros','Clear filters','Filter löschen')}</button>
+ <button type="button">${tr('Limpiar filtros','Clear filters','Filter löschen',"Effacer les filtres","Azzera filtri")}</button>
  <small role="status"></small>`
 $('filters').after(beachTools)
 beachTools.onchange=()=>render()
@@ -85,9 +85,9 @@ function render(){
  const extraCount=renderExtras(query)
  $('planner').hidden=!onlySaved
  if(onlySaved)renderPlanner()
- $('placesLabel').textContent=onlySaved?'GACOMAR':tr('Guía de lugares','Place guide','Ortsführer')
+ $('placesLabel').textContent=onlySaved?'GACOMAR':tr('Guía de lugares','Place guide','Ortsführer',"Guide des lieux","Guida ai luoghi")
  $('saved').classList.toggle('active',onlySaved)
- document.querySelector('#places h2').textContent=document.body.dataset.page==='playas'?tr('Todas las playas','All beaches','Alle Strände'):onlySaved?tr('Mis guardados','Saved places','Favoriten'):tr('Explora la isla','Explore the island','Entdeckt die Insel')
+ document.querySelector('#places h2').textContent=document.body.dataset.page==='playas'?tr('Todas las playas','All beaches','Alle Strände',"Toutes les plages","Tutte le spiagge"):onlySaved?tr('Mis guardados','Saved places','Favoriten',"Lieux enregistrés","Luoghi salvati"):tr('Explora la isla','Explore the island','Entdeckt die Insel',"Explorez l’île","Esplora l’isola")
  $('filters').replaceChildren()
  for(const c of new Set(['Todo','Puerto','CACT','Especiales',...places.map(p=>p[1])])){
   const button=document.createElement('button')
@@ -111,7 +111,7 @@ function render(){
   count++
   if(count>limit&&!expanded)return
   const card=document.createElement('article')
-  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${labels[type].toUpperCase()} · ${labels[zone].toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="${tr('Guardar','Save','Speichern')} ${name}" aria-pressed="${fav.has(i)}">${icon('heart')}</button>`
+  card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${labels[type].toUpperCase()} · ${labels[zone].toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="${tr('Guardar','Save','Speichern',"Enregistrer","Salva")} ${name}" aria-pressed="${fav.has(i)}">${icon('heart')}</button>`
   if(beaches)card.firstChild.insertAdjacentHTML('beforeend',`<small class="beachKm">Gacomar · ${atlasDistance(item)}</small>`)
   card.firstChild.insertAdjacentHTML('beforeend',`<p>${places[i][3]}</p>`)
   card.firstChild.onclick=()=>openPlace(i)
@@ -119,11 +119,11 @@ function render(){
   $('grid').append(card)
  })
  $('more').hidden=count<=limit
- $('more').textContent=expanded?tr('Ver menos','Show fewer','Weniger anzeigen'):tr('Ver los ','Show all ','Alle ')+count+tr(' lugares',' places',' Orte anzeigen')
+ $('more').textContent=expanded?tr('Ver menos','Show fewer','Weniger anzeigen',"Voir moins","Mostra meno"):tr('Ver los ','Show all ','Alle ',"Afficher les ","Mostra tutti i ")+count+tr(' lugares',' places',' Orte anzeigen'," lieux"," luoghi")
  if(beaches){
-  beachTools.querySelector('small').textContent=labels.Playas+' · '+count+' · '+tr('Distancias en línea recta. Consulta las banderas antes del baño.','Straight-line distances. Check flags before swimming.','Luftlinie. Vor dem Baden Flaggen beachten.')
-  if(!count)$('grid').textContent=tr('Ninguna playa coincide. Prueba otra zona o limpia los filtros.','No beaches match. Try another area or clear filters.','Keine passenden Strände. Andere Region wählen oder Filter löschen.')
- }else if(!count&&!extraCount)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.'):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
+  beachTools.querySelector('small').textContent=labels.Playas+' · '+count+' · '+tr('Distancias en línea recta. Consulta las banderas antes del baño.','Straight-line distances. Check flags before swimming.','Luftlinie. Vor dem Baden Flaggen beachten.',"Distances à vol d’oiseau. Vérifiez les drapeaux avant la baignade.","Distanze in linea d’aria. Controllate le bandiere prima del bagno.")
+  if(!count)$('grid').textContent=tr('Ninguna playa coincide. Prueba otra zona o limpia los filtros.','No beaches match. Try another area or clear filters.','Keine passenden Strände. Andere Region wählen oder Filter löschen.',"Aucune plage. Changez de zone ou effacez les filtres.","Nessuna spiaggia. Cambiate zona o azzerate i filtri.")
+ }else if(!count&&!extraCount)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.',"Aucun résultat. Essayez une autre recherche ou catégorie.","Nessun risultato. Provate un’altra ricerca o categoria."):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.',"Touchez ♡ pour enregistrer un lieu ici.","Tocca ♡ per salvare qui un luogo.")
 }
 const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2020/04/Timanfaya_PaisajeVolca%CC%81nico_10_LR_%C2%A9-Turismo-Lanzarote.jpg",
@@ -142,7 +142,7 @@ const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2021/07/Castillo-de-San-Jose%CC%81-Turismo-Lanzarote.jpeg"
 ]
 
-labels.Especiales=tr('Rincones especiales','Hidden gems','Besondere Orte')
+labels.Especiales=tr('Rincones especiales','Hidden gems','Besondere Orte',"Coins secrets","Angoli nascosti")
 for(const [slug,name,type,zone,tags,...texts] of islandPlaces){
  places.push([name,type,zone,tr(...texts),tags])
  photos.push(slug)
@@ -153,7 +153,7 @@ function mapLabel(i){
 }
 function openPlace(i){
  const [name,type,zone,description]=places[i]
- const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">${tr('Planifica tu visita en CACT','Plan your CACT visit','CACT-Besuch planen')} ↗</a>`:''
+ const visit=isCentre(i)?`<a class="visit" target="_blank" rel="noopener" href="https://www.cactlanzarote.com/es/visita/${cact[photos[i]]}">${tr('Planifica tu visita en CACT','Plan your CACT visit','CACT-Besuch planen',"Préparer la visite des CACT","Pianifica la visita ai CACT")} ↗</a>`:''
  $('detail').scrollTop=0
  $('detail').innerHTML=`<button class="close" aria-label="${closeLabel}">×</button>${photo(i)}<b>${labels[zone]} · ${labels[type]}</b><h3>${name}</h3><a class="photo" href="${officialPhotos[i]}" target="_blank" rel="noopener noreferrer">${photos[i]==='grietas'?'Montaña Blanca · ':''}${['grietas','malpaso'].includes(photos[i])?'Turismo de Islas Canarias':'Turismo de Lanzarote'}${i===6?" / CACT Lanzarote":[1,3].includes(i)?" / Jeziel":""} ↗</a><p>${description}</p><a class="dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(photos[i]==='clicos'?name+', El Golfo, Lanzarote':mapLabel(i))}">Google Maps ↗</a>${visit}`
  $('detail').querySelector('button').onclick=()=>$('detail').close()
@@ -161,7 +161,7 @@ function openPlace(i){
  save.className='savePlace'
  function updateSave(){
   save.setAttribute('aria-pressed',fav.has(i))
-  save.innerHTML=icon('heart')+(fav.has(i)?tr('Guardado','Saved','Gespeichert'):tr('Guardar','Save','Speichern'))
+  save.innerHTML=icon('heart')+(fav.has(i)?tr('Guardado','Saved','Gespeichert',"Favoris","Preferiti"):tr('Guardar','Save','Speichern',"Enregistrer","Salva"))
  }
  updateSave()
  save.onclick=()=>{toggleFavorite(i);updateSave()}
@@ -196,10 +196,10 @@ function answer(question){
  const direct=alias?photos.indexOf(alias):places.findIndex(([name])=>q.includes(normalize(name.replace('Playa de ',''))))
  const centres=/\bcacts?\b|centros (turisticos|de arte|de turismo)/.test(q)
  if(/guagua|autobus|airport|flughafen|aeropuerto|\bbus\b/.test(q))return [practical[0][2]]
- if(/mercadillo|market|markt/.test(q))return [tr('Haría suele celebrar su mercado los sábados y Teguise los domingos. Id por la mañana y confirmad las fechas antes de salir.','Usually on Saturday mornings in Haría and Sunday mornings in Teguise. Check dates before you go.','Meist samstagvormittags in Haría und sonntagvormittags in Teguise. Prüft vorher die Termine.'),[photos.indexOf('haria'),2]]
+ if(/mercadillo|market|markt/.test(q))return [tr('Haría suele celebrar su mercado los sábados y Teguise los domingos. Id por la mañana y confirmad las fechas antes de salir.','Usually on Saturday mornings in Haría and Sunday mornings in Teguise. Check dates before you go.','Meist samstagvormittags in Haría und sonntagvormittags in Teguise. Prüft vorher die Termine.',"En général le samedi matin à Haría et le dimanche matin à Teguise. Vérifiez les dates.","Di solito il sabato mattina a Haría e la domenica mattina a Teguise. Verificate le date."),[photos.indexOf('haria'),2]]
  if(/graciosa/.test(q)&&direct<0)return [places[photos.indexOf('graciosa')][3],[photos.indexOf('graciosa')]]
  if(direct>=14)return [places[direct][3],[direct]]
- if(/sin coche|a pie|without a car|on foot|ohne auto|zu fuss|zu fuß/.test(q))return [tr('Empezad en la avenida de las Playas, bajad a Playa Grande y seguid al oeste hasta Playa Chica.','Start on Avenida de las Playas, head to Playa Grande and walk west to Playa Chica.','Beginnt auf der Avenida de las Playas, geht zur Playa Grande und weiter nach Westen zur Playa Chica.'),[16,14,15]]
+ if(/sin coche|a pie|without a car|on foot|ohne auto|zu fuss|zu fuß/.test(q))return [tr('Empezad en la avenida de las Playas, bajad a Playa Grande y seguid al oeste hasta Playa Chica.','Start on Avenida de las Playas, head to Playa Grande and walk west to Playa Chica.','Beginnt auf der Avenida de las Playas, geht zur Playa Grande und weiter nach Westen zur Playa Chica.',"De l’Avenida de las Playas, rejoignez Playa Grande puis marchez vers l’ouest jusqu’à Playa Chica.","Dall’Avenida de las Playas raggiungete Playa Grande e proseguite a ovest fino a Playa Chica."),[16,14,15]]
  if(/ruta|tour|route|trip|itinerario|itinerary|ausflug|que ver/.test(q)&&/cueva|norte|north|norden/.test(q)){
   const ids=getStops(northTour)
   return [ids.map((id,i)=>northTour.stops[i][1]+' · '+places[id][0]).join('\n')+'\n\n'+northTour.tip,ids]
@@ -241,28 +241,60 @@ function message(text,links=[],user=false){
 // A mention of sunset or wind can be a preference within a longer trip.
 function tripRequest(question){
  const q=normalize(question)
- const words=['uno un one ein einen','dos two zwei','tres three drei','cuatro four vier','cinco five funf','seis six sechs','siete seven sieben']
- const duration=q.match(/\b(\d+|[a-z]+)[ -]+(?:dias?|days?|tage?n?)\b/)
- const days=/\b(una semana|one week|eine woche)\b/.test(q)?7:duration?(Number(duration[1])||words.findIndex(group=>group.split(' ').includes(duration[1]))+1):0
- const planning=/itinerar|itinerary|reiseplan|recorrido|road trip|planific|organiza|recomiend|recommend|empfiehl|\brutas?\b|\btour\b|\btrip\b|que (ver|hacer)|what to do/.test(q)
+ const words=['uno un one ein einen une una','dos two zwei deux due','tres three drei trois tre','cuatro four vier quatre quattro','cinco five funf cinq cinque','seis six sechs sei','siete seven sieben sept sette']
+ const duration=q.match(/\b(\d+|[a-z]+)[ -]+(?:dias?|days?|tage?n?|jours?|giorn[oi])\b/)
+ const days=/\b(una semana|one week|eine woche|une semaine|una settimana)\b/.test(q)?7:duration?(Number(duration[1])||words.findIndex(group=>group.split(' ').includes(duration[1]))+1):0
+ const planning=/itinerar|itineraire|circuit|giro|itinerary|reiseplan|recorrido|road trip|planific|organiza|recomiend|recommend|empfiehl|\brutas?\b|\btour\b|\btrip\b|que (ver|hacer)|what to do/.test(q)
  const mixed=planning&&/ruta|trip|tour|recorrido|planific|organiza|que hacer|what to do/.test(q)&&/atardecer|sunset|sonnenuntergang|puesta de(l)? sol|lluvia|viento|rain|wind|playa|beach|strand|gastronom/.test(q)
- return {days,priority:mixed||/itinerar|itinerary|reiseplan/.test(q)||days>=1&&(planning||!isWeather(q)&&!/dentro de|in \d+ days|faltan/.test(q))}
+ return {days,priority:mixed||/itinerar|itineraire|circuit|giro|itinerary|reiseplan/.test(q)||days>=1&&(planning||!isWeather(q)&&!/dentro de|in \d+ days|faltan/.test(q))}
 }
 function guideReply(q){
  if(!showAtlasAnswer(q)&&!showDiningAnswer(q))message(...answer(q))
+}
+// Match local intents without changing the message shown or sent to Workers AI.
+function guideKeywords(text){
+ if(lang!=='fr'&&lang!=='it')return text
+ return normalize(text)
+  .replace(/\b(favoris|preferiti)\b/g,'favorites')
+  .replace(/mes voyages|i miei viaggi/g,'my trips')
+  .replace(/autour de moi|pres de moi|vicino a me/g,'near me')
+  .replace(/evenements?|eventi/g,'events')
+  .replace(/du jour|aujourd.hui|oggi/g,'today')
+  .replace(/demain|domani/g,'tomorrow')
+  .replace(/que faire today|cosa fare today/g,'what to do today')
+  .replace(/plages?|spiagg(?:ia|e)/g,'beach')
+  .replace(/coucher (du|de) soleil|tramont[oi]/g,'sunset')
+  .replace(/\b(vent|vento)\b/g,'wind')
+  .replace(/pluie|pleut|pioggia|piove/g,'rain')
+  .replace(/sans voiture|senza (auto|macchina)/g,'sin coche')
+  .replace(/petit[ -]dejeuner|colazione/g,'breakfast')
+  .replace(/manger|mangiare|ristorant[ei]|gastronomie/g,'restaurant')
+  .replace(/enfants?|bambin[io]/g,'children')
+  .replace(/parcs? aquatiques?|parch?i? acquatici|parco acquatico/g,'water parks')
+  .replace(/pharmacie|farmacie/g,'pharmacy')
+  .replace(/marche(s)?\b|mercat[oi]/g,'market')
+  .replace(/arrivee|arrivo/g,'arrival')
+  .replace(/depart\b|partenza/g,'departure')
+  .replace(/piscine/g,'pool')
+  .replace(/cuisine|cucina/g,'kitchen')
+  .replace(/lavatrice|lave-linge/g,'washing machine')
+  .replace(/parcheggi[o]?|stationnement/g,'parking')
+  .replace(/billets?|bigliett[oi]|horaires?|orari/g,'tickets')
 }
 function ask(q){
  if(luaBusy)return
  if(!$('chat').open)$('chat').showModal()
  if(q){
   message(q,[],true)
+  const original=q
+  q=guideKeywords(q)
   if(localLua(q))return
   const trip=tripRequest(q)
   if(trip.priority&&trip.days>=1&&trip.days<=7)showTrip(q,trip.days)
   else if(!trip.days&&personalAnswer(q))return
   else if(!trip.priority&&(arrivalAnswer(q)||serviceAnswer(q)||experienceQuestion(q)))return
   else if(trip.priority){
-   if(luaEnabled())askLua(q)
+   if(luaEnabled())askLua(original)
    else guideReply(q)
   }
   else if(/atardecer|puesta (de|del) sol|pone el sol|ocaso|sunset|sun go down|sonnenuntergang|sonne unter/.test(normalize(q)))return sunsetAnswer(q)
@@ -274,12 +306,12 @@ function ask(q){
    return
   }
   else if(isWeather(q)) showWeather(q)
-  else if(luaEnabled())askLua(q)
+  else if(luaEnabled())askLua(original)
   else guideReply(q)
  }
  $('chat').querySelector('input').focus()
 }
-message(tr('¡Hola! Soy Lúa. Pregúntame por Gacomar, las playas, las rutas o el tiempo.','Hi, I’m Lúa. Ask me about Gacomar, beaches, trips or the weather.','Hallo, ich bin Lúa. Fragt mich nach Gacomar, Stränden, Ausflügen oder dem Wetter.'))
+message(tr('¡Hola! Soy Lúa. Pregúntame por Gacomar, las playas, las rutas o el tiempo.','Hi, I’m Lúa. Ask me about Gacomar, beaches, trips or the weather.','Hallo, ich bin Lúa. Fragt mich nach Gacomar, Stränden, Ausflügen oder dem Wetter.',"Bonjour, je suis Lúa. Posez-moi vos questions sur Gacomar, les plages, les excursions ou la météo.","Ciao, sono Lúa. Chiedimi di Gacomar, delle spiagge, degli itinerari o del meteo."))
 $('talk').onclick=()=>ask()
 $('chat').querySelector('button').onclick=()=>$('chat').close()
 for(const button of $('ideas').children)button.onclick=()=>ask(button.textContent)

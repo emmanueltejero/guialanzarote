@@ -3,10 +3,10 @@
 const pageNames={
  agenda:agendaTitle,
  'planes-para-ti':personalTitle,
- inicio:tr('Inicio','Home','Start'),playas:labels.Playas,rutas:routesTitle,gastronomia:foodTitle,
- descubrir:tr('Explorar','Explore','Entdecken'),experiencias:tr('Experiencias','Experiences','Erlebnisse'),
- atardeceres:sunsetTitle,mapa:tr('Mapa','Map','Karte'),estancia:tr('Mi estancia','My stay','Aufenthalt'),
- favoritos:tr('Favoritos','Saved','Favoriten')
+ inicio:tr('Inicio','Home','Start',"Accueil","Inizio"),playas:labels.Playas,rutas:routesTitle,gastronomia:foodTitle,
+ descubrir:tr('Explorar','Explore','Entdecken',"Explorer","Esplora"),experiencias:tr('Experiencias','Experiences','Erlebnisse',"Expériences","Esperienze"),
+ atardeceres:sunsetTitle,mapa:tr('Mapa','Map','Karte',"Carte","Mappa"),estancia:tr('Mi estancia','My stay','Aufenthalt',"Mon séjour","Soggiorno"),
+ favoritos:tr('Favoritos','Saved','Favoriten',"Favoris","Preferiti")
 }
 const pageSections={
  agenda:["agenda"],
@@ -24,7 +24,7 @@ const legacyPages={
 const pagePath=key=>key==='inicio'?'/':'/'+key+'/'
 const dock=document.createElement('nav')
 dock.id='mobileDock'
-dock.setAttribute('aria-label',tr('Navegación principal','Main navigation','Hauptnavigation'))
+dock.setAttribute('aria-label',tr('Navegación principal','Main navigation','Hauptnavigation',"Navigation principale","Navigazione principale"))
 dock.innerHTML=[['inicio','house'],['descubrir','compass'],['lua','sparkles'],['mapa','map'],['favoritos','heart']].map(([key,symbol])=>
  key==='lua'?`<button id="dockLua" aria-haspopup="dialog">${icon(symbol)}Lúa</button>`:
  `<a href="${pagePath(key)}">${icon(symbol)}${pageNames[key]}</a>`).join('')
@@ -32,7 +32,7 @@ document.body.append(dock)
 $('dockLua').onclick=()=>ask()
 const pageBar=document.createElement('div')
 pageBar.id='pageBar'
-pageBar.innerHTML=`<a href="/">${icon('arrow-left')}${pageNames.inicio}</a><h1></h1><button>${icon('sun')}${tr('Tiempo','Weather','Wetter')}</button>`
+pageBar.innerHTML=`<a href="/">${icon('arrow-left')}${pageNames.inicio}</a><h1></h1><button>${icon('sun')}${tr('Tiempo','Weather','Wetter',"Météo","Meteo")}</button>`
 pageBar.querySelector('button').onclick=()=>showWeather()
 document.querySelector('main').prepend(pageBar)
 const homeTitle='Gacomar · Puerto del Carmen'

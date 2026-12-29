@@ -12,7 +12,7 @@ export default {
   if(!size||size>24000)return result({},413)
   const data=await req.json().catch(()=>null)
   const valid=(s,n)=>typeof s==='string'&&s.trim().length&&s.length<=n
-  if(!data||!['es','en','de'].includes(data.lang)||!valid(data.question,300)||!valid(data.guide,4900)||
+  if(!data||!['es','en','de','fr','it'].includes(data.lang)||!valid(data.question,300)||!valid(data.guide,4900)||
     !Array.isArray(data.history)||data.history.length>2||!data.history.every(h=>valid(h?.question,300)&&valid(h?.reply,650)))return result({},400)
   if(!(await env.PER_IP.limit({key:req.headers.get('CF-Connecting-IP')||'unknown'})).success||
      !(await env.TOTAL.limit({key:'lua'})).success)return result({},429)

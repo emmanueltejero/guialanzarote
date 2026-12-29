@@ -6,7 +6,7 @@ function registerFavorite(key,name,group,area,links){
  extraCatalog.set(key,{name,group,area,links})
 }
 function saveLabel(name){
- return tr('Guardar','Save','Speichern')+' · '+name
+ return tr('Guardar','Save','Speichern',"Enregistrer","Salva")+' · '+name
 }
 function extraHeart(key){
  const {name}=extraCatalog.get(key)
@@ -14,7 +14,7 @@ function extraHeart(key){
 }
 function updateSavedCount(){
  const count=fav.size+extraSaved.size
- $('saved').setAttribute('aria-label',tr('Guardados','Saved places','Favoriten')+' ('+count+')')
+ $('saved').setAttribute('aria-label',tr('Guardados','Saved places','Favoriten',"Lieux enregistrés","Luoghi salvati")+' ('+count+')')
  $('saved').dataset.count=count||''
 }
 function renderExtras(query){
