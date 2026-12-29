@@ -583,3 +583,16 @@ input::placeholder{color:#63726c}
  .homeMore{margin-top:12px;gap:6px}
  .homeMore button{font-size:13px;padding:9px 11px}
 }
+#llegada{margin:28px 0;padding:clamp(16px,3vw,34px);background:var(--paper);border-radius:22px}
+#llegada b,#llegada h4,.arrivalAddress,.arrivalCards article div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#llegada h3{margin:10px 0;font-size:clamp(26px,3vw,39px)}
+.arrivalAddress{justify-content:space-between;margin:16px 0 22px;background:#e6efe9;padding:14px;border-radius:14px}
+.arrivalAddress address{font-style:normal;font-weight:600;user-select:all}
+#copyAddress{border-radius:22px;padding:11px 16px;color:white;background:var(--ink);font-size:14px}
+.arrivalCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px}
+.arrivalCards article{background:white;border:1px solid #d5dacd;padding:18px;border-radius:15px;display:flex;flex-direction:column}
+#llegada h4{margin:0;font-size:19px}
+#llegada svg{color:var(--clay)}
+#llegada p{font-size:15px;line-height:1.55}
+.arrivalCards article div{margin-top:auto}
+#llegada a{font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}

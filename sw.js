@@ -1,5 +1,6 @@
-const cacheName='gacomar-v13'
+const cacheName='gacomar-v14'
 const files=[
+ "arrival.js?v=gacomar23",
  "home.js?v=gacomar22",
  "favorites.js?v=gacomar21", "services.js?v=gacomar21",
  "experiences.js?v=gacomar21", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
@@ -27,11 +28,11 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar22",
+ "style.css?v=gacomar23",
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",
- "app.js?v=gacomar21",
+ "app.js?v=gacomar23",
  "weather.js?v=gacomar8",
  "guide.js?v=gacomar22",
  "dining.js?v=gacomar21",

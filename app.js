@@ -252,7 +252,7 @@ function ask(q){
   message(q,[],true)
   const trip=tripRequest(q)
   if(trip.priority&&trip.days>=1&&trip.days<=7)showTrip(q,trip.days)
-  else if(!trip.priority&&(serviceAnswer(q)||experienceQuestion(q)))return
+  else if(!trip.priority&&(arrivalAnswer(q)||serviceAnswer(q)||experienceQuestion(q)))return
   else if(trip.priority){
    if(luaEnabled())askLua(q)
    else guideReply(q)
