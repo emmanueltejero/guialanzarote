@@ -493,3 +493,14 @@ input::placeholder{color:#63726c}
 #beachTools button{min-height:44px;text-decoration:underline;font-size:14px}
 #beachTools small{flex-basis:100%;line-height:1.5}
 .beachKm{display:block;color:#42635c;margin:5px 0;font-weight:600}
+#food .diningTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#food .diningTools select{width:100%;min-width:0}
+.mealChoices{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mealChoices button{border:1px solid #becdc2;padding:10px 14px;border-radius:22px;font-size:14px;font-weight:600}
+.mealChoices [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.mealChoices [aria-pressed=true]:before{content:'✓ '}
+#clearFood{border:0;text-decoration:underline;text-underline-offset:3px}
+.mealNote{display:block;color:#49635c;margin:12px 0 20px}
+.mealTags{font-size:14px;line-height:1.45;color:#43605a;margin-top:10px;font-weight:600}
+@media(max-width:950px){#food .diningTools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){#food .diningTools{grid-template-columns:1fr}#food .diningTools select{font-size:16px;padding:10px 14px}}

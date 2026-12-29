@@ -39,7 +39,7 @@ function luaFacts(q){
   ...guestInfo.map(([,title,body])=>title+' — '+body),
   ...tours.map(t=>t.title+' ('+t.duration+') '+getStops(t).map(i=>places[i][0]).join(' → ')+' '+t.tip),
   ...places.map(([name,type,zone,desc,tags])=>[name,labels[type],labels[zone],desc,tags].join(' ')),
-  ...venues.map(v=>[v.name,v.town,v.address,v.tip].join(' · ')),
+  ...venues.map(v=>[v.name,v.town,v.address,v.price,mealTags(v),v.tip].join(' · ')),
   ...practical.map(row=>row[1]+' '+row[2])
  ]
  const score=text=>words.reduce((sum,w)=>sum+Number(normalize(text).includes(w)),0)

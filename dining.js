@@ -1,70 +1,110 @@
 // Google Maps snapshot from 2026-04-06. Ratings are static.
 // https://github.com/cactuslanzaroteit/lanzarote-restaurant-campaign/blob/ad863a5ccb72e842dee2ccb91d2c4a6bec1180ea/data/lanzarote-restaurants.json
-function venue(name,town,address,types,score,reviews,id,coords,tip){
+function venue(name,town,address,types,score,reviews,id,coords,tip,cuisine,price,features){
  const query=new URLSearchParams({api:1,query:[name,address,town,'Lanzarote'].join(', '),query_place_id:id})
- return {name,town,address,types,score,reviews,id,coords,tip,url:'https://www.google.com/maps/search/?'+query}
+ return {name,town,address,types,score,reviews,id,coords,tip,cuisines:cuisine.split(' '),price,features,url:'https://www.google.com/maps/search/?'+query}
 }
 const venues=[
  venue("Antonio Restaurante","Puerto del Carmen","C. Reina Sofía, 29",["restaurant"],4.9,591,"ChIJW3nhLp0lRgwRBK3fJMfIsf8",[28.92566,-13.675577],
-  tr("Atún para cenar y tarta de queso para compartir. Preguntad por el vino de la casa.","Try the tuna and share a slice of cheesecake. Ask about the house wine.","Probiert den Thunfisch und teilt euch ein Stück Käsekuchen. Fragt nach dem Hauswein.")),
+  tr("Atún para cenar y tarta de queso para compartir. Preguntad por el vino de la casa.","Try the tuna and share a slice of cheesecake. Ask about the house wine.","Probiert den Thunfisch und teilt euch ein Stück Käsekuchen. Fragt nach dem Hauswein."), "med", "€€", []),
  venue("Lani’s Gourmet Restaurant","Puerto del Carmen","Av. de las Playas, 26",["cafe", "restaurant"],4.7,1352,"ChIJtateN-8lRgwRONyghvD0Ld0",[28.919809,-13.649795],
-  tr("Brunch en la terraza frente al mar. Si vais a mediodía, echad un vistazo a los mariscos.","Have brunch overlooking the sea. At lunchtime, check out the seafood.","Brunch auf der Terrasse mit Meerblick. Mittags lohnen sich die Meeresfrüchte.")),
+  tr("Brunch en la terraza frente al mar. Si vais a mediodía, echad un vistazo a los mariscos.","Have brunch overlooking the sea. At lunchtime, check out the seafood.","Brunch auf der Terrasse mit Meerblick. Mittags lohnen sich die Meeresfrüchte."), "fish med", "€€", ["breakfast", "terrace", "sea"]),
  venue("Oasis Cocktail & Tapas Terrace","Puerto del Carmen","Av. de las Playas, 100A",["bar"],4.9,352,"ChIJM_JYloInRgwRoMFRR7UF22Q",[28.92843,-13.629086],
-  tr("Una parada en Los Pocillos para compartir croquetas con un cóctel al atardecer.","Stop in Los Pocillos for croquettes to share and a sunset cocktail.","In Los Pocillos könnt ihr bei Sonnenuntergang Kroketten teilen und einen Cocktail trinken.")),
+  tr("Una parada en Los Pocillos para compartir croquetas con un cóctel al atardecer.","Stop in Los Pocillos for croquettes to share and a sunset cocktail.","In Los Pocillos könnt ihr bei Sonnenuntergang Kroketten teilen und einen Cocktail trinken."), "tapas", "", ["terrace"]),
  venue("La Chalana","Puerto del Carmen","C. Teide, 38",["restaurant"],4.6,1710,"ChIJcxN365glRgwRBom8lfEK3Vk",[28.922388,-13.675032],
-  tr("Para probar cocina canaria en el casco antiguo, pedid pulpo y papas con mojo.","Try Canarian cooking in the old town with octopus and potatoes with mojo sauce.","Probiert in der Altstadt kanarischen Oktopus und Kartoffeln mit Mojo.")),
+  tr("Para probar cocina canaria en el casco antiguo, pedid pulpo y papas con mojo.","Try Canarian cooking in the old town with octopus and potatoes with mojo sauce.","Probiert in der Altstadt kanarischen Oktopus und Kartoffeln mit Mojo."), "local", "€20–30", ["terrace"]),
  venue("Knela Café","San Bartolomé","Av. Alcalde Antonio Cabrera Barrera, 22",["cafe"],4.9,160,"ChIJ6ZUJdQAhRgwRYIGaEJCqMRo",[29.001005,-13.610809],
-  tr("Antes de recorrer el centro de la isla, desayunad un bocadillo o probad la tarta de queso.","Stop for a breakfast sandwich or cheesecake before exploring the centre of the island.","Vor der Tour durchs Inselinnere gibt es hier belegte Brötchen oder Käsekuchen.")),
+  tr("Antes de recorrer el centro de la isla, desayunad un bocadillo o probad la tarta de queso.","Stop for a breakfast sandwich or cheesecake before exploring the centre of the island.","Vor der Tour durchs Inselinnere gibt es hier belegte Brötchen oder Käsekuchen."), "cafe", "€1–10", ["breakfast"]),
  venue("Katu Taberna","Arrecife","C. Ramón Manchón, 1",["bar"],4.9,158,"ChIJxwIAI6YnRgwRJeD3Bs4e88o",[28.958479,-13.549414],
-  tr("Una copa de vino y unos pinchos en Arrecife. Si os gustan las anchoas, probad la gilda.","Pair a glass of wine with pintxos. If you like anchovies, try a gilda.","Ein Glas Wein zu Pintxos. Wer Sardellen mag, sollte eine Gilda probieren.")),
+  tr("Una copa de vino y unos pinchos en Arrecife. Si os gustan las anchoas, probad la gilda.","Pair a glass of wine with pintxos. If you like anchovies, try a gilda.","Ein Glas Wein zu Pintxos. Wer Sardellen mag, sollte eine Gilda probieren."), "tapas", "€10–20", ["terrace"]),
  venue("Mardeleva","Puerto del Carmen","C. los Infantes, 10",["restaurant"],4.6,1603,"ChIJYcNPV5glRgwRFJPAQIN5vI0",[28.921978,-13.673279],
-  tr("Pedid mesa en la terraza con vistas al puerto y preguntad por el pescado del día o la paella.","Ask for a table overlooking the harbour and check the catch of the day or the paella.","Fragt nach einem Terrassenplatz mit Hafenblick und nach dem Tagesfang oder der Paella.")),
+  tr("Pedid mesa en la terraza con vistas al puerto y preguntad por el pescado del día o la paella.","Ask for a table overlooking the harbour and check the catch of the day or the paella.","Fragt nach einem Terrassenplatz mit Hafenblick und nach dem Tagesfang oder der Paella."), "fish", "€€", ["terrace", "sea"]),
  venue("La Terracita de Flores","Puerto del Carmen","Av. de las Playas, S/N",["bar", "restaurant"],4.8,421,"ChIJ_5gdb9IlRgwRhAciOIGVYj8",[28.920757,-13.647753],
-  tr("Tapas en la avenida. Combinad el ceviche o el pulpo con una copa de vino.","Tapas on the promenade. Pair the ceviche or octopus with a glass of wine.","Tapas an der Promenade. Zum Ceviche oder Oktopus passt ein Glas Wein.")),
+  tr("Tapas en la avenida. Combinad el ceviche o el pulpo con una copa de vino.","Tapas on the promenade. Pair the ceviche or octopus with a glass of wine.","Tapas an der Promenade. Zum Ceviche oder Oktopus passt ein Glas Wein."), "tapas", "€20–30", ["terrace"]),
  venue("Devon Restaurant and Bar","Puerto del Carmen","Av. de las Playas, 70",["cafe", "restaurant"],4.7,933,"ChIJVY6TIw0mRgwRqjI9wu0EAPc",[28.927816,-13.62724],
-  tr("Un brunch británico junto al paseo o una merienda de té con scones.","Stop by the promenade for a British brunch or afternoon tea with scones.","Britischer Brunch an der Promenade oder Tee mit Scones am Nachmittag.")),
+  tr("Cocina británica junto al paseo. Preguntad por los scones con té.","British cooking by the promenade. Ask about tea and scones.","Britische Küche an der Promenade. Fragt nach Tee und Scones."), "british", "€10–20", ["terrace"]),
  venue("Vive Libre","Puerto del Carmen","CC Costa Luz, Av. de las Playas, 69, Local 50",["restaurant"],4.9,154,"ChIJxRTpMk8lRgwRGn4bWwvBgFE",[28.922365,-13.641292],
-  tr("Tapas y tarta de queso con opciones sin gluten. Si sois celíacos, consultad el riesgo de contaminación cruzada.","Tapas and cheesecake with gluten-free options. If you have coeliac disease, ask about cross-contact.","Tapas und Käsekuchen mit glutenfreien Optionen. Bei Zöliakie nach Kreuzkontamination fragen.")),
+  tr("Tapas y tarta de queso con opciones sin gluten. Si sois celíacos, consultad el riesgo de contaminación cruzada.","Tapas and cheesecake with gluten-free options. If you have coeliac disease, ask about cross-contact.","Tapas und Käsekuchen mit glutenfreien Optionen. Bei Zöliakie nach Kreuzkontamination fragen."), "tapas", "€10–20", ["terrace"]),
  venue("Taberna de Nino","Puerto del Carmen","C. Timanfaya, 2, local 10",["bar", "restaurant"],4.5,2246,"ChIJQ-NAzZklRgwRXcYWah0IDxc",[28.920908,-13.666681],
-  tr("Para tapear en grupo, empezad con croquetas y compartid un tartar de atún.","For a group tapas dinner, start with croquettes and share a tuna tartare.","Zum Tapas-Abend in der Gruppe passen Kroketten und Thunfischtatar zum Teilen.")),
+  tr("Para tapear en grupo, empezad con croquetas y compartid un tartar de atún.","For a group tapas dinner, start with croquettes and share a tuna tartare.","Zum Tapas-Abend in der Gruppe passen Kroketten und Thunfischtatar zum Teilen."), "tapas", "€20–30", ["terrace"]),
  venue("Tulum Beach Club","Puerto del Carmen","Av. de las Playas, 99",["bar"],4.9,221,"ChIJEx61rsAnRgwRgx9KnEHIQmM",[28.929752,-13.630331],
-  tr("Sabores mexicanos en la avenida. Guacamole para el centro y un mojito.","Mexican flavours on the promenade. Share guacamole over a mojito.","Mexikanische Küche an der Promenade. Teilt euch Guacamole zu einem Mojito.")),
+  tr("Sabores mexicanos en la avenida. Guacamole para el centro y un mojito.","Mexican flavours on the promenade. Share guacamole over a mojito.","Mexikanische Küche an der Promenade. Teilt euch Guacamole zu einem Mojito."), "mex", "€20–30", ["terrace"]),
  venue("Esquina Teguise","Teguise","C. León y Castillo, 10",["cafe", "bar"],4.7,709,"ChIJPxbb8TUhRgwRZaXbuYxTCpc",[29.058435,-13.560322],
-  tr("Brunch después de pasear por la villa. Probad los batidos de fruta y consultad las opciones veganas.","After a walk through town, stop for brunch, fruit smoothies and vegan options.","Nach dem Stadtbummel gibt es hier Brunch, Fruchtsmoothies und vegane Optionen.")),
+  tr("Brunch después de pasear por la villa. Probad los batidos de fruta y consultad las opciones veganas.","After a walk through town, stop for brunch, fruit smoothies and vegan options.","Nach dem Stadtbummel gibt es hier Brunch, Fruchtsmoothies und vegane Optionen."), "cafe", "€10–20", ["breakfast", "terrace"]),
  venue("La Casa de la Playa","Arrieta","C. el Lajero, 1C",["restaurant"],4.5,6223,"ChIJ0dHNMu2hSAwRqzWFHgM8Kjw",[29.128157,-13.464757],
-  tr("Junto a la playa de La Garita, preguntad por la pesca del día con papas y mojo.","By La Garita beach, ask for the catch of the day with potatoes and mojo sauce.","Am Strand La Garita schmeckt der Tagesfang mit Kartoffeln und Mojo.")),
+  tr("Junto a la playa de La Garita, preguntad por la pesca del día con papas y mojo.","By La Garita beach, ask for the catch of the day with potatoes and mojo sauce.","Am Strand La Garita schmeckt der Tagesfang mit Kartoffeln und Mojo."), "fish local", "€20–30", ["breakfast", "terrace", "sea"]),
  venue("El Guachinche de Luis","Costa Teguise","Av. Islas Canarias, 19, CC Las Maretas, local 23",["restaurant", "bar"],4.8,1236,"ChIJb_RCJy6cSAwR4_t3FZjp94s",[29.000037,-13.489859],
-  tr("Cocina canaria en Las Maretas. Compartid unas tapas y papas arrugadas con mojo.","Canarian cooking in Las Maretas. Share tapas and wrinkled potatoes with mojo.","Kanarische Küche in Las Maretas. Teilt euch Tapas und Runzelkartoffeln mit Mojo.")),
+  tr("Cocina canaria en Las Maretas. Compartid unas tapas y papas arrugadas con mojo.","Canarian cooking in Las Maretas. Share tapas and wrinkled potatoes with mojo.","Kanarische Küche in Las Maretas. Teilt euch Tapas und Runzelkartoffeln mit Mojo."), "local tapas", "€10–20", ["breakfast", "terrace"]),
  venue("La Tapita","Playa Blanca","C. el Correíllo, 14",["cafe", "bar"],4.5,624,"ChIJySR5NUg3RgwRy-V-t2zMbWQ",[28.863676,-13.830587],
-  tr("Una pausa para el café en el centro de Playa Blanca. Si os quedáis a tapear, probad las croquetas.","A coffee stop in central Playa Blanca. Try the croquettes if you stay for tapas.","Kaffeepause im Zentrum von Playa Blanca. Wer für Tapas bleibt, kann die Kroketten probieren.")),
+  tr("Una pausa para el café en el centro de Playa Blanca. Si os quedáis a tapear, probad las croquetas.","A coffee stop in central Playa Blanca. Try the croquettes if you stay for tapas.","Kaffeepause im Zentrum von Playa Blanca. Wer für Tapas bleibt, kann die Kroketten probieren."), "tapas", "€10–20", ["terrace"]),
  venue("La Ermita Tapas Bar","Tías","Av. Central, 63",["bar"],4.6,1855,"ChIJdzh8ADQkRgwRomCOrWmO0hU",[28.954522,-13.653709],
-  tr("Al subir a Tías, pedid varios platos para compartir. Preguntad por los hojaldres y los higos.","Head up to Tías for plates to share. Ask about the puff pastries and figs.","In Tías gibt es kleine Gerichte zum Teilen. Fragt nach Blätterteiggebäck und Feigen.")),
+  tr("Al subir a Tías, pedid varios platos para compartir. Preguntad por los hojaldres y los higos.","Head up to Tías for plates to share. Ask about the puff pastries and figs.","In Tías gibt es kleine Gerichte zum Teilen. Fragt nach Blätterteiggebäck und Feigen."), "tapas", "€10–20", []),
  venue("Majo Picón","Tinajo","C. Miguel Lantigua, 18",["restaurant"],4.8,956,"ChIJlVw9RLwjRgwRTv_tIwjIXZI",[29.065225,-13.678371],
-  tr("Tras recorrer el oeste, compartid unas berenjenas, croquetas y pan bao.","After touring the west, share aubergines, croquettes and bao buns.","Nach der Westtour könnt ihr Auberginen, Kroketten und Bao-Brötchen teilen.")),
+  tr("Tras recorrer el oeste, compartid unas berenjenas, croquetas y pan bao.","After touring the west, share aubergines, croquettes and bao buns.","Nach der Westtour könnt ihr Auberginen, Kroketten und Bao-Brötchen teilen."), "tapas", "€20–30", []),
  venue("La Cascada Puerto","Puerto del Carmen","C. Roque Nublo",["restaurant"],4.5,5038,"ChIJGcsAhpclRgwR7eFQA5mxy7k",[28.921291,-13.670494],
-  tr("Carne a la brasa en el casco antiguo. Preguntad por los cortes para compartir y el precio al peso.","Grilled meats in the old town. Ask which cuts are good for sharing and check the price by weight.","Gegrilltes Fleisch in der Altstadt. Fragt nach Stücken zum Teilen und dem Preis pro Kilo.")),
+  tr("Carne a la brasa en el casco antiguo. Preguntad por los cortes para compartir y el precio al peso.","Grilled meats in the old town. Ask which cuts are good for sharing and check the price by weight.","Gegrilltes Fleisch in der Altstadt. Fragt nach Stücken zum Teilen und dem Preis pro Kilo."), "grill", "€€", ["terrace"]),
  venue("Delhi Delicious","Puerto del Carmen","Av. de las Playas, 11",["restaurant"],4.8,355,"ChIJx_QlsOIlRgwR7V8Nl6Ep4hk",[28.92098,-13.663061],
-  tr("Para una cena india, compartid un pollo tikka masala y un curry de cordero. Consultad el picante.","Share chicken tikka masala and a lamb curry. Ask how spicy each dish is.","Teilt euch Chicken Tikka Masala und ein Lammcurry. Fragt nach dem Schärfegrad.")),
+  tr("Para una cena india, compartid un pollo tikka masala y un curry de cordero. Consultad el picante.","Share chicken tikka masala and a lamb curry. Ask how spicy each dish is.","Teilt euch Chicken Tikka Masala und ein Lammcurry. Fragt nach dem Schärfegrad."), "indian", "€20–30", ["terrace"]),
  venue("Vino + Lanzarote Bar","Puerto del Carmen","C.C. Playa Blanca, C. Timanfaya, s/n",["bar"],4.5,1278,"ChIJW_VelZYlRgwRrSA5cWiC8cs",[28.920708,-13.666642],
-  tr("Probad un vino de Lanzarote por copas con tapas de pulpo.","Try a glass of Lanzarote wine with octopus tapas.","Probiert ein Glas Wein aus Lanzarote zu Oktopus-Tapas.")),
+  tr("Probad un vino de Lanzarote por copas con tapas de pulpo.","Try a glass of Lanzarote wine with octopus tapas.","Probiert ein Glas Wein aus Lanzarote zu Oktopus-Tapas."), "tapas", "€20–30", ["terrace"]),
  venue("Asian Home","Puerto del Carmen","Av. de las Playas, 99, local 15",["restaurant"],4.8,1195,"ChIJfdo8R-InRgwRXCmnqH443u8",[28.929579,-13.629839],
-  tr("Para variar en Los Pocillos, combinad sushi y platos calientes de cocina china.","Mix sushi and hot Chinese dishes in Los Pocillos.","Kombiniert in Los Pocillos Sushi mit warmen chinesischen Gerichten.")),
+  tr("Para variar en Los Pocillos, combinad sushi y platos calientes de cocina china.","Mix sushi and hot Chinese dishes in Los Pocillos.","Kombiniert in Los Pocillos Sushi mit warmen chinesischen Gerichten."), "asian", "€20–30", ["terrace"]),
  venue("El Patio Crèperie","Teguise","C. Duende, s/n",["cafe", "bar"],4.7,1165,"ChIJaQri02UgRgwRQqeUVXWVipw",[29.058803,-13.56067],
-  tr("Un crêpe para desayunar en la villa o una ronda de tapas y mojitos más tarde.","Have a breakfast crêpe in town or come later for tapas and mojitos.","Ein Crêpe zum Frühstück in der Altstadt oder später Tapas und Mojitos.")),
+  tr("Un crêpe para merendar en la villa o una ronda de tapas y mojitos más tarde.","Have an afternoon crêpe in town or come later for tapas and mojitos.","Ein Crêpe am Nachmittag in der Altstadt oder später Tapas und Mojitos."), "cafe", "", ["terrace"]),
  venue("Lilium","Arrecife","Marina Lanzarote, Av. Olof Palme, s/n",["restaurant"],4.6,964,"ChIJhwtqJnYnRgwRcJYB2qoNhFo",[28.962438,-13.538951],
-  tr("En la marina de Arrecife, reservad con tiempo para el menú degustación y preguntad por el maridaje.","Book ahead for a tasting menu at Arrecife marina and ask about wine pairings.","Reserviert für das Degustationsmenü am Jachthafen von Arrecife und fragt nach der Weinbegleitung.")),
+  tr("En la marina de Arrecife, reservad con tiempo para el menú degustación y preguntad por el maridaje.","Book ahead for a tasting menu at Arrecife marina and ask about wine pairings.","Reserviert für das Degustationsmenü am Jachthafen von Arrecife und fragt nach der Weinbegleitung."), "creative", "€€€", ["terrace"]),
  venue("Los Amigos Café Bar","Costa Teguise","Playa Bastián, Av. del Mar, 28",["cafe", "bar"],4.6,577,"ChIJlwLDqzScSAwRjEkNvZ_HCoY",[28.993095,-13.497247],
-  tr("Tras un baño en Playa Bastián, parad a tomar un café o a compartir unas tapas.","After a swim at Playa Bastián, stop for coffee or a few tapas to share.","Nach dem Baden an der Playa Bastián gibt es hier Kaffee oder Tapas zum Teilen.")),
+  tr("Tras un baño en Playa Bastián, parad a tomar un café o a compartir unas tapas.","After a swim at Playa Bastián, stop for coffee or a few tapas to share.","Nach dem Baden an der Playa Bastián gibt es hier Kaffee oder Tapas zum Teilen."), "tapas", "€10–20", ["terrace"]),
  venue("Casual.Seafood","Playa Blanca","C. Irlanda, 7, Local 19",["restaurant"],4.9,468,"ChIJy56Pi6E3RgwR__fs2bQgVGA",[28.863735,-13.870633],
-  tr("Cocina portuguesa en el oeste de Playa Blanca. Preguntad por la cataplana de marisco para compartir.","Portuguese cooking in western Playa Blanca. Ask about sharing a seafood cataplana.","Portugiesische Küche im Westen von Playa Blanca. Fragt nach einer Meeresfrüchte-Cataplana zum Teilen.")),
+  tr("Cocina portuguesa en el oeste de Playa Blanca. Preguntad por la cataplana de marisco para compartir.","Portuguese cooking in western Playa Blanca. Ask about sharing a seafood cataplana.","Portugiesische Küche im Westen von Playa Blanca. Fragt nach einer Meeresfrüchte-Cataplana zum Teilen."), "fish portuguese", "€30–40", ["terrace"]),
  venue("Mirador de Los Valles","Los Valles","C. Celemín, 21",["restaurant"],4.8,1730,"ChIJH84Pwo6fSAwRhCgO8SkCybU",[29.094805,-13.512709],
-  tr("En la carretera hacia Haría, parad para probar queso de cabra y tarta de calabaza.","On the way to Haría, stop for goat’s cheese and pumpkin pie.","Haltet auf dem Weg nach Haría für Ziegenkäse und Kürbiskuchen an.")),
+  tr("En la carretera hacia Haría, parad para probar queso de cabra y tarta de calabaza.","On the way to Haría, stop for goat’s cheese and pumpkin pie.","Haltet auf dem Weg nach Haría für Ziegenkäse und Kürbiskuchen an."), "local", "€20–30", ["terrace"]),
  venue("La Casona de Yaiza","Yaiza","C. Valle de Fenauso, 11",["restaurant"],4.7,730,"ChIJif3mUHI7RgwRWKq0wD-ML6k",[28.948763,-13.762329],
-  tr("Tras la visita a Timanfaya, preguntad por el gazpacho y los tacos.","After visiting Timanfaya, ask about the gazpacho and tacos.","Fragt nach dem Besuch von Timanfaya nach Gazpacho und Tacos.")),
+  tr("Tras la visita a Timanfaya, preguntad por el gazpacho y los tacos.","After visiting Timanfaya, ask about the gazpacho and tacos.","Fragt nach dem Besuch von Timanfaya nach Gazpacho und Tacos."), "world", "€30–40", ["terrace"]),
  venue("La Cabaña","Mácher","Carretera Tías, 84",["restaurant"],4.8,455,"ChIJTVJrxfskRgwRUfCZA1bNzc0",[28.948236,-13.687398],
-  tr("Una cena en Mácher de camino a La Geria. Consultad la parrilla y dejad sitio para el postre.","Dinner in Mácher on the road to La Geria. Check the grill menu and save room for dessert.","Abendessen in Mácher auf dem Weg nach La Geria. Schaut auf die Grillkarte und lasst Platz für Nachtisch.")),
+  tr("Una cena en Mácher de camino a La Geria. Consultad la parrilla y dejad sitio para el postre.","Dinner in Mácher on the road to La Geria. Check the grill menu and save room for dessert.","Abendessen in Mácher auf dem Weg nach La Geria. Schaut auf die Grillkarte und lasst Platz für Nachtisch."), "grill", "€€", ["terrace"]),
  venue("Strava Vermutería","Arrecife","C. Ginés de Castro y Álvarez, 9, B",["bar"],4.6,1189,"ChIJMSzs3IEnRgwRoelaOysatTg",[28.959277,-13.547698],
-  tr("Un vermú en la capital con croquetas para compartir. Preguntad también por el atún.","Try a vermouth in the capital with croquettes to share. Ask about the tuna too.","Ein Wermut in der Inselhauptstadt mit Kroketten zum Teilen. Fragt auch nach dem Thunfisch.")),
+  tr("Un vermú en la capital con croquetas para compartir. Preguntad también por el atún.","Try a vermouth in the capital with croquettes to share. Ask about the tuna too.","Ein Wermut in der Inselhauptstadt mit Kroketten zum Teilen. Fragt auch nach dem Thunfisch."), "tapas", "€20–30", ["terrace"]),
+ venue("El Laurel", "Puerto del Carmen", "C. Bajamar, 17", ["bar", "restaurant"], 4.6, 324, "ChIJCYtBc3glRgwRRayWMY9GDu0", [28.921088, -13.67025],
+  tr("Compartid albóndigas y berenjenas en el casco antiguo.","Share meatballs and aubergines in the old town.","Teilt euch Fleischbällchen und Auberginen in der Altstadt."), "tapas", "€10–20", []),
+ venue("Lost World Restaurant", "Puerto del Carmen", "CC Biosfera, Av. Juan Carlos I, 15, planta 5", ["cafe", "restaurant"], 4.8, 605, "ChIJq1l2OCUlRgwR98CPUA_w7jw", [28.923437, -13.668611],
+  tr("Desayuno en la azotea del Biosfera entre dinosaurios, un plan para familias.","A family breakfast among dinosaurs on the Biosfera rooftop.","Familienfrühstück zwischen Dinosauriern auf dem Dach des Biosfera."), "world", "€10–20", ["breakfast", "terrace"]),
+ venue("El Cangrejo Rojo", "Puerto del Carmen", "C. Roque Nublo, 11", ["restaurant"], 4.6, 2588, "ChIJReJ715klRgwRcGbrJhnXHYw", [28.921, -13.671214],
+  tr("Preguntad por las zamburiñas y el arroz negro para compartir.","Ask about scallops and black rice to share.","Fragt nach Kammmuscheln und schwarzem Reis zum Teilen."), "fish", "€€", ["terrace"]),
+ venue("Tamasha Puerto del Carmen", "Puerto del Carmen", "Av. de las Playas, 76", ["restaurant"], 4.6, 624, "ChIJh5dMuLUlRgwRbWWScOTddcg", [28.919741, -13.645474],
+  tr("Después del paseo, combinad papadums y curry a vuestro gusto.","After the walk, pair poppadoms with a curry of your choice.","Nach dem Spaziergang Papadams und ein Curry nach Wahl probieren."), "indian", "€20–30", ["terrace"]),
+ venue("FUFU", "Puerto del Carmen", "Av. de las Playas", ["restaurant"], 4.9, 644, "ChIJs3s1c0knRgwRxcqmgyw8tew", [28.92957, -13.629968],
+  tr("En Los Pocillos, preguntad por el pato y los platos para compartir.","In Los Pocillos, ask about duck and sharing dishes.","In Los Pocillos nach Ente und Gerichten zum Teilen fragen."), "asian", "€10–20", ["terrace"]),
+ venue("Lomo Alto", "Puerto del Carmen", "C. Hierro, 2", ["restaurant"], 4.7, 1265, "ChIJ1Wx5ZpclRgwRs03Hyfnke24", [28.920478, -13.670418],
+  tr("Pedid una mesa en el casco antiguo y consultad los cortes de carne.","Book in the old town and ask about the cuts of meat.","In der Altstadt reservieren und nach Fleischzuschnitten fragen."), "grill", "€20–30", ["terrace"]),
+ venue("Atlantico Lounge", "Puerto del Carmen", "Av. de las Playas, 36", ["bar", "restaurant"], 4.6, 769, "ChIJ1aoNf8YlRgwR07sLN5rBDLw", [28.92033, -13.647877],
+  tr("Un cóctel en la terraza al atardecer. Pedid mesa con vistas.","Try a sunset cocktail on the terrace. Request a table with a view.","Cocktails bei Sonnenuntergang auf der Terrasse. Nach einem Tisch mit Aussicht fragen."), "med", "€€€", ["terrace", "sea"]),
+ venue("La Toscana", "Costa Teguise", "Avenida Jablillo Centro comercial Teguise Playa", ["cafe", "restaurant"], 4.7, 642, "ChIJFY8JLjGcSAwRRznYnvvk2Vo", [28.99482, -13.48926],
+  tr("Una parada para desayunar cerca del Jablillo o compartir una pizza al mediodía.","Breakfast near El Jablillo or pizza to share at lunchtime.","Frühstück nahe El Jablillo oder mittags eine Pizza teilen."), "italian", "€10–20", ["breakfast", "terrace"]),
+ venue("La Bohemia", "Costa Teguise", "Av. de las Islas Canarias, 11", ["restaurant"], 4.5, 2992, "ChIJWcHpGC6cSAwRE_yy9CzymFU", [29.000469, -13.490279],
+  tr("Tras recorrer el paseo, preguntad por el solomillo a la brasa.","After a seafront stroll, ask about grilled fillet steak.","Nach dem Strandspaziergang nach gegrilltem Filetsteak fragen."), "grill", "€20–30", ["terrace"]),
+ venue("Divine India", "Costa Teguise", "Av. del Mar, 28, local 5", ["restaurant"], 4.8, 604, "ChIJuS-FuzWdSAwRpjgL58raWoo", [28.994152, -13.498892],
+  tr("Probad las pakoras de cebolla y el pollo a la mantequilla cerca de Playa Bastián.","Try onion bhajis and butter chicken near Playa Bastián.","Nahe Playa Bastián Zwiebel-Bhajis und Butter Chicken probieren."), "indian", "€20–30", ["terrace"]),
+ venue("Dolmen Restaurant", "Costa Teguise", "C. de las Tabaibas, 1", ["restaurant"], 4.8, 385, "ChIJL9kzfDOcSAwRz4lIo2QduCk", [28.994046, -13.495083],
+  tr("Explorad los sabores de Cerdeña y preguntad por las opciones veganas.","Explore Sardinian flavours and ask about vegan options.","Sardische Küche entdecken und nach veganen Gerichten fragen."), "italian", "€30–40", ["terrace"]),
+ venue("Montmartre Bistro", "Costa Teguise", "Av. de las Palmeras", ["restaurant"], 4.8, 169, "ChIJ19is3qSdSAwRH8zrG2iOh7c", [28.995203, -13.50067],
+  tr("Para una cena francesa, consultad si hay sopa de cebolla y solomillo Wellington.","Ask about onion soup and beef Wellington for a French dinner.","Für ein französisches Abendessen nach Zwiebelsuppe und Beef Wellington fragen."), "french", "€20–30", []),
+ venue("Faro 35", "Playa Blanca", "C. Irlanda, 7", ["bar", "restaurant"], 4.6, 348, "ChIJz5_HFig3RgwRZ4BglAEA2_Y", [28.863498, -13.869868],
+  tr("Al oeste de Playa Blanca, compartid calamares y croquetas.","Share squid and croquettes in western Playa Blanca.","Im Westen von Playa Blanca Tintenfisch und Kroketten teilen."), "tapas", "€20–30", ["terrace"]),
+ venue("La Chalanita", "Playa Blanca", "Av. Marítima, 73", ["restaurant"], 4.5, 1068, "ChIJ8XoMKkg3RgwRMbH3LtEK8ag", [28.862263, -13.830664],
+  tr("Preguntad por la lubina y dejad hueco para las crêpes Suzette.","Ask about sea bass and leave room for crêpes Suzette.","Nach Wolfsbarsch fragen und Platz für Crêpes Suzette lassen."), "fish", "€€", ["terrace", "sea"]),
+ venue("La Cocina de Colacho", "Playa Blanca", "C. Velázquez, 15", ["restaurant"], 4.8, 486, "ChIJzwsAT8gwRgwRd69aYYo_3G4", [28.862055, -13.812408],
+  tr("Reservad para una cena de degustación y confirmad el precio del menú.","Book a tasting dinner and confirm the menu price.","Für ein Degustationsmenü reservieren und den Preis erfragen."), "creative", "€100+", []),
+ venue("Citurna Casual Food", "Playa Blanca", "C. el Moral, 1", ["restaurant"], 4.8, 1554, "ChIJwdpn8rM3RgwR1oc9ti-h_hE", [28.863325, -13.801061],
+  tr("Compartid platos de fusión, como el pollo al estilo coreano.","Share fusion dishes such as Korean-style chicken.","Fusion-Gerichte wie Hähnchen auf koreanische Art teilen."), "world", "€€", ["terrace"]),
+ venue("Bar Andalucía 1960", "Arrecife", "C. Inspector Luis Martín, 5", ["bar", "restaurant"], 4.6, 941, "ChIJueOMwoEnRgwR88o0z4qMKRY", [28.95896, -13.547947],
+  tr("Una ronda de tapas en el centro. Preguntad por las croquetas caseras.","A tapas stop in town. Ask about homemade croquettes.","Tapas in der Innenstadt. Nach hausgemachten Kroketten fragen."), "tapas", "€10–20", ["terrace"]),
+ venue("Carbón Carbón", "Arrecife", "Marina Lanzarote, Av. Olof Palme, Sn, Local B33", ["restaurant"], 4.5, 286, "ChIJbwUyBM6dSAwRhkwl4HgqMak", [28.962149, -13.539152],
+  tr("Tras un paseo por la marina, consultad los cortes a la brasa y los vinos.","After a marina stroll, ask about grilled cuts and wine.","Nach dem Hafenbummel nach Grillfleisch und Wein fragen."), "grill", "", ["terrace"]),
+ venue("Bodega Santa Bárbara", "Teguise", "C. la Cruz, 5", ["bar", "restaurant"], 4.5, 730, "ChIJsfI-8WUgRgwRJ15mgsLJrDs", [29.060029, -13.560114],
+  tr("Durante la visita a la villa, compartid hummus, pan de pita y albóndigas.","Share hummus, pita and meatballs during a visit to town.","Beim Stadtbummel Hummus, Pita und Fleischbällchen teilen."), "tapas", "€20–30", ["terrace"]),
+ venue("Finca de la Florida", "San Bartolomé", "C. El Parral, 1", ["cafe", "restaurant"], 4.6, 116, "ChIJDZJ1PSshRgwRkoV4hIflGW8", [29.008962, -13.6312],
+  tr("Antes de salir hacia La Geria, consultad si el hotel admite desayunos de visitantes.","Before visiting La Geria, ask if non-guests can have breakfast at the hotel.","Vor dem Ausflug nach La Geria fragen, ob externe Gäste im Hotel frühstücken können."), "med", "€20–30", ["breakfast", "terrace"]),
 ]
 
 const diningTypes={
@@ -72,6 +112,34 @@ const diningTypes={
  restaurant:[tr('Restaurantes','Restaurants','Restaurants'),'pescado'],
  cafe:[tr('Cafés y brunch','Cafés & brunch','Cafés & Brunch'),'desayuno'],
  bar:[tr('Bares y tapas','Bars & tapas','Bars & Tapas'),'vinos']
+}
+const cuisines={
+ local:tr('Canaria','Canarian','Kanarisch'),tapas:'Tapas',fish:tr('Pescado y marisco','Fish & seafood','Fisch und Meeresfrüchte'),
+ med:tr('Mediterránea','Mediterranean','Mediterran'),grill:tr('Brasas','Grill','Grill'),
+ cafe:tr('Café y repostería','Coffee & pastries','Kaffee und Gebäck'),creative:tr('De autor','Creative cuisine','Kreative Küche'),
+ indian:tr('India','Indian','Indisch'),asian:tr('China y japonesa','Chinese & Japanese','Chinesisch und Japanisch'),
+ italian:tr('Italiana','Italian','Italienisch'),mex:tr('Mexicana','Mexican','Mexikanisch'),
+ portuguese:tr('Portuguesa','Portuguese','Portugiesisch'),french:tr('Francesa','French','Französisch'),
+ british:tr('Británica','British','Britisch'),world:tr('Internacional','International','International')
+}
+const mealFeatures={
+ breakfast:tr('Desayunos','Breakfast','Frühstück'),
+ terrace:tr('Terraza','Terrace','Terrasse'),
+ sea:tr('Vistas al mar','Sea views','Meerblick')
+}
+const priceLevels={
+ '€':tr('Económico','Budget','Günstig'),
+ '€€':tr('Moderado','Mid-range','Mittel'),
+ '€€€':tr('Especial','Premium','Gehoben')
+}
+function priceLevel(price){
+ if(!price||/^€+$/.test(price))return price
+ const start=parseInt(price.slice(1),10)
+ return start<20?'€':start<30?'€€':'€€€'
+}
+const resetFoodLabel=tr('Limpiar filtros','Clear filters','Filter löschen')
+function mealTags(v){
+ return [...v.cuisines.map(c=>cuisines[c]),...v.features.map(f=>mealFeatures[f])].join(' · ')
 }
 const homeTown='Puerto del Carmen'
 const diningTowns=[...new Set(venues.map(v=>v.town))].sort((a,b)=>a.localeCompare(b,lang))
@@ -93,8 +161,21 @@ $('food').insertAdjacentHTML('afterbegin',`
  <option value="score">${tr('Mejor valoración','Highest rated','Bestbewertet')}</option>
  <option value="reviews">${tr('Más reseñas','Most reviews','Meiste Rezensionen')}</option>
  </select>
+ <select id="diningPrice" aria-label="${tr('Presupuesto','Budget','Budget')}">
+ <option value="">${tr('Presupuesto','Budget','Budget')}</option>
+ ${Object.entries(priceLevels).map(([key,title])=>`<option value="${key}">${key} · ${title}</option>`).join('')}
+ </select>
+ <select id="diningCuisine" aria-label="${tr('Cocina','Cuisine','Küche')}">
+ <option value="">${tr('Todas las cocinas','All cuisines','Alle Küchen')}</option>
+ ${Object.entries(cuisines).sort((a,b)=>a[1].localeCompare(b[1],lang)).map(([key,title])=>`<option value="${key}">${title}</option>`).join('')}
+ </select>
+</div>
+<div class="mealChoices">
+ ${Object.entries(mealFeatures).map(([key,title])=>`<button data-feature="${key}" aria-pressed="false">${title}</button>`).join('')}
+ <button id="clearFood">${resetFoodLabel}</button>
  <small id="diningCount" role="status"></small>
 </div>
+<small class="mealNote">${tr('Precios orientativos por persona. Confirma la carta y pide mesa con vistas al reservar.','Indicative prices per person. Check the menu and request a view when booking.','Richtpreise pro Person. Speisekarte prüfen und bei der Reservierung nach Aussicht fragen.')}</small>
 <div id="diningList"></div>
 <button id="diningMore" class="outline" aria-controls="diningList"></button>
 <small class="diningCredits">${tr('Fotos de cocina local','Local cuisine photos','Fotos der Inselküche')} · Turismo de Lanzarote ·
@@ -107,7 +188,12 @@ function diningMatches(type,town){
 }
 function renderDining(expanded=false){
  const town=$('diningTown').value
- const list=diningMatches(diningType,town)
+ const price=$('diningPrice').value
+ const cuisine=$('diningCuisine').value
+ const list=diningMatches(diningType,town).filter(v=>
+  (!price||priceLevel(v.price)===price)&&(!cuisine||v.cuisines.includes(cuisine))&&
+  [...chosenFeatures].every(f=>v.features.includes(f)))
+ for(const button of featureButtons)button.setAttribute('aria-pressed',chosenFeatures.has(button.dataset.feature))
  if($('diningOrder').value==='score')list.sort((a,b)=>b.score-a.score||b.reviews-a.reviews)
  if($('diningOrder').value==='reviews')list.sort((a,b)=>b.reviews-a.reviews)
  for(const button of $('diningTypes').children){
@@ -116,8 +202,9 @@ function renderDining(expanded=false){
  const shown=expanded?list:list.slice(0,diningLimit)
  $('diningCount').textContent=tr(`${shown.length} de ${list.length} locales`,`${shown.length} of ${list.length} places`,`${shown.length} von ${list.length} Lokalen`)
  $('diningList').innerHTML=shown.map(v=>`<article>
-  <b>${v.town}</b><h3>${v.name}</h3>
+  <b>${v.town}${v.price?' · '+v.price:''}</b><h3>${v.name}</h3>
   <div class="rating"><em>★ ${diningScore(v)}</em> ${diningReviews(v)}</div>
+  <div class="mealTags">${mealTags(v)}</div>
   <p>${v.tip}</p>
   <small>${icon('map-pin')}${v.address}</small>
   <a href="${v.url}" target="_blank" rel="noopener" aria-label="${v.name} · Google Maps">Google Maps ↗</a>
@@ -127,15 +214,28 @@ function renderDining(expanded=false){
  more.setAttribute('aria-expanded',expanded)
  more.textContent=expanded?tr('Ver menos','Show less','Weniger anzeigen'):tr(`Ver los ${list.length} locales`,`Show all ${list.length} places`,`Alle ${list.length} Lokale anzeigen`)
  if(!list.length){
-  $('diningList').innerHTML=`<p>${tr('No hay locales de esta categoría en la selección de','No places in this category in our selection for','Keine passenden Lokale in der Auswahl für')} ${town}. <button>${tr('Buscar en toda la isla','Search the whole island','Auf der ganzen Insel suchen')}</button></p>`
-  $('diningList').querySelector('button').onclick=()=>{$('diningTown').value='';renderDining()}
+  $('diningList').innerHTML=`<p>${tr('Ningún local coincide. Prueba otra combinación.','No matches. Try different filters.','Keine Treffer. Andere Filter ausprobieren.')}</p>`
  }
+}
+const featureButtons=document.querySelectorAll('#food [data-feature]')
+const chosenFeatures=new Set()
+function clearDining(){
+ diningType='all'
+ chosenFeatures.clear()
+ for(const select of document.querySelectorAll('.diningTools select'))select.selectedIndex=0
+}
+$('clearFood').onclick=()=>{clearDining();renderDining()}
+for(const button of featureButtons)button.onclick=()=>{
+ const key=button.dataset.feature
+ if(chosenFeatures.has(key))chosenFeatures.delete(key)
+ else chosenFeatures.add(key)
+ renderDining()
 }
 for(const button of $('diningTypes').children)button.onclick=()=>{
  diningType=button.dataset.type
  renderDining()
 }
-$('diningTown').onchange=$('diningOrder').onchange=()=>renderDining()
+for(const select of document.querySelectorAll('.diningTools select'))select.onchange=()=>renderDining()
 $('diningMore').onclick=()=>{
  const expand=$('diningMore').getAttribute('aria-expanded')!=='true'
  renderDining(expand)
@@ -147,6 +247,10 @@ renderDining()
 function showDiningAnswer(question){
  const q=normalize(question)
  if(/coffee (maker|machine)|kaffeemaschine|cafetera/.test(q))return false
+ const requested=[]
+ if(/desayun|breakfast|fruhstuck/.test(q))requested.push('breakfast')
+ if(/terraza|terrace|terrasse/.test(q))requested.push('terrace')
+ if(/vistas? al mar|sea view|meerblick/.test(q))requested.push('sea')
  const named=venues.find(v=>q.includes(normalize(v.name)))
  let type='restaurant'
  if(/\b(cafes?|cafeterias?|brunch|desayun\w*|breakfast|coffee|kaffee|fruhstuck\w*)\b/.test(q))type='cafe'
@@ -155,11 +259,12 @@ function showDiningAnswer(question){
  // Match Costa Teguise before Teguise and avoid matching Tías inside other words.
  const town=[...diningTowns].sort((a,b)=>b.length-a.length).find(t=>new RegExp('\\b'+normalize(t)+'\\b').test(q))
  const area=named?.town||town||(/gacomar|nearby|near me|cerca|in der nahe|sin coche|on foot|a pie|zu fu[ßs]/.test(q)?homeTown:'')
- const options=diningMatches(type,area)
+ if(requested.includes('breakfast')&&!/cafeteria|coffee shop|cafe\b/.test(q))type='all'
+ const options=diningMatches(type,area).filter(v=>requested.every(f=>v.features.includes(f)))
  const byRating=/mejor valorad|mejor puntuad|top rated|highest rated|bestbewertet/.test(q)
  if(byRating)options.sort((a,b)=>b.score-a.score||b.reviews-a.reviews)
  const picks=named?[named]:options.slice(0,3)
- const heading=picks.length?(named?foodTitle:diningTypes[type][0]):tr('Sin resultados en la guía','No matches in the guide','Keine Treffer im Reiseführer')
+ const heading=picks.length?(named?foodTitle:requested.length?requested.map(f=>mealFeatures[f]).join(' · '):diningTypes[type][0]):tr('Sin resultados en la guía','No matches in the guide','Keine Treffer im Reiseführer')
  message(heading+' · '+(area||'Lanzarote')+'\n'+(picks.length?tr('Valoraciones orientativas de Google Maps','Google Maps ratings for reference','Google-Maps-Bewertungen zur Orientierung')+'\n\n':'')+
   picks.map(v=>v.name+' · ★ '+diningScore(v)+' · '+diningReviews(v)+'\n'+v.tip).join('\n\n'))
  for(const v of picks){
@@ -175,6 +280,8 @@ function showDiningAnswer(question){
  button.textContent=foodTitle+' →'
  button.onclick=()=>{
   $('chat').close()
+  clearDining()
+  if(!named)for(const feature of requested)chosenFeatures.add(feature)
   diningType=named?'all':type
   $('diningTown').value=picks.length?area:''
   $('diningOrder').value=byRating?'score':'guide'

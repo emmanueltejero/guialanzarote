@@ -174,7 +174,7 @@ function makePopup(item){
 }
 function atlasMatches(mode,type){
  return atlasItems.filter(item=>(mode==='island'||item.local)&&(type==='all'||item.type===type||type==='food'&&item.type==='cafe'||
-   type==='cafe'&&['La Chalana','Taberna de Nino'].includes(item.name)))
+   type==='cafe'&&item.venue?.features.includes('breakfast')))
   .sort((a,b)=>a.metres-b.metres)
 }
 function renderAtlas(){
