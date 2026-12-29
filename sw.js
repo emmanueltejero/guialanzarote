@@ -1,10 +1,11 @@
-const cacheName='gacomar-v14'
+const cacheName='gacomar-v15'
 const files=[
- "arrival.js?v=gacomar23",
- "home.js?v=gacomar22",
- "favorites.js?v=gacomar21", "services.js?v=gacomar21",
- "experiences.js?v=gacomar21", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
- "coast.js?v=gacomar18",
+ "navigation.js?v=gacomar24",
+ "arrival.js?v=gacomar24",
+ "home.js?v=gacomar24",
+ "favorites.js?v=gacomar21", "services.js?v=gacomar24",
+ "experiences.js?v=gacomar24", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
+ "coast.js?v=gacomar24",
  "fotos/bastian.webp",
  "fotos/jablillo.webp",
  "fotos/flamingo.webp",
@@ -28,18 +29,18 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar23",
+ "style.css?v=gacomar24",
  "media.js?v=gacomar16",
  "island.js?v=gacomar16",
  "guest.js?v=gacomar4",
- "app.js?v=gacomar23",
+ "app.js?v=gacomar24",
  "weather.js?v=gacomar8",
  "guide.js?v=gacomar22",
- "dining.js?v=gacomar21",
+ "dining.js?v=gacomar24",
  "assets/maps/leaflet.js",
  "assets/maps/leaflet.markercluster.js",
- "atlas.js?v=gacomar21",
- "hoy.js?v=gacomar9",
+ "atlas.js?v=gacomar24",
+ "hoy.js?v=gacomar24",
  "sunset.js?v=gacomar9",
  "install.js",
  "lua.js?v=gacomar19",
@@ -113,6 +114,10 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url)
  if(request.method!=='GET'||url.origin!==root.origin||request.headers.has('range'))return
  if(url.pathname===root.pathname+'index.html')url.pathname=root.pathname
+ if(request.mode==='navigate'&&/^\/(playas|rutas|gastronomia|descubrir|experiencias|atardeceres|mapa|estancia|favoritos)\/?(index\.html)?$/.test(url.pathname)){
+  event.respondWith(fetch(request).catch(async()=> (await caches.open(cacheName)).match('./')))
+  return
+ }
  if(!assets.has(url.pathname))return
  // Store one copy per path, including when a release changes the version query.
  event.respondWith((async()=>{

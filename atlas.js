@@ -215,7 +215,7 @@ function openAtlas(mode,type='all'){
  atlasMode=mode
  atlasFilter=type
  renderAtlas()
- $('mapa').scrollIntoView()
+ visitPage('mapa')
 }
 for(const button of $('atlasModes').children)button.onclick=()=>{
  atlasMode=button.dataset.mode

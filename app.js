@@ -87,13 +87,16 @@ function render(){
  if(onlySaved)renderPlanner()
  $('placesLabel').textContent=onlySaved?'GACOMAR':tr('Guía de lugares','Place guide','Ortsführer')
  $('saved').classList.toggle('active',onlySaved)
- document.querySelector('#places h2').textContent=onlySaved?tr('Mis guardados','Saved places','Favoriten'):tr('Explora la isla','Explore the island','Entdeckt die Insel')
+ document.querySelector('#places h2').textContent=document.body.dataset.page==='playas'?tr('Todas las playas','All beaches','Alle Strände'):onlySaved?tr('Mis guardados','Saved places','Favoriten'):tr('Explora la isla','Explore the island','Entdeckt die Insel')
  $('filters').replaceChildren()
  for(const c of new Set(['Todo','Puerto','CACT','Especiales',...places.map(p=>p[1])])){
   const button=document.createElement('button')
   button.textContent=labels[c]
   button.setAttribute('aria-pressed',category===c);if(category===c) button.className='on'
-  button.onclick=()=>{category=c;expanded=false;render()}
+  button.onclick=()=>{
+   if(!onlySaved&&c==='Playas')return visitPage('playas')
+   category=c;expanded=false;render()
+  }
   $('filters').append(button)
  }
  $('grid').replaceChildren()
@@ -166,7 +169,9 @@ function openPlace(i){
  $('detail').showModal()
 }
 function showPlaces(filter='Todo',saved=false){
- onlySaved=saved;category=filter;expanded=false;$('find').value='';render();$('places').scrollIntoView()
+ visitPage(saved?'favoritos':filter==='Playas'?'playas':'descubrir',{
+  filter,catalog:filter!=='Todo',hash:({Especiales:'rincones',CACT:'cact',Naturaleza:'naturaleza',Puerto:'puerto'})[filter]||''
+ })
 }
 $('saved').onclick=()=>showPlaces('Todo',true)
 $('explore').onclick=()=>showPlaces()
@@ -261,7 +266,7 @@ function ask(q){
   else if(/que (hacemos|hacer|puedo hacer) hoy|plan(es)? (de |para )?hoy|what.*do today|today.s plan|heute (machen|unternehmen)|was machen wir heute/.test(normalize(q)))suggestToday()
   else if(/(que playa|playas? (para )?hoy|which beach|beach today|welcher strand|strand heute)/.test(normalize(q))){
    $('chat').close()
-   $('playas').scrollIntoView()
+   visitPage('playas')
    loadCoast()
    return
   }
@@ -283,7 +288,6 @@ for(const form of document.forms)form.onsubmit=e=>{
 }
 
 function openGuideLink(){
- if(location.hash==='#rincones')showPlaces('Especiales')
  if(location.hash==='#clicos')openPlace(photos.indexOf('clicos'))
 }
 window.addEventListener('hashchange',openGuideLink)

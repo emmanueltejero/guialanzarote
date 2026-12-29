@@ -85,17 +85,7 @@ function renderExperiences(key,day=-1){
  <div class="experienceLinks">${exploreLink('https://'+site+'/',tr('Visitas y reservas','Tours & booking','Touren & Buchung'))}
  <a href="tel:+34${phone}">${tr('Llamar','Call','Anrufen')}</a>${wine?experienceMap(name+', '+area):''}</div></article>`).join('')}</div>`
 }
-for(const button of $('experienceTabs').children)button.onclick=()=>renderExperiences(button.dataset.panel)
-function experienceHash(){
- const key=location.hash.slice(1)
- if(Object.hasOwn(experienceLabels,key)){
-  renderExperiences(key)
-  experiences.scrollIntoView()
- }
-}
-renderExperiences('mercados')
-window.addEventListener('hashchange',experienceHash)
-experienceHash()
+for(const button of $('experienceTabs').children)button.onclick=()=>visitPage('experiencias',{hash:button.dataset.panel})
 function experienceQuestion(text){
  const q=normalize(text)
  const key=/\b(mercadillos?|mercados?|markets?|markt|markte)\b/.test(q)?'mercados':
@@ -113,7 +103,7 @@ function experienceQuestion(text){
  message(experienceLabels[key]+'\n'+(result.join('\n')||tr('Sin mercados registrados para ese día.','No markets listed that day.','Keine Märkte für diesen Tag gelistet.')))
  const button=document.createElement('button')
  button.textContent=experienceLabels[key]+' →'
- button.onclick=()=>{$('chat').close();renderExperiences(key,day);experiences.scrollIntoView()}
+ button.onclick=()=>{$('chat').close();visitPage('experiencias',{hash:key});renderExperiences(key,day)}
  $('log').append(button)
  $('log').scrollTop=$('log').scrollHeight
  return true

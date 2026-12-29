@@ -57,9 +57,9 @@ guestLinks[3].href=arrivalRoute('driving',arrivalAddress,airportName)
 guestLinks[3].textContent=tr('Volver al aeropuerto','Back to the airport','Zurück zum Flughafen')+' ↗'
 const arrivalShortcut=document.createElement('button')
 arrivalShortcut.textContent=arrivalTitle
-arrivalShortcut.onclick=()=>arrival.scrollIntoView()
+arrivalShortcut.onclick=()=>visitPage('estancia',{hash:'llegada'})
 document.querySelector('.homeMore').prepend(arrivalShortcut)
-if(location.hash==='#llegada')arrival.scrollIntoView()
+
 function arrivalAnswer(question){
  const q=normalize(question)
  if(!/aeropuerto|airport|flughafen|como llegar a gacomar|how to get to gacomar/.test(q))return false
@@ -69,7 +69,7 @@ function arrivalAnswer(question){
  const box=document.createElement('div')
  box.className='serviceReply'
  box.innerHTML=(choice>=0?arrivalCards[choice][3]:'')+`<button>${arrivalTitle} →</button>`
- box.querySelector('button').onclick=()=>{$('chat').close();arrival.scrollIntoView()}
+ box.querySelector('button').onclick=()=>{$('chat').close();visitPage('estancia',{hash:'llegada'})}
  $('log').append(box)
  $('log').scrollTop=$('log').scrollHeight
  return true

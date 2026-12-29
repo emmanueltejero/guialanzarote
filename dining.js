@@ -289,7 +289,7 @@ function showDiningAnswer(question){
   $('diningTown').value=picks.length?area:''
   $('diningOrder').value=byRating?'score':'guide'
   renderDining()
-  $('food').scrollIntoView()
+  visitPage('gastronomia')
  }
  $('log').append(button)
  $('log').scrollTop=$('log').scrollHeight

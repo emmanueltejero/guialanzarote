@@ -18,6 +18,7 @@ const services=[
 const servicesPanel=$('atlasShops')
 const serviceSearch=query=>mapsUrl+'search/?'+new URLSearchParams({api:1,query:query+' cerca de '+gacAddress})
 function showServices(key){
+ if(currentPage!=='mapa')visitPage('mapa',{hash:'servicios'})
  servicesPanel.hidden=false
  shopsButton.setAttribute('aria-expanded','true')
  for(const card of servicesPanel.children)card.classList.toggle('serviceFocus',card.id===key)
@@ -32,11 +33,6 @@ guestServices.href='#servicios'
 guestServices.textContent=serviceTitle+' →'
 guestServices.onclick=event=>{event.preventDefault();showServices()}
 $('guest').querySelector('.links').append(guestServices)
-function openServicesLink(){
- if(location.hash==='#servicios')showServices()
-}
-window.addEventListener('hashchange',openServicesLink)
-openServicesLink()
 function serviceAnswer(text){
  const q=normalize(text)
  const match=services.find(row=>row[4].test(q))
