@@ -655,3 +655,18 @@ main{min-height:calc(100vh - 166px)}
 .personalCards .kartPick{position:absolute;top:14px;left:12px;display:flex;align-items:center;gap:6px;background:var(--ink);color:#ffdfaa;padding:8px 12px;border-radius:20px;font-size:12px}
 .kartPick svg{height:16px;width:16px}
 .personalCards img[src="fotos/gran-karting.webp"]{object-position:center 75%}
+
+#guideSearch{display:grid;place-items:center;width:36px;height:40px}
+#searchPanel{padding:20px;width:min(94%,560px);max-height:88dvh}
+#searchPanel[open]{display:flex;flex-direction:column}
+#searchPanel>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lookupTitle{font-size:clamp(21px,5vw,29px);margin:0}
+#searchPanel>div:first-child button{font-size:27px;min-width:36px}
+#searchPanel input{width:100%;font:inherit;font-size:16px;background:white;color:inherit;padding:13px;border:1px solid #799991;border-radius:12px;margin-top:14px}
+#searchPanel p{font-size:14px;margin:12px 0}
+#lookupList{overflow:auto;overscroll-behavior:contain}
+#lookupList button{width:100%;text-align:left;padding:12px 8px;border-top:1px solid #d5dacd;font-size:16px;font-weight:600}
+#lookupList small{display:block;color:#486961;font-weight:400;margin-top:4px}
+#lookupList button:is(:hover,:focus-visible){background:#e5eee7;outline-offset:-3px}
+@media(max-width:420px){header .tools{gap:7px}header{gap:4px}#guideSearch{width:32px}}
+@media(max-width:360px){header .brand strong{font-size:20px}header .brand svg{width:29px}#language{font-size:12px}}

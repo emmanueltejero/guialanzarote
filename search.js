@@ -1,0 +1,91 @@
+;(()=>{
+ const title=tr('Buscar en la guía','Search the guide','Reiseführer durchsuchen')
+ const trigger=document.createElement('button')
+ trigger.id='guideSearch'
+ trigger.setAttribute('aria-label',title)
+ trigger.title=title
+ trigger.setAttribute('aria-haspopup','dialog')
+ trigger.innerHTML='<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>'
+ $('saved').before(trigger)
+ const panel=document.createElement('dialog')
+ panel.id='searchPanel'
+ panel.setAttribute('aria-labelledby','lookupTitle')
+ panel.innerHTML=`<div><h2 id="lookupTitle">${title}</h2><button aria-label="${closeLabel}">×</button></div>
+ <input autofocus type="search" autocomplete="off" aria-label="${title}" placeholder="${tr('Playa, restaurante, wifi…','Beach, restaurant, Wi-Fi…','Strand, Restaurant, WLAN…')}">
+ <p role="status"></p><div id="lookupList"></div>`
+ document.body.append(panel)
+ const input=panel.querySelector('input'), list=$('lookupList')
+ const clean=s=>normalize(s).replace(/wi-fi|wlan/g,'wifi').replace(/[^a-z0-9ß]+/g,' ').trim()
+ const entries=[]
+ function add(name,group,keywords,go){
+  entries.push({name,group,go,key:clean(name),text:clean([name,group,...keywords].join(' '))})
+ }
+ function reveal(node){
+  node.tabIndex=-1
+  node.focus({preventScroll:true})
+  node.scrollIntoView({block:'center'})
+ }
+ for(const [key,name] of Object.entries(pageNames))add(name,'Gacomar',[],()=>visitPage(key))
+ add(weatherLabel,'Gacomar',['clima meteo forecast viento wind'],()=>$('forecast').click())
+ add(arrivalTitle,pageNames.estancia,['bus taxi guagua transfer'],()=>visitPage('estancia',{hash:'llegada'}))
+ places.forEach(([name,type,zone,tip],i)=>add(name,labels[type]+' · '+labels[zone],[type,tip,isCentre(i)?'CACT':''],()=>openPlace(i)))
+ tours.forEach(t=>add(t.title,routesTitle,[modes[t.mode],...getStops(t).map(i=>places[i]?.[0])],()=>openTour(t)))
+ for(const [key,{name,group,area}] of extraCatalog){
+  const [kind]=key.split('-')
+  const v=venues.find(v=>'food-'+v.id===key)
+  const tags=v?[...v.types.map(t=>diningTypes[t][0]),mealTags(v),v.tip]:[]
+  add(name,v?v.town+' · '+group:group,[area,...tags,v?.types.includes('cafe')?'cafeterías':''],()=>{
+   if(v){visitPage('gastronomia');clearDining();renderDining(true)}
+   else if(kind==='plan')visitPage('planes-para-ti',{hash:key.slice(5)})
+   else visitPage('experiencias',{hash:kind})
+   reveal(document.querySelector('[data-extra="'+CSS.escape(key)+'"]').closest('article'))
+  })
+ }
+ islandMarkets.forEach(([name,days,time,place],i)=>add(name,experienceLabels.mercados,[place,...days.map(d=>dayNames[d])],()=>{
+  visitPage('experiencias',{hash:'mercados'})
+  reveal($('experienceCards').children[i])
+ }))
+ atlasItems.filter(i=>i.type==='pharmacy').forEach(i=>add(i.name,serviceTitle,[i.address],()=>showServices('service-pharmacy')))
+ services.forEach(([key,,name,alias])=>add(name,serviceTitle,[alias],()=>showServices('service-'+key)))
+ guestInfo.forEach(([,name,body],i)=>add(name,pageNames.estancia,[body],()=>{
+  visitPage('estancia')
+  const item=$('guest').querySelectorAll('details')[i]
+  item.open=true
+  reveal(item.querySelector('summary'))
+ }))
+ practical.forEach(([,name,body],i)=>add(name,pageNames.estancia,[body],()=>{
+  visitPage('estancia')
+  reveal($('practical').querySelectorAll('article')[i])
+ }))
+ function renderSearch(){
+  const q=clean(input.value), words=q.split(' ')
+  const score=e=>e.key===q?0:e.key.startsWith(q)?1:e.key.includes(q)?2:3
+  const hits=q?entries.filter(e=>words.every(w=>e.text.includes(w))).sort((a,b)=>score(a)-score(b)):
+   entries.filter(e=>[weatherLabel,arrivalTitle,pageNames.playas,foodTitle,personalTitle,routesTitle].includes(e.name))
+  panel.querySelector('p').textContent=!q?tr('Accesos rápidos','Quick links','Schnellzugriff'):hits.length?
+   tr('Resultados','Results','Treffer')+' · '+hits.length:tr('Sin resultados. Prueba otro término.','No results. Try another word.','Keine Treffer. Versuche ein anderes Wort.')
+  list.replaceChildren(...hits.map(e=>{
+   const b=document.createElement('button'), small=document.createElement('small')
+   small.textContent=e.group
+   b.append(e.name,small)
+   b.onclick=()=>{panel.close();e.go()}
+   return b
+  }))
+  list.scrollTop=0
+ }
+ trigger.onclick=()=>{input.value='';renderSearch();panel.showModal();input.focus()}
+ panel.querySelector('button').onclick=()=>panel.close()
+ input.oninput=renderSearch
+ input.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Enter')list.firstElementChild?.click()
+  if(e.key==='ArrowDown'){e.preventDefault();list.firstElementChild?.focus()}
+ }
+ list.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault()
+   const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling||input
+   next?.focus()
+  }
+ }
+})()
