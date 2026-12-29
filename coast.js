@@ -49,7 +49,15 @@ coast.innerHTML=`<b>LANZAROTE · ${tr('HOY','TODAY','HEUTE')}</b><h2>${tr('¿Qu�
 <button id="planStay">${tr('Planificar mi viaje','Plan my trip','Reise planen')} ↗</button></div>
 <p id="seaStatus" role="status"></p><div id="seaList"></div>
 <small>${tr('Viento y olas máximos del día y temperatura superficial del agua por zona. El oleaje en la costa puede variar. Antes del baño, consulta las banderas y a los socorristas.','Daily wind and wave peaks and sea surface temperature by area. Surf can vary locally. Check flags and ask lifeguards before swimming.','Maximalwind, maximale Wellenhöhe und aktuelle Wassertemperatur der Region. Lokaler Wellengang kann abweichen. Vor dem Baden Flaggen und Badeaufsicht beachten.')} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">AEMET ↗</a></small>`
-$('allSea').onclick=()=>showPlaces('Playas')
+$('allSea').onclick=()=>{
+ resetBeachFilters()
+ showPlaces('Playas')
+}
+function openBeachCatalog(){
+ if(location.hash==='#catalogo-playas')$('allSea').click()
+}
+window.addEventListener('hashchange',openBeachCatalog)
+openBeachCatalog()
 $('planStay').onclick=()=>ask(tr('Ruta de 3 días','3 day itinerary','Reiseplan für 3 Tage'))
 coast.querySelector('select').onchange=loadCoast
 $('compareSea').onclick=loadCoast

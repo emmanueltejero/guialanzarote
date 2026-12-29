@@ -38,6 +38,44 @@ function toggleFavorite(i){
  localStorage.setItem('favoritos',JSON.stringify([...fav]))
  render()
 }
+const beachPlans=[
+ [tr('Con niños','With children','Mit Kindern'),['grande','pocillos','dorada','flamingo','reducto','bastian']],
+ [tr('Paseo marítimo','Promenade','Strandpromenade'),['grande','pocillos','matagorda','dorada','flamingo','reducto','honda','cucharas','bastian','jablillo']],
+ [tr('Esnórquel','Snorkelling','Schnorcheln'),['chica','papagayo','jablillo']],
+ [tr('Paisaje y fotografía','Scenery and photos','Landschaft und Fotos'),['canteria','janubiobeach','famara','papagayo','bajorisco','quemada','blanco']],
+ [tr('Comer junto al mar','Seaside dining','Essen am Meer'),['garita','quemada','honda','grande','cucharas','reducto']]
+]
+const beachTools=document.createElement('div')
+beachTools.id='beachTools'
+beachTools.innerHTML=`
+ <label>${tr('Zona','Area','Region')}<select id="beachZone">
+ <option value="">${tr('Toda la isla','Whole island','Ganze Insel')}</option>
+ ${['Puerto','Sur','Norte','Este','Oeste'].map(z=>`<option value="${z}">${labels[z]}</option>`).join('')}</select></label>
+ <label>${tr('Plan','Activity','Aktivität')}<select id="beachPlan">
+ <option value="">${tr('Cualquier plan','All activities','Alle Aktivitäten')}</option>
+ ${beachPlans.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label>
+ <label>${tr('Ordenar por','Sort by','Sortieren nach')}<select id="beachOrder">
+ <option value="near">${tr('Cercanía a Gacomar','Nearest Gacomar','Nähe zu Gacomar')}</option>
+ <option value="name">A – Z</option></select></label>
+ <button type="button">${tr('Limpiar filtros','Clear filters','Filter löschen')}</button>
+ <small role="status"></small>`
+$('filters').after(beachTools)
+beachTools.onchange=()=>render()
+function resetBeachFilters(){
+ for(const select of beachTools.querySelectorAll('select'))select.selectedIndex=0
+}
+beachTools.querySelector('button').onclick=()=>{
+ resetBeachFilters()
+ $('find').value=''
+ render()
+}
+function matchingBeaches(){
+ const zone=$('beachZone').value
+ const plan=beachPlans[$('beachPlan').value]?.[1]
+ return atlasItems.filter(({place:i})=>places[i]?.[1]==='Playas'&&
+  (!zone||places[i][2]===zone)&&(!plan||plan.includes(photos[i])))
+ .sort((a,b)=>$('beachOrder').value==='near'?a.metres-b.metres:a.name.localeCompare(b.name,lang))
+}
 function render(){
  if(document.getElementById("myTrips"))refreshTrips()
  const query=normalize($('find').value.trim())
@@ -59,13 +97,19 @@ function render(){
   $('filters').append(button)
  }
  $('grid').replaceChildren()
- places.forEach(([name,type,zone],i)=>{
+ const beaches=category==='Playas'
+ beachTools.hidden=!beaches
+ const rows=beaches?matchingBeaches():places.map((_,place)=>({place}))
+ rows.forEach(item=>{
+  const i=item.place
+  const [name,type,zone]=places[i]
   if((onlySaved&&!fav.has(i))||(category!=='Todo'&&(category==='Especiales'?!specialSlugs.includes(photos[i]):category==='Puerto'?zone!=='Puerto':category==='CACT'?!isCentre(i):category!==type)))return
   if(query&&!normalize([...places[i],labels[type],labels[zone],isCentre(i)?'CACT':''].join(' ')).includes(query))return
   count++
   if(count>limit&&!expanded)return
   const card=document.createElement('article')
   card.innerHTML=`<button class="card">${photo(i)}<b>${isCentre(i)?"CACT · ":""}${labels[type].toUpperCase()} · ${labels[zone].toUpperCase()}</b><h3>${name}</h3></button><button class="heart ${fav.has(i)?'active':''}" aria-label="${tr('Guardar','Save','Speichern')} ${name}" aria-pressed="${fav.has(i)}">${icon('heart')}</button>`
+  if(beaches)card.firstChild.insertAdjacentHTML('beforeend',`<small class="beachKm">Gacomar · ${atlasDistance(item)}</small>`)
   card.firstChild.insertAdjacentHTML('beforeend',`<p>${places[i][3]}</p>`)
   card.firstChild.onclick=()=>openPlace(i)
   card.lastChild.onclick=()=>toggleFavorite(i)
@@ -73,7 +117,10 @@ function render(){
  })
  $('more').hidden=count<=limit
  $('more').textContent=expanded?tr('Ver menos','Show fewer','Weniger anzeigen'):tr('Ver los ','Show all ','Alle ')+count+tr(' lugares',' places',' Orte anzeigen')
- if(!count)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.'):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
+ if(beaches){
+  beachTools.querySelector('small').textContent=labels.Playas+' · '+count+' · '+tr('Distancias en línea recta. Consulta las banderas antes del baño.','Straight-line distances. Check flags before swimming.','Luftlinie. Vor dem Baden Flaggen beachten.')
+  if(!count)$('grid').textContent=tr('Ninguna playa coincide. Prueba otra zona o limpia los filtros.','No beaches match. Try another area or clear filters.','Keine passenden Strände. Andere Region wählen oder Filter löschen.')
+ }else if(!count)$('grid').textContent=query?tr('Sin resultados. Prueba otra búsqueda o categoría.','No results. Try a different search or category.','Keine Treffer. Andere Suche oder Kategorie wählen.'):tr('Sin lugares guardados aquí. Pulsa ♡ para añadirlos.','Tap ♡ to save a place here.','Tippt auf ♡, um Orte zu speichern.')
 }
 const officialPhotos = [
   "https://turismolanzarote.com/wp-content/uploads/2020/04/Timanfaya_PaisajeVolca%CC%81nico_10_LR_%C2%A9-Turismo-Lanzarote.jpg",
