@@ -54,7 +54,7 @@ async function luaGenerate(data,signal){
 async function askLua(question){
  luaBusy=true
  luaSwitch.disabled=true
- const inputs=[...document.querySelectorAll('form input,form button,#ideas button')]
+ const inputs=[...document.querySelectorAll(':is(#chat,#heroCover) form :is(input,button):enabled,#ideas button:enabled')]
  inputs.forEach(el=>el.disabled=true)
  luaStatus.textContent=tr('Lúa está pensando…','Lúa is thinking…','Lúa denkt nach …',"Lúa réfléchit…","Lúa sta pensando…")
  try{

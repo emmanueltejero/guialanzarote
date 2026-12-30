@@ -127,7 +127,8 @@ function tripCards(container,days,changed){
  }
 }
 function savedTrips(){
- return JSON.parse(localStorage.getItem(tripKey)||'[]')
+ return guideStore.list(tripKey).filter(t=>Array.isArray(t?.days)&&t.days.length&&
+  t.days.every(d=>typeof d?.date==='string'&&Array.isArray(d.stops)&&d.stops.every(s=>typeof s==='string')))
 }
 const tripShelf=document.createElement('section')
 tripShelf.id='myTrips'
@@ -146,7 +147,7 @@ function refreshTrips(){
   const prefix=summary.textContent.split(' · ').slice(0,2).join(' · ')
   tripCards(panel.querySelector('.tripCards'),days,()=>{
    list[index].advice=''
-   localStorage.setItem(tripKey,JSON.stringify(list))
+   guideStore.setItem(tripKey,JSON.stringify(list))
    panel.querySelector('p').textContent=tr('Cambios guardados','Changes saved','Änderungen gespeichert',"Modifications enregistrées","Modifiche salvate")
    summary.textContent=prefix+' · '+days[0].stops.map(tripNames).join(' → ')
   })
@@ -154,7 +155,7 @@ function refreshTrips(){
   remove.onclick=()=>{
    if(!confirm(tr('¿Eliminar este viaje?','Delete this trip?','Diese Reise löschen?',"Supprimer ce voyage ?","Eliminare il viaggio?")))return
    list.splice(index,1)
-   localStorage.setItem(tripKey,JSON.stringify(list))
+   guideStore.setItem(tripKey,JSON.stringify(list))
    refreshTrips()
   }
   tripShelf.append(panel)
@@ -238,7 +239,7 @@ function showTrip(question,count){
    return
   }
   try{
-   localStorage.setItem(tripKey,JSON.stringify([{days,advice:advice.textContent},...savedTrips()]))
+   guideStore.setItem(tripKey,JSON.stringify([{days,advice:advice.textContent},...savedTrips()]))
    refreshTrips()
    save.textContent=tr('Guardado · Ver mis viajes','Saved · View my trips','Gespeichert · Meine Reisen',"Enregistré · Mes voyages","Salvato · I miei viaggi")
    save.dataset.saved='yes'

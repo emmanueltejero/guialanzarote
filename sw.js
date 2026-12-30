@@ -1,22 +1,22 @@
-const cacheName='gacomar-v34'
+const cacheName='gacomar-v35'
 const files=[
- "footer.js?v=gacomar39",
- "apartment.js?v=gacomar39",
- "booking.js?v=gacomar39",
- "share.js?v=gacomar39",
- "local-lua.js?v=gacomar39",
- "agenda.js?v=gacomar39",
- "search.js?v=gacomar39",
+ "footer.js?v=gacomar40",
+ "apartment.js?v=gacomar40",
+ "booking.js?v=gacomar40",
+ "share.js?v=gacomar40",
+ "local-lua.js?v=gacomar40",
+ "agenda.js?v=gacomar40",
+ "search.js?v=gacomar40",
  "fotos/gran-karting.webp",
  "fotos/acuario.webp", "fotos/rancho.webp", "fotos/atlantico.webp", "fotos/karting.webp",
  "fotos/aqualava.webp", "fotos/aquapark.webp",
- "personal.js?v=gacomar39",
- "navigation.js?v=gacomar39",
- "arrival.js?v=gacomar39",
- "home.js?v=gacomar39",
- "favorites.js?v=gacomar39", "services.js?v=gacomar39",
- "experiences.js?v=gacomar39", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
- "coast.js?v=gacomar39",
+ "personal.js?v=gacomar40",
+ "navigation.js?v=gacomar40",
+ "arrival.js?v=gacomar40",
+ "home.js?v=gacomar40",
+ "favorites.js?v=gacomar40", "services.js?v=gacomar40",
+ "experiences.js?v=gacomar40", "fotos/mercados.webp", "fotos/bodegas.webp", "fotos/excursiones.webp",
+ "coast.js?v=gacomar40",
  "fotos/bastian.webp",
  "fotos/jablillo.webp",
  "fotos/flamingo.webp",
@@ -40,22 +40,22 @@ const files=[
  "Gacomar-QR.pdf",
  "assets/maps/leaflet.css",
  "assets/maps/MarkerCluster.css",
- "style.css?v=gacomar39",
- "media.js?v=gacomar39",
- "island.js?v=gacomar39",
- "guest.js?v=gacomar39",
- "app.js?v=gacomar39",
- "weather.js?v=gacomar39",
- "guide.js?v=gacomar39",
- "dining.js?v=gacomar39",
+ "style.css?v=gacomar40",
+ "media.js?v=gacomar40",
+ "island.js?v=gacomar40",
+ "guest.js?v=gacomar40",
+ "app.js?v=gacomar40",
+ "weather.js?v=gacomar40",
+ "guide.js?v=gacomar40",
+ "dining.js?v=gacomar40",
  "assets/maps/leaflet.js",
  "assets/maps/leaflet.markercluster.js",
- "atlas.js?v=gacomar39",
- "hoy.js?v=gacomar39",
- "sunset.js?v=gacomar39",
+ "atlas.js?v=gacomar40",
+ "hoy.js?v=gacomar40",
+ "sunset.js?v=gacomar40",
  "install.js",
- "lua.js?v=gacomar39",
- "trips.js?v=gacomar39",
+ "lua.js?v=gacomar40",
+ "trips.js?v=gacomar40",
  "assets/dm-sans-latin-wght-normal.woff2",
  "assets/fraunces-latin-wght-italic.woff2",
  "assets/fraunces-latin-wght-normal.woff2",
@@ -110,7 +110,7 @@ const files=[
 const root=new URL('./',self.location.href)
 const assets=new Set(files.map(path=>new URL(path,root).pathname))
 self.addEventListener('install',event=>{
- event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(path=>new Request(new URL(path,root),{cache:'reload'})))))
+ event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(path=>new Request(new URL(path,root),{cache:path==='./'?'no-cache':'default'})))))
 })
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
@@ -135,6 +135,7 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(cacheName)
   const saved=await cache.match(url.href,{ignoreSearch:true})
   const key=files.find(path=>new URL(path,root).pathname===url.pathname)
+  if(saved&&url.search&&url.search===new URL(key,root).search)return saved
   if(saved&&/\.(webp|woff2|png)$/.test(url.pathname))return saved
   try{
    const response=await fetch(request)

@@ -1,6 +1,6 @@
 // Keep venue and operator keys separate from the numeric place IDs used by the route planner.
 const extraKey='gacomarSavedExtras'
-const extraSaved=new Set(JSON.parse(localStorage.getItem(extraKey)||'[]'))
+const extraSaved=new Set(guideStore.list(extraKey).filter(key=>typeof key==='string'))
 const extraCatalog=new Map()
 function registerFavorite(key,name,group,area,links){
  extraCatalog.set(key,{name,group,area,links})
@@ -36,7 +36,7 @@ document.addEventListener('click',event=>{
  if(!button)return
  const key=button.dataset.extra
  if(!extraSaved.delete(key))extraSaved.add(key)
- localStorage.setItem(extraKey,JSON.stringify([...extraSaved]))
+ guideStore.setItem(extraKey,JSON.stringify([...extraSaved]))
  for(const heart of document.querySelectorAll('button[data-extra]')){
   if(heart.dataset.extra===key)heart.setAttribute('aria-pressed',extraSaved.has(key))
  }

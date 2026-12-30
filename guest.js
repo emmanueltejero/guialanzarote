@@ -1,5 +1,6 @@
 const languages=['es','en','de','fr','it']
-const preferred=localStorage.getItem('language')||navigator.language.slice(0,2)
+const requestedLanguage=new URLSearchParams(location.search).get('lang')
+const preferred=languages.includes(requestedLanguage)?requestedLanguage:guideStore.getItem('language')||navigator.language.slice(0,2)
 const lang=languages.includes(preferred)?preferred:'es'
 const tr=(...values)=>values[languages.indexOf(lang)]
 const el=id=>document.getElementById(id)
@@ -19,14 +20,16 @@ function displayTheme(){
  document.querySelector('meta[name=theme-color]').content=dark?'#0c201f':'#103e39'
 }
 themeToggle.onclick=()=>{
- localStorage.setItem('gacomarTheme',document.documentElement.dataset.theme==='dark'?'light':'dark')
+ guideStore.setItem('gacomarTheme',document.documentElement.dataset.theme==='dark'?'light':'dark')
  displayTheme()
 }
 systemTheme.addEventListener('change',displayTheme)
 displayTheme()
 el('language').onchange=e=>{
- localStorage.setItem('language',e.target.value)
- location.reload()
+ const url=new URL(location.href)
+ if(guideStore.setItem('language',e.target.value))url.searchParams.delete('lang')
+ else url.searchParams.set('lang',e.target.value)
+ location.replace(url.href)
 }
 const labels={Puerto:'Puerto del Carmen',
  Todo:tr('Todo','All','Alle',"Tout","Tutto"),Playas:tr('Playas','Beaches','Strände',"Plages","Spiagge"),

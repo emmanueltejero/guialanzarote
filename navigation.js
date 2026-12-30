@@ -37,7 +37,7 @@ pageBar.id='pageBar'
 pageBar.innerHTML=`<a href="/">${icon('arrow-left')}${pageNames.inicio}</a><h1></h1><button>${icon('sun')}${tr('Tiempo','Weather','Wetter',"Météo","Meteo")}</button>`
 pageBar.querySelector('button').onclick=()=>showWeather()
 document.querySelector('main').prepend(pageBar)
-const homeTitle='Gacomar · Puerto del Carmen'
+const homeTitle=tr('Guía de Lanzarote','Lanzarote travel guide','Lanzarote-Reiseführer','Guide de Lanzarote','Guida di Lanzarote')+' · Gacomar'
 let currentPage
 function visitPage(key,options={}){
  const hash=options.hash||''
@@ -104,3 +104,8 @@ document.addEventListener('click',event=>{
 })
 window.addEventListener('popstate',restorePage)
 restorePage()
+const skipToContent=document.createElement('button')
+skipToContent.className='skipContent'
+skipToContent.textContent=tr('Saltar al contenido','Skip to content','Zum Inhalt','Aller au contenu','Vai al contenuto')
+skipToContent.onclick=()=>$('content').focus()
+document.body.prepend(skipToContent)

@@ -16,7 +16,7 @@ const places = [
 ]
 if(descriptions)places.forEach((place,i)=>place[3]=descriptions[i])
 const $ = id => document.getElementById(id)
-const fav = new Set(JSON.parse(localStorage.getItem('favoritos') || '[]'))
+const fav = new Set(guideStore.list('favoritos').filter(i=>Number.isInteger(i)&&i>=0&&i<places.length+islandPlaces.length))
 let expanded=false, onlySaved=false, category='Todo'
 const photos = ["timanfaya", "papagayo", "teguise", "famara", "geria", "golfo", "jameos", "dorada", "arrieta", "cueva", "mirador", "cactus", "campesino", "castillo"]
 const cact = {
@@ -35,7 +35,7 @@ function photo(i){
 }
 function toggleFavorite(i){
  if(!fav.delete(i))fav.add(i)
- localStorage.setItem('favoritos',JSON.stringify([...fav]))
+ guideStore.setItem('favoritos',JSON.stringify([...fav]))
  render()
 }
 const beachPlans=[

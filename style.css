@@ -852,3 +852,11 @@ footer small:last-child{font-style:italic;color:#c1dad1}
 #siteNotice a{text-decoration:underline;color:inherit}
 #siteNotice summary{cursor:pointer;font-weight:650}
 @media print{footer{display:none}}
+.skipContent{position:fixed;top:8px;left:8px;z-index:5000;background:var(--paper);color:var(--ink);padding:12px;border-radius:10px}
+.skipContent:not(:focus){transform:translateY(-160%)}
+:is(button,a,summary,input,select,textarea):focus-visible{outline:3px solid #007678;outline-offset:3px;box-shadow:0 0 0 3px white}
+[data-theme=dark] :focus-visible{outline-color:#ffa978}
+#bookHome span{background:var(--warm,#f5efdf);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

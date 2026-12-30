@@ -6,7 +6,7 @@ $('find').placeholder=tr('Buscar lugar o actividad','Find a place or activity','
 $('find').setAttribute('aria-label',$('find').placeholder)
 $('find').before(document.createRange().createContextualFragment(icon('search')))
 const hero=document.querySelector('.hero')
-hero.querySelector('h1').innerHTML=tr('Vive','Explore','Erlebt',"Explorer","Esplora")+' <i>Lanzarote</i>'
+hero.querySelector('h1').innerHTML=tr('Vive','Explore','Erlebt',"Explorez","Esplora")+' <i>Lanzarote</i>'
 hero.querySelector('b').innerHTML=icon('map-pin')+' Puerto del Carmen · Gacomar'
 hero.querySelector('form span').innerHTML=icon('sparkles')
 hero.querySelector('form button').innerHTML=icon('arrow-right')
@@ -156,16 +156,16 @@ $('food').innerHTML=`<details id="otherMeals"><summary>${tr('Otras paradas de la
 <a class="source" href="https://turismolanzarote.com/restaurantes-en-lanzarote/" target="_blank" rel="noopener">${tr('Directorio de restaurantes','Restaurant directory','Restaurantverzeichnis',"Annuaire des restaurants","Elenco ristoranti")} · Turismo de Lanzarote ↗</a></details>`
 
 // Keep stops in route order independently of the catalogue and its filters.
-let itinerary=JSON.parse(localStorage.getItem('itinerary')||'null')
+let itinerary=guideStore.list('itinerary',null)
 let transport='driving'
 function renderPlanner(){
  const planner=$('planner')
  const available=[...fav].filter(i=>places[i] && photos[i]!=='graciosa')
  itinerary=(itinerary||available.slice(0,4)).filter(i=>available.includes(i))
- localStorage.setItem('itinerary',JSON.stringify(itinerary))
+ guideStore.setItem('itinerary',JSON.stringify(itinerary))
  planner.innerHTML=`<button id="backList">${icon('arrow-left')}${tr('Todos los lugares','All places','Alle Orte',"Tous les lieux","Tutti i luoghi")}</button>`
  $('backList').onclick=()=>showPlaces()
- if(!available.length && !fav.size){itinerary=null;localStorage.removeItem('itinerary');return}
+ if(!available.length && !fav.size){itinerary=null;guideStore.removeItem('itinerary');return}
  const box=document.createElement('div')
  box.className='custom'
  box.innerHTML=`<h3>${tr('Mi ruta','My route','Meine Route',"Mon circuit","Il mio itinerario")}</h3>
